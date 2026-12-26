@@ -33,11 +33,21 @@ body.cyberried-custom-home .site-content > .container {
 	--cr-radius: 14px;
 	--cr-radius-sm: 10px;
 	--cr-shadow: 0 8px 28px rgba(29, 33, 40, 0.06);
-	--cr-font: var(--mt-font__main, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+	--cr-font: var(--mt-font__main, "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 	font-family: var(--cr-font);
 	color: var(--cr-ink);
 	background-color: var(--cr-surface);
 	overflow-x: clip;
+}
+
+.cr-home h1,
+.cr-home h2,
+.cr-home h3,
+.cr-home p,
+.cr-home a,
+.cr-home span,
+.cr-home button {
+	font-family: inherit;
 }
 
 .cr-home *,
@@ -195,13 +205,15 @@ body.cyberried-custom-home .site-content > .container {
 	position: relative;
 	overflow: hidden;
 	border-radius: 18px;
-	background: linear-gradient(135deg, #161a22 0%, #242a35 55%, #191e28 100%);
+	background: radial-gradient(circle at 80% 35%, rgba(69, 90, 130, 0.32) 0%, rgba(22, 26, 34, 0) 55%),
+		linear-gradient(135deg, #141820 0%, #1e2430 55%, #161b24 100%);
 	color: #ffffff;
+	box-shadow: 0 14px 36px rgba(17, 21, 29, 0.14);
 }
 
 .cr-hero__track {
 	display: flex;
-	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 	will-change: transform;
 }
 
@@ -209,11 +221,22 @@ body.cyberried-custom-home .site-content > .container {
 	flex: 0 0 100%;
 	width: 100%;
 	display: grid;
-	grid-template-columns: 1.15fr 0.85fr;
+	grid-template-columns: 1.12fr 0.88fr;
 	align-items: center;
-	gap: 28px;
-	padding: 48px 56px 64px;
-	min-height: 430px;
+	gap: 32px;
+	padding: 46px 56px 68px;
+	min-height: 440px;
+}
+
+.cr-hero__content > * {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: opacity 0.45s ease 0.1s, transform 0.45s ease 0.1s;
+}
+
+.cr-hero__slide.is-active .cr-hero__content > * {
+	opacity: 1;
+	transform: translateY(0);
 }
 
 .cr-hero__badge {
@@ -707,6 +730,7 @@ body.cyberried-custom-home .site-content > .container {
 
 @media (prefers-reduced-motion: reduce) {
 	.cr-hero__track,
+	.cr-hero__content > *,
 	.cr-btn,
 	.cr-cat-card,
 	.cr-offer-card,

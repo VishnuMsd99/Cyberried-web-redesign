@@ -80,16 +80,34 @@ function cyberried_child_body_classes( $classes ) {
 add_filter( 'body_class', 'cyberried_child_body_classes' );
 
 /**
- * Copy parent Motta Customizer mods (Header, Footer, Logo, Menus, Colors)
- * on first activation of motta-child so existing Header/Footer stay intact.
+ * Copy parent Motta Customizer mods (Header, Footer, Logo, Poppins Font, Colors)
+ * into motta-child once, preserving any existing child menu/widget keys.
  */
 function cyberried_child_inherit_parent_mods() {
-	$child_mods = get_option( 'theme_mods_' . get_stylesheet() );
-	if ( empty( $child_mods ) ) {
-		$parent_mods = get_option( 'theme_mods_' . get_template() );
-		if ( ! empty( $parent_mods ) && is_array( $parent_mods ) ) {
-			update_option( 'theme_mods_' . get_stylesheet(), $parent_mods );
+	$option_name = 'theme_mods_' . get_stylesheet();
+	$child_mods  = get_option( $option_name, array() );
+	if ( ! is_array( $child_mods ) ) {
+		$child_mods = array();
+	}
+
+	if ( ! empty( $child_mods['cyberried_mods_migrated'] ) ) {
+		return;
+	}
+
+	$parent_mods = get_option( 'theme_mods_' . get_template(), array() );
+	if ( ! empty( $parent_mods ) && is_array( $parent_mods ) ) {
+		$merged = array_merge( $parent_mods, $child_mods );
+
+		if (
+			isset( $parent_mods['custom_css_post_id'] ) &&
+			( ! isset( $child_mods['custom_css_post_id'] ) || (int) $child_mods['custom_css_post_id'] <= 0 )
+		) {
+			$merged['custom_css_post_id'] = $parent_mods['custom_css_post_id'];
 		}
+
+		$merged['cyberried_mods_migrated'] = true;
+		update_option( $option_name, $merged );
 	}
 }
 add_action( 'after_switch_theme', 'cyberried_child_inherit_parent_mods' );
+add_action( 'init', 'cyberried_child_inherit_parent_mods', 1 );
