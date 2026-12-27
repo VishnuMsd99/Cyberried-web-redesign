@@ -11,6 +11,13 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 $hero_slides   = cyberried_get_home_hero_slides();
+$dotw_items    = cyberried_get_deal_of_the_week_items( 5 );
+$dotw_slug     = sanitize_title( get_theme_mod( 'cr_dotw_slug', 'deal-of-the-week' ) );
+$dotw_term     = $dotw_slug ? get_term_by( 'slug', $dotw_slug, 'product_cat' ) : false;
+$dotw_cat_url  = ( $dotw_term && ! is_wp_error( $dotw_term ) ) ? get_term_link( $dotw_term ) : '';
+if ( is_wp_error( $dotw_cat_url ) ) {
+	$dotw_cat_url = '';
+}
 $cats_html     = cyberried_get_category_icons_html();
 $review_bundle = cyberried_get_home_reviews_bundle();
 $reviews       = $review_bundle['items'];
@@ -144,6 +151,146 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 			</div>
 		</div>
 	</section>
+
+	<!-- 1B. DEAL OF THE WEEK (2-Column Auto-Fetch Spotlight) -->
+	<?php if ( ! empty( $dotw_items ) ) : ?>
+		<?php $show_countdown = (bool) get_theme_mod( 'cr_dotw_show_countdown', true ); ?>
+		<section class="cr-section cr-dotw" aria-label="<?php esc_attr_e( 'Deal of the Week', 'motta-child' ); ?>">
+			<div class="cr-container">
+				<div class="cr-dotw__card" data-cr-dotw>
+					<div class="cr-dotw__head">
+						<div class="cr-dotw__heading-wrap">
+							<span class="cr-dotw__live-pill">
+								<span class="cr-dotw__live-dot" aria-hidden="true"></span>
+								<?php esc_html_e( 'Weekly Drop', 'motta-child' ); ?>
+							</span>
+							<h2 class="cr-dotw__title">
+								<span class="cr-dotw__title-text"><?php echo esc_html( get_theme_mod( 'cr_dotw_title', 'Deal of the Week' ) ); ?></span>
+								<span class="cr-dotw__underline" aria-hidden="true"></span>
+							</h2>
+						</div>
+
+						<?php if ( ! empty( $dotw_cat_url ) ) : ?>
+							<a class="cr-btn cr-btn--pill-outline" href="<?php echo esc_url( $dotw_cat_url ); ?>">
+								<?php esc_html_e( 'All Weekly Deals', 'motta-child' ); ?>
+							</a>
+						<?php endif; ?>
+					</div>
+
+					<div class="cr-dotw__panels">
+						<?php foreach ( $dotw_items as $d_idx => $deal ) : ?>
+							<article class="cr-dotw__grid<?php echo 0 === $d_idx ? ' is-active' : ''; ?>" data-cr-dotw-panel="<?php echo esc_attr( $d_idx ); ?>">
+								<!-- Left Column: Jersey Photo -->
+								<div class="cr-dotw__media">
+									<a class="cr-dotw__stage<?php echo ! empty( $deal['hover_image'] ) ? ' has-hover' : ''; ?>" href="<?php echo esc_url( $deal['url'] ); ?>">
+										<?php if ( $deal['discount_pct'] > 0 ) : ?>
+											<span class="cr-dotw__discount">-<?php echo esc_html( $deal['discount_pct'] ); ?>% OFF</span>
+										<?php endif; ?>
+										<img
+											class="cr-dotw__img-primary"
+											src="<?php echo esc_url( $deal['image'] ); ?>"
+											alt="<?php echo esc_attr( $deal['name'] ); ?>"
+											width="520"
+											height="520"
+											loading="lazy"
+											decoding="async"
+										>
+										<?php if ( ! empty( $deal['hover_image'] ) ) : ?>
+											<img
+												class="cr-dotw__img-hover"
+												src="<?php echo esc_url( $deal['hover_image'] ); ?>"
+												alt=""
+												width="520"
+												height="520"
+												loading="lazy"
+												decoding="async"
+											>
+										<?php endif; ?>
+									</a>
+								</div>
+
+								<!-- Right Column: Heading, Price, Countdown & CTA -->
+								<div class="cr-dotw__info">
+									<h3 class="cr-dotw__product-title">
+										<a href="<?php echo esc_url( $deal['url'] ); ?>"><?php echo esc_html( $deal['name'] ); ?></a>
+									</h3>
+
+									<?php if ( ! empty( $deal['excerpt'] ) ) : ?>
+										<p class="cr-dotw__excerpt"><?php echo esc_html( $deal['excerpt'] ); ?></p>
+									<?php endif; ?>
+
+									<div class="cr-dotw__price-row">
+										<div class="cr-dotw__price"><?php echo wp_kses_post( $deal['price_html'] ); ?></div>
+										<?php if ( ! empty( $deal['savings_html'] ) ) : ?>
+											<span class="cr-dotw__savings">
+												<?php
+												printf(
+													/* translators: %s: saved amount HTML */
+													esc_html__( 'Save %s', 'motta-child' ),
+													wp_kses_post( $deal['savings_html'] )
+												);
+												?>
+											</span>
+										<?php endif; ?>
+									</div>
+
+									<?php if ( $show_countdown && ! empty( $deal['end_ts'] ) ) : ?>
+										<div class="cr-dotw__timer-wrap">
+											<span class="cr-dotw__timer-label"><?php esc_html_e( 'Offer ends in', 'motta-child' ); ?></span>
+											<div class="cr-dotw__timer" data-cr-countdown="<?php echo esc_attr( $deal['end_ts'] ); ?>">
+												<div class="cr-dotw__time-box"><strong data-cd="d">00</strong><span><?php esc_html_e( 'Days', 'motta-child' ); ?></span></div>
+												<div class="cr-dotw__time-box"><strong data-cd="h">00</strong><span><?php esc_html_e( 'Hrs', 'motta-child' ); ?></span></div>
+												<div class="cr-dotw__time-box"><strong data-cd="m">00</strong><span><?php esc_html_e( 'Min', 'motta-child' ); ?></span></div>
+												<div class="cr-dotw__time-box"><strong data-cd="s">00</strong><span><?php esc_html_e( 'Sec', 'motta-child' ); ?></span></div>
+											</div>
+										</div>
+									<?php endif; ?>
+
+									<div class="cr-dotw__actions">
+										<?php if ( $deal['is_simple'] ) : ?>
+											<a
+												href="<?php echo esc_url( $deal['atc_url'] ); ?>"
+												data-quantity="1"
+												data-product_id="<?php echo esc_attr( $deal['id'] ); ?>"
+												data-product_sku="<?php echo esc_attr( $deal['sku'] ); ?>"
+												class="cr-btn cr-btn--hero add_to_cart_button ajax_add_to_cart"
+												rel="nofollow"
+											>
+												<?php esc_html_e( 'Grab Deal Now', 'motta-child' ); ?>
+											</a>
+										<?php else : ?>
+											<a href="<?php echo esc_url( $deal['url'] ); ?>" class="cr-btn cr-btn--hero">
+												<?php esc_html_e( 'Select Size & Grab Deal', 'motta-child' ); ?>
+											</a>
+										<?php endif; ?>
+										<a class="cr-link-text" href="<?php echo esc_url( $deal['url'] ); ?>">
+											<?php esc_html_e( 'View details', 'motta-child' ); ?>
+										</a>
+									</div>
+								</div>
+							</article>
+						<?php endforeach; ?>
+					</div>
+
+					<?php if ( count( $dotw_items ) > 1 ) : ?>
+						<div class="cr-dotw__switcher" role="tablist" aria-label="<?php esc_attr_e( 'More weekly deals', 'motta-child' ); ?>">
+							<?php foreach ( $dotw_items as $d_idx => $deal ) : ?>
+								<button
+									type="button"
+									class="cr-dotw__thumb-btn<?php echo 0 === $d_idx ? ' is-active' : ''; ?>"
+									data-cr-dotw-btn="<?php echo esc_attr( $d_idx ); ?>"
+									aria-selected="<?php echo 0 === $d_idx ? 'true' : 'false'; ?>"
+								>
+									<img src="<?php echo esc_url( $deal['thumb'] ); ?>" alt="" width="44" height="44" loading="lazy">
+									<span><?php echo esc_html( wp_trim_words( $deal['name'], 4, '...' ) ); ?></span>
+								</button>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<!-- 2. CATEGORY ICON GRID (3 Rows x 4 Columns from categories.json + webp/) -->
 	<?php if ( ! empty( $cats_html ) ) : ?>

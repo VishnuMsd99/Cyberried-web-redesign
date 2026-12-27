@@ -207,6 +207,20 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_url", 'cyberried_home_hero', "Slide {$i}: Custom Link URL (Optional)", '', 'url' );
 	}
 
+	// 1B. Deal of the Week Section.
+	$wp_customize->add_section(
+		'cyberried_home_dotw',
+		array(
+			'title'       => __( '1B. Deal of the Week (Auto-Fetch)', 'motta-child' ),
+			'description' => __( 'Automatically pulls in-stock jerseys from the Deal of the Week WooCommerce category.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
+		)
+	);
+	cyberried_add_customizer_field( $wp_customize, 'cr_dotw_enabled', 'cyberried_home_dotw', 'Enable Deal of the Week Section', true, 'checkbox' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_dotw_title', 'cyberried_home_dotw', 'Animated Heading Text', 'Deal of the Week' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_dotw_slug', 'cyberried_home_dotw', 'Category Slug', 'deal-of-the-week' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_dotw_show_countdown', 'cyberried_home_dotw', 'Show Weekly Countdown Timer', true, 'checkbox' );
+
 	// 2. Category Icon Grid (3 Rows driven by categories.json + editable overrides).
 	$wp_customize->add_section(
 		'cyberried_home_explore',

@@ -138,8 +138,64 @@
 		});
 	}
 
+	function initDealOfTheWeek() {
+		const root = document.querySelector('[data-cr-dotw]');
+		if (!root) return;
+
+		const panels = Array.from(root.querySelectorAll('[data-cr-dotw-panel]'));
+		const buttons = Array.from(root.querySelectorAll('[data-cr-dotw-btn]'));
+
+		buttons.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				const target = btn.getAttribute('data-cr-dotw-btn');
+				panels.forEach(function (p) {
+					p.classList.toggle('is-active', p.getAttribute('data-cr-dotw-panel') === target);
+				});
+				buttons.forEach(function (b) {
+					const active = b.getAttribute('data-cr-dotw-btn') === target;
+					b.classList.toggle('is-active', active);
+					b.setAttribute('aria-selected', active ? 'true' : 'false');
+				});
+			});
+		});
+
+		const timers = Array.from(root.querySelectorAll('[data-cr-countdown]'));
+		if (!timers.length) return;
+
+		function pad(n) {
+			return n < 10 ? '0' + n : String(n);
+		}
+
+		function updateTimers() {
+			const nowSec = Math.floor(Date.now() / 1000);
+			timers.forEach(function (el) {
+				const endSec = parseInt(el.getAttribute('data-cr-countdown'), 10);
+				if (!endSec) return;
+				const diff = Math.max(0, endSec - nowSec);
+
+				const d = Math.floor(diff / 86400);
+				const h = Math.floor((diff % 86400) / 3600);
+				const m = Math.floor((diff % 3600) / 60);
+				const s = diff % 60;
+
+				const dEl = el.querySelector('[data-cd="d"]');
+				const hEl = el.querySelector('[data-cd="h"]');
+				const mEl = el.querySelector('[data-cd="m"]');
+				const sEl = el.querySelector('[data-cd="s"]');
+				if (dEl) dEl.textContent = pad(d);
+				if (hEl) hEl.textContent = pad(h);
+				if (mEl) mEl.textContent = pad(m);
+				if (sEl) sEl.textContent = pad(s);
+			});
+		}
+
+		updateTimers();
+		window.setInterval(updateTimers, 1000);
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initHeroSlider();
+		initDealOfTheWeek();
 		initTrackScrollers();
 		initCouponCopy();
 	});

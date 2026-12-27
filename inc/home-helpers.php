@@ -171,6 +171,111 @@ function cyberried_get_home_hero_slides() {
 }
 
 /**
+ * Fetch active Deal of the Week products from WooCommerce category (default: deal-of-the-week),
+ * returning formatted price, savings, gallery image, and countdown target timestamp.
+ *
+ * @param int $limit Max deals to display in the spotlight switcher.
+ * @return array
+ */
+function cyberried_get_deal_of_the_week_items( $limit = 5 ) {
+	if ( ! get_theme_mod( 'cr_dotw_enabled', true ) || ! function_exists( 'wc_get_products' ) ) {
+		return array();
+	}
+
+	$slug = sanitize_title( get_theme_mod( 'cr_dotw_slug', 'deal-of-the-week' ) );
+	if ( '' === $slug ) {
+		$slug = 'deal-of-the-week';
+	}
+
+	$products = wc_get_products(
+		array(
+			'status'       => 'publish',
+			'limit'        => $limit,
+			'stock_status' => 'instock',
+			'category'     => array( $slug ),
+			'orderby'      => 'date',
+			'order'        => 'DESC',
+		)
+	);
+
+	// Fallback to currently on-sale products if category is temporarily empty.
+	if ( empty( $products ) && function_exists( 'wc_get_product_ids_on_sale' ) ) {
+		$sale_ids = array_slice( wc_get_product_ids_on_sale(), 0, $limit );
+		if ( ! empty( $sale_ids ) ) {
+			$products = wc_get_products(
+				array(
+					'status'       => 'publish',
+					'include'      => $sale_ids,
+					'stock_status' => 'instock',
+					'limit'        => $limit,
+				)
+			);
+		}
+	}
+
+	if ( empty( $products ) ) {
+		return array();
+	}
+
+	// Default weekly end timestamp (upcoming Sunday 23:59:59 in site timezone).
+	$now               = new DateTimeImmutable( 'now', wp_timezone() );
+	$days_until_sunday = 7 - (int) $now->format( 'N' );
+	$weekly_end_ts     = $now->modify( "+{$days_until_sunday} days" )->setTime( 23, 59, 59 )->getTimestamp();
+
+	$deals = array();
+	foreach ( $products as $product ) {
+		$img_id      = $product->get_image_id();
+		$img_url     = $img_id ? wp_get_attachment_image_url( $img_id, 'large' ) : wc_placeholder_img_src( 'large' );
+		$thumb_url   = $img_id ? wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' ) : $img_url;
+		$gallery_ids = $product->get_gallery_image_ids();
+		$hover_url   = ! empty( $gallery_ids ) ? wp_get_attachment_image_url( $gallery_ids[0], 'large' ) : '';
+
+		if ( $product->is_type( 'variable' ) ) {
+			$reg = (float) $product->get_variation_regular_price( 'min', true );
+			$sal = (float) $product->get_variation_sale_price( 'min', true );
+		} else {
+			$reg = (float) $product->get_regular_price();
+			$sal = (float) $product->get_sale_price();
+		}
+
+		$discount_pct = 0;
+		$savings_html = '';
+		if ( $product->is_on_sale() && $reg > 0 && $sal > 0 && $sal < $reg ) {
+			$discount_pct = (int) round( ( ( $reg - $sal ) / $reg ) * 100 );
+			$savings_html = wc_price( $reg - $sal );
+		}
+
+		$sale_to = $product->get_date_on_sale_to();
+		$end_ts  = ( $sale_to && $sale_to->getTimestamp() > time() ) ? $sale_to->getTimestamp() : $weekly_end_ts;
+
+		$raw_desc = $product->get_short_description();
+		if ( '' === trim( wp_strip_all_tags( $raw_desc ) ) ) {
+			$raw_desc = $product->get_description();
+		}
+		$excerpt = wp_trim_words( wp_strip_all_tags( (string) $raw_desc ), 22, '...' );
+
+		$deals[] = array(
+			'id'           => $product->get_id(),
+			'name'         => $product->get_name(),
+			'url'          => $product->get_permalink(),
+			'sku'          => $product->get_sku(),
+			'price_html'   => $product->get_price_html(),
+			'discount_pct' => $discount_pct,
+			'savings_html' => $savings_html,
+			'image'        => $img_url,
+			'thumb'        => $thumb_url,
+			'hover_image'  => $hover_url ? $hover_url : '',
+			'excerpt'      => $excerpt,
+			'end_ts'       => $end_ts,
+			'is_simple'    => $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock(),
+			'atc_url'      => $product->add_to_cart_url(),
+		);
+	}
+
+	return $deals;
+}
+
+/**
  * Resolve the 3-row 4-column category icon sections from categories.json,
  * pairing each item with its live WooCommerce category link and WebP/PNG icon.
  *
