@@ -1,6 +1,6 @@
 /**
  * Cyberried Store • Category Icons (3 rows x 4 columns)
- * Keeps all 4 columns visible on mobile and scales cleanly on desktop.
+ * Matches the main .cr-container width on desktop while keeping all 4 columns visible on mobile.
  */
 .cyb-cats {
 	--accent: #075bd5;
@@ -8,9 +8,9 @@
 	--ink: #24272d;
 	color: var(--ink);
 	width: 100%;
-	max-width: 960px;
+	max-width: 100%;
 	margin: 0 auto;
-	padding: 8px 16px;
+	padding: 0;
 	font-family: "Poppins", var(--mt-font__main, inherit), sans-serif;
 }
 
@@ -21,7 +21,7 @@
 }
 
 .cyb-cats .cyb-cats__group {
-	margin: 0 0 28px;
+	margin: 0 0 32px;
 }
 
 .cyb-cats .cyb-cats__group:last-child {
@@ -33,7 +33,7 @@
 	align-items: center;
 	justify-content: space-between;
 	min-height: 44px;
-	margin-bottom: 8px;
+	margin-bottom: 14px;
 	padding: 0;
 	position: static;
 	height: auto;
@@ -43,7 +43,7 @@
 }
 
 .cyb-cats h2 {
-	font-size: clamp(18px, 2vw, 22px);
+	font-size: clamp(18px, 2vw, 24px);
 	line-height: 1.2;
 	letter-spacing: -0.02em;
 	margin: 0;
@@ -101,7 +101,7 @@
 .cyb-cats .items {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: clamp(8px, 2.2vw, 20px);
+	gap: 20px;
 }
 
 .cyb-cats .cyb-cats__item {
@@ -123,18 +123,20 @@
 .cyb-cats .art {
 	display: grid;
 	width: 100%;
-	aspect-ratio: 1;
+	aspect-ratio: 4 / 3;
 	place-items: center;
-	border-radius: 16%;
-	background: radial-gradient(ellipse 37% 4% at 50% 90%, rgba(11, 49, 88, 0.14), transparent), var(--tile);
+	border-radius: 16px;
+	background: radial-gradient(ellipse 37% 6% at 50% 90%, rgba(11, 49, 88, 0.14), transparent), var(--tile);
 	box-shadow: 0 6px 18px rgba(11, 49, 88, 0.08);
-	margin-bottom: 8px;
+	margin-bottom: 10px;
+	padding: 10px;
 	transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .cyb-cats .art img {
-	width: 94%;
-	height: auto;
+	width: auto;
+	height: 88%;
+	max-width: 84%;
 	display: block;
 	aspect-ratio: 1;
 	object-fit: contain;
@@ -146,16 +148,23 @@
 	box-shadow: 0 12px 26px rgba(11, 49, 88, 0.14);
 }
 
-@media (max-width: 630px) {
-	.cyb-cats {
-		max-width: 630px;
-		padding: 6px 2px;
-	}
+@media (max-width: 820px) {
 	.cyb-cats .cyb-cats__group {
-		margin-bottom: 22px;
+		margin-bottom: 24px;
 	}
 	.cyb-cats .items {
 		gap: clamp(6px, 2.3vw, 14px);
+	}
+	.cyb-cats .art {
+		aspect-ratio: 1;
+		border-radius: 16%;
+		padding: 0;
+		margin-bottom: 8px;
+	}
+	.cyb-cats .art img {
+		width: 94%;
+		height: auto;
+		max-width: 94%;
 	}
 }
 
