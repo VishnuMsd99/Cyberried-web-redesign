@@ -2,20 +2,38 @@
 /**
  * Motta Child Theme bootstrap.
  *
- * Loads parent Motta styles and conditionally enqueues page-scoped assets
- * so existing Header, Footer, Shop, and Product pages remain unaffected.
+ * Loads parent Motta styles, optional Top Moving Marquee Bar,
+ * and page-scoped assets so existing Header, Footer, and Shop stay untouched.
  *
  * @package Motta_Child
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CYBERRIED_CHILD_VERSION', '1.0.0' );
+define( 'CYBERRIED_CHILD_VERSION', '1.1.0' );
 define( 'CYBERRIED_CHILD_DIR', get_stylesheet_directory() );
 define( 'CYBERRIED_CHILD_URI', get_stylesheet_directory_uri() );
 
 require_once CYBERRIED_CHILD_DIR . '/inc/home-customizer.php';
 require_once CYBERRIED_CHILD_DIR . '/inc/home-helpers.php';
+
+/**
+ * Determine whether the Top Moving Marquee Bar should render on the current page.
+ *
+ * @return bool
+ */
+function cyberried_should_show_marquee() {
+	if ( ! get_theme_mod( 'cr_marquee_enabled', true ) ) {
+		return false;
+	}
+
+	$scope = get_theme_mod( 'cr_marquee_scope', 'home' );
+	if ( 'all' === $scope ) {
+		return true;
+	}
+
+	return is_front_page() || is_page_template( 'page-templates/home-cyberried.php' );
+}
 
 /**
  * Enqueue parent Motta styles and page-scoped child assets.
@@ -34,6 +52,15 @@ function cyberried_child_enqueue_assets() {
 		array( 'motta', 'cyberried-poppins' ),
 		CYBERRIED_CHILD_VERSION
 	);
+
+	if ( cyberried_should_show_marquee() ) {
+		wp_enqueue_style(
+			'cyberried-marquee',
+			CYBERRIED_CHILD_URI . '/assets/css/marquee.css',
+			array( 'motta-child-style' ),
+			CYBERRIED_CHILD_VERSION
+		);
+	}
 
 	if ( is_page_template( 'page-templates/home-cyberried.php' ) ) {
 		$home_css_deps = wp_style_is( 'motta-woocommerce-style', 'registered' )
@@ -57,6 +84,42 @@ function cyberried_child_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'cyberried_child_enqueue_assets', 30 );
+
+/**
+ * Render the Top Moving Marquee Bar right after <body> opens (above Motta Header).
+ */
+function cyberried_render_top_marquee() {
+	if ( ! cyberried_should_show_marquee() ) {
+		return;
+	}
+
+	$items = cyberried_get_marquee_items();
+	if ( empty( $items ) ) {
+		return;
+	}
+
+	$link  = trim( (string) get_theme_mod( 'cr_marquee_link', '' ) );
+	$speed = max( 14, min( 60, absint( get_theme_mod( 'cr_marquee_speed', 28 ) ) ) );
+	?>
+	<div class="cr-marquee" role="region" aria-label="<?php esc_attr_e( 'Store announcements', 'motta-child' ); ?>" style="--cr-marquee-duration: <?php echo esc_attr( $speed ); ?>s;">
+		<div class="cr-marquee__track">
+			<?php for ( $loop = 0; $loop < 2; $loop++ ) : ?>
+				<div class="cr-marquee__group"<?php echo 1 === $loop ? ' aria-hidden="true"' : ''; ?>>
+					<?php foreach ( $items as $text ) : ?>
+						<?php if ( $link ) : ?>
+							<a class="cr-marquee__item" href="<?php echo esc_url( $link ); ?>"<?php echo 1 === $loop ? ' tabindex="-1"' : ''; ?>><?php echo esc_html( $text ); ?></a>
+						<?php else : ?>
+							<span class="cr-marquee__item"><?php echo esc_html( $text ); ?></span>
+						<?php endif; ?>
+						<span class="cr-marquee__sep" aria-hidden="true">&#10022;</span>
+					<?php endforeach; ?>
+				</div>
+			<?php endfor; ?>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'wp_body_open', 'cyberried_render_top_marquee', 5 );
 
 /**
  * Ensure full-width layout without sidebar on the custom Homepage template.

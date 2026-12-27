@@ -1,9 +1,9 @@
 <?php
 /**
- * Data query helpers for the Cyberried custom Homepage.
+ * Data query helpers for the Cyberried custom Homepage & Marquee.
  *
- * Fetches WooCommerce categories, featured/trending products, verified
- * product reviews, offers, and Instagram tiles with reliable image fallbacks.
+ * Fetches Marquee items, Hero slides, Club & Player categories,
+ * featured/trending products, verified reviews, offers, and Instagram tiles.
  *
  * @package Motta_Child
  */
@@ -11,8 +11,29 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Parse Top Moving Marquee Bar messages from Customizer textarea.
+ * Supports | (pipe) or newline separators.
+ *
+ * @return array
+ */
+function cyberried_get_marquee_items() {
+	$default = "FREE SHIPPING ON ORDERS ₹999+ | EMBROIDERED LOGOS, NOT PRINTED | 7-DAY EASY RETURNS | 2026-27 SEASON LIVE NOW | SHIPS PAN-INDIA";
+	$raw     = (string) get_theme_mod( 'cr_marquee_text', $default );
+	$parts   = preg_split( '/[\r\n|]+/', $raw );
+
+	$items = array();
+	foreach ( (array) $parts as $part ) {
+		$clean = trim( wp_strip_all_tags( $part ) );
+		if ( '' !== $clean ) {
+			$items[] = $clean;
+		}
+	}
+
+	return $items;
+}
+
+/**
  * Get the representative image URL for a WooCommerce product category.
- * Scans up to 5 popular in-stock products inside the category if no category thumbnail exists.
  *
  * @param WP_Term $term Category term object.
  * @param string  $size Image size name.
@@ -63,26 +84,26 @@ function cyberried_get_category_image_url( $term, $size = 'woocommerce_thumbnail
 function cyberried_get_home_hero_slides() {
 	$defaults = array(
 		1 => array(
-			'badge'    => 'New season 2025/26',
-			'title'    => 'Latest matchday & fan jerseys',
+			'badge'    => 'Season 2026 · Just landed',
+			'title'    => 'The 2025/26 season drops now.',
 			'subtitle' => 'Match-grade embroidery, breathable fabric, and fresh club drops shipped across India.',
 			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
 			'layout'   => 'split',
 		),
 		2 => array(
-			'badge'    => 'CR7 collection',
-			'title'    => 'Cristiano Ronaldo iconic kits',
+			'badge'    => 'CR7 special edition',
+			'title'    => 'Ronaldo. Every iconic club kit.',
 			'subtitle' => 'Classic Sporting, Manchester, Madrid, and Portugal editions curated for CR7 fans.',
-			'cta'      => 'Explore Ronaldo kits',
+			'cta'      => 'Shop CR7 edition',
 			'slug'     => 'cr7-jersey',
 			'layout'   => 'split',
 		),
 		3 => array(
-			'badge'    => 'Messi collection',
-			'title'    => 'Lionel Messi legacy jerseys',
-			'subtitle' => 'Barcelona retro classics, Argentina world champion kits, and special player editions.',
-			'cta'      => 'Explore Messi kits',
+			'badge'    => 'Messi legacy',
+			'title'    => 'Lionel Messi iconic jerseys.',
+			'subtitle' => 'Barcelona classics, Argentina world champion kits, and special player editions.',
+			'cta'      => 'Shop Messi edition',
 			'slug'     => 'messi-jersey',
 			'layout'   => 'split',
 		),
@@ -110,7 +131,6 @@ function cyberried_get_home_hero_slides() {
 		$img_id     = absint( get_theme_mod( "cr_hero_{$i}_image", 0 ) );
 		$mob_img_id = absint( get_theme_mod( "cr_hero_{$i}_mobile_image", 0 ) );
 
-		// Skip optional slides 4-5 unless user configured a title or uploaded a photo.
 		if ( $i >= 4 && '' === $title && 0 === $img_id && 0 === $mob_img_id ) {
 			continue;
 		}
@@ -152,16 +172,95 @@ function cyberried_get_home_hero_slides() {
 }
 
 /**
- * Fetch compact Explore Categories cards ordered by Customizer slug list.
+ * Fetch Club Categories styled like the mockup's Shop by Club cards.
  *
  * @return array
  */
-function cyberried_get_home_explore_categories() {
-	$raw_slugs = get_theme_mod(
-		'cr_explore_slugs',
-		'season-jerseys,cr7-jersey,messi-jersey,retro-jersey,embroidery-jersey,special-edition,world-cup-jersey,real-madrid,barcelona-jersey,cricket-jersey'
+function cyberried_get_club_categories() {
+	$default_slugs = 'real-madrid,barcelona-jersey,liverpool-jersey,arsenal,bayern-munich-jersey,manchester-united,manchester-city,ac-milan-jersey,argentina-jersey,portugal-jersey,cricket-jersey,ipl-jersey';
+	$raw_slugs     = get_theme_mod( 'cr_club_slugs', $default_slugs );
+	$slugs         = array_filter( array_map( 'sanitize_title', explode( ',', $raw_slugs ) ) );
+
+	$club_styles = array(
+		'real-madrid'          => array( 'bg' => 'linear-gradient(135deg, #f8e8b0 0%, #e5c976 100%)', 'mono' => 'RM', 'light' => true ),
+		'barcelona-jersey'     => array( 'bg' => 'linear-gradient(135deg, #004d98 0%, #a50044 100%)', 'mono' => 'FCB', 'light' => false ),
+		'liverpool-jersey'     => array( 'bg' => 'linear-gradient(135deg, #c8102e 0%, #7d091c 100%)', 'mono' => 'LFC', 'light' => false ),
+		'arsenal'              => array( 'bg' => 'linear-gradient(135deg, #ef0107 0%, #9c0712 100%)', 'mono' => 'AFC', 'light' => false ),
+		'bayern-munich-jersey' => array( 'bg' => 'linear-gradient(135deg, #dc052d 0%, #103263 100%)', 'mono' => 'FCB', 'light' => false ),
+		'manchester-united'    => array( 'bg' => 'linear-gradient(135deg, #da291c 0%, #1a1a1a 100%)', 'mono' => 'MUFC', 'light' => false ),
+		'manchester-city'      => array( 'bg' => 'linear-gradient(135deg, #6cabdd 0%, #1c2c5b 100%)', 'mono' => 'MCFC', 'light' => false ),
+		'ac-milan-jersey'      => array( 'bg' => 'linear-gradient(135deg, #fb090b 0%, #141414 100%)', 'mono' => 'ACM', 'light' => false ),
+		'argentina-jersey'     => array( 'bg' => 'linear-gradient(135deg, #75aadb 0%, #1c5a99 100%)', 'mono' => 'ARG', 'light' => false ),
+		'portugal-jersey'      => array( 'bg' => 'linear-gradient(135deg, #e42518 0%, #046a38 100%)', 'mono' => 'POR', 'light' => false ),
+		'cricket-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%)', 'mono' => 'IND', 'light' => false ),
+		'ipl-jersey'           => array( 'bg' => 'linear-gradient(135deg, #7c3aed 0%, #1e1b4b 100%)', 'mono' => 'IPL', 'light' => false ),
 	);
-	$slugs = array_filter( array_map( 'sanitize_title', explode( ',', $raw_slugs ) ) );
+
+	$fallback_gradients = array(
+		'linear-gradient(135deg, #1d2128 0%, #374151 100%)',
+		'linear-gradient(135deg, #0f766e 0%, #134e4a 100%)',
+		'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
+	);
+
+	$items = array();
+	$idx   = 0;
+	foreach ( $slugs as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( ! $term || is_wp_error( $term ) || 0 === (int) $term->count ) {
+			continue;
+		}
+		$link = get_term_link( $term );
+		if ( is_wp_error( $link ) ) {
+			continue;
+		}
+
+		$style    = isset( $club_styles[ $slug ] ) ? $club_styles[ $slug ] : array(
+			'bg'    => $fallback_gradients[ $idx % count( $fallback_gradients ) ],
+			'mono'  => strtoupper( mb_substr( preg_replace( '/[^a-zA-Z]/', '', $term->name ), 0, 3 ) ),
+			'light' => false,
+		);
+		$thumb_id = absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
+		$thumb    = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'thumbnail' ) : '';
+
+		$items[] = array(
+			'name'  => $term->name,
+			'count' => (int) $term->count,
+			'url'   => $link,
+			'bg'    => $style['bg'],
+			'mono'  => $style['mono'],
+			'light' => ! empty( $style['light'] ),
+			'thumb' => $thumb,
+		);
+		++$idx;
+	}
+
+	return $items;
+}
+
+/**
+ * Fetch Player & Collection Categories styled like the mockup's Shop by Player cards.
+ *
+ * @return array
+ */
+function cyberried_get_player_categories() {
+	$default_slugs = 'cr7-jersey,messi-jersey,neymar-jersey,david-beckham,maldini-jersey,kaka-jersey,retro-jersey,season-jerseys,embroidery-jersey,special-edition,world-cup-jersey,five-sleeve-jersey';
+	$raw_slugs     = get_theme_mod( 'cr_player_slugs', $default_slugs );
+	$slugs         = array_filter( array_map( 'sanitize_title', explode( ',', $raw_slugs ) ) );
+
+	$meta_map = array(
+		'cr7-jersey'         => array( 'bg' => 'linear-gradient(135deg, #b91c1c 0%, #18181b 100%)', 'num' => '7', 'sub' => 'CR7 Collection' ),
+		'messi-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)', 'num' => '10', 'sub' => 'GOAT Edition' ),
+		'neymar-jersey'      => array( 'bg' => 'linear-gradient(135deg, #eab308 0%, #15803d 100%)', 'num' => '11', 'sub' => 'Selecao & Club' ),
+		'david-beckham'      => array( 'bg' => 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)', 'num' => '23', 'sub' => 'Classic Icons' ),
+		'maldini-jersey'     => array( 'bg' => 'linear-gradient(135deg, #991b1b 0%, #111827 100%)', 'num' => '3', 'sub' => 'Milan Legend' ),
+		'kaka-jersey'        => array( 'bg' => 'linear-gradient(135deg, #1d4ed8 0%, #172554 100%)', 'num' => '22', 'sub' => 'Retro Classics' ),
+		'retro-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0f766e 0%, #134e4a 100%)', 'num' => '90s', 'sub' => 'Retro Vault' ),
+		'season-jerseys'     => array( 'bg' => 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', 'num' => '26', 'sub' => 'New Season' ),
+		'embroidery-jersey'  => array( 'bg' => 'linear-gradient(135deg, #334155 0%, #0f172a 100%)', 'num' => 'PRO', 'sub' => 'Embroidered' ),
+		'special-edition'    => array( 'bg' => 'linear-gradient(135deg, #6d28d9 0%, #312e81 100%)', 'num' => 'SE', 'sub' => 'Limited Drop' ),
+		'world-cup-jersey'   => array( 'bg' => 'linear-gradient(135deg, #059669 0%, #064e3b 100%)', 'num' => 'WC', 'sub' => 'International' ),
+		'five-sleeve-jersey' => array( 'bg' => 'linear-gradient(135deg, #475569 0%, #1e293b 100%)', 'num' => '5S', 'sub' => 'Oversized Fit' ),
+	);
 
 	$items = array();
 	foreach ( $slugs as $slug ) {
@@ -169,18 +268,27 @@ function cyberried_get_home_explore_categories() {
 		if ( ! $term || is_wp_error( $term ) || 0 === (int) $term->count ) {
 			continue;
 		}
-
 		$link = get_term_link( $term );
 		if ( is_wp_error( $link ) ) {
 			continue;
 		}
 
+		$meta  = isset( $meta_map[ $slug ] ) ? $meta_map[ $slug ] : array(
+			'bg'  => 'linear-gradient(135deg, #1d2128 0%, #334155 100%)',
+			'num' => '',
+			'sub' => __( 'Collection', 'motta-child' ),
+		);
+		$image = cyberried_get_category_image_url( $term, 'woocommerce_thumbnail' );
+
 		$items[] = array(
-			'name'  => $term->name,
-			'slug'  => $term->slug,
-			'count' => (int) $term->count,
-			'url'   => $link,
-			'image' => cyberried_get_category_image_url( $term, 'woocommerce_thumbnail' ),
+			'name'    => $term->name,
+			'count'   => (int) $term->count,
+			'url'     => $link,
+			'bg'      => $meta['bg'],
+			'num'     => $meta['num'],
+			'sub'     => $meta['sub'],
+			'initial' => strtoupper( mb_substr( $term->name, 0, 1 ) ),
+			'image'   => $image,
 		);
 	}
 
