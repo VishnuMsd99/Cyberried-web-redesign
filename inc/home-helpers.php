@@ -441,6 +441,11 @@ function cyberried_get_google_reviews_data() {
 	);
 
 	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		$status_msg = is_wp_error( $response )
+			? $response->get_error_message()
+			: 'HTTP ' . (int) wp_remote_retrieve_response_code( $response ) . ': ' . wp_trim_words( wp_strip_all_tags( (string) wp_remote_retrieve_body( $response ) ), 25 );
+		update_option( 'cyberried_google_last_status', $status_msg, false );
+
 		// Cache failure briefly (5 minutes) so page load never stalls repeatedly.
 		$existing_pool = get_option( 'cyberried_google_reviews_pool', array() );
 		if ( is_array( $existing_pool ) && ! empty( $existing_pool ) ) {
@@ -461,6 +466,8 @@ function cyberried_get_google_reviews_data() {
 	if ( ! is_array( $body ) ) {
 		return $result;
 	}
+
+	update_option( 'cyberried_google_last_status', 'HTTP 200 OK', false );
 
 	$result['rating'] = isset( $body['rating'] ) ? (float) $body['rating'] : 0.0;
 	$result['total']  = isset( $body['userRatingCount'] ) ? absint( $body['userRatingCount'] ) : 0;

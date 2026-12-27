@@ -550,54 +550,106 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	padding: 36px 0 40px;
 }
 
-/* 3. CUSTOMER REVIEWS (Shadowed Cards + Avatar + Verified Pill) */
+/* 3. CUSTOMER REVIEWS (Beautified Cards + Animated Border Highlight + No Motta Blockquote Overlap) */
 .cr-review-card {
+	position: relative;
 	scroll-snap-align: start;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	padding: 22px;
+	padding: 24px;
 	border-radius: 16px;
 	background-color: var(--cr-surface);
-	border: 1px solid var(--cr-border);
+	border: 1.5px solid var(--cr-border);
 	box-shadow: var(--cr-shadow-sm);
+	overflow: hidden;
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.cr-review-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: linear-gradient(90deg, #0ea5e9, #38bdf8, #075bd5, #0ea5e9);
+	background-size: 200% 100%;
+	opacity: 0.75;
+	transition: opacity 0.28s ease;
+}
+
+.cr-review-card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(14, 165, 233, 0.45);
+	box-shadow: 0 14px 32px rgba(14, 165, 233, 0.12), var(--cr-shadow-md);
+}
+
+.cr-review-card:hover::before {
+	opacity: 1;
+	animation: crBorderFlow 2.2s linear infinite;
+}
+
+@keyframes crBorderFlow {
+	0% {
+		background-position: 0% 50%;
+	}
+	100% {
+		background-position: 200% 50%;
+	}
+}
+
+.cr-review-card__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 14px;
 }
 
 .cr-stars {
 	display: inline-flex;
 	gap: 3px;
-	color: var(--cr-sky);
-	margin-bottom: 12px;
+	color: #f59e0b;
 }
 
 .cr-review-card__quote {
 	margin: 0 0 18px;
 	padding: 0;
 	border: 0;
-	font-size: 0.925rem;
-	line-height: 1.6;
+	font-size: 0.9375rem;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.65;
 	color: var(--cr-ink);
+}
+
+.cr-review-card__quote::before,
+.cr-review-card__quote::after {
+	content: none;
+	display: none;
 }
 
 .cr-review-card__foot {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	padding-top: 12px;
+	gap: 11px;
+	padding-top: 14px;
 	border-top: 1px solid var(--cr-border);
 }
 
 .cr-avatar {
-	flex: 0 0 36px;
-	width: 36px;
-	height: 36px;
+	flex: 0 0 38px;
+	width: 38px;
+	height: 38px;
 	border-radius: 50%;
 	color: #ffffff;
-	font-size: 0.75rem;
+	font-size: 0.78rem;
 	font-weight: 700;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	box-shadow: 0 3px 8px rgba(17, 24, 39, 0.14);
 }
 
 .cr-review-card__author {
@@ -610,6 +662,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-review-card__author strong {
 	color: var(--cr-ink);
+	font-weight: 600;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -625,11 +678,19 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	text-overflow: ellipsis;
 }
 
+.cr-review-card__author a:hover {
+	color: var(--cr-sky-dark);
+	text-decoration: underline;
+}
+
 .cr-verified-pill {
-	font-size: 0.65rem;
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	padding: 4px 8px;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 4px 10px;
 	border-radius: 999px;
 	background-color: #dcfce7;
 	color: #15803d;
@@ -637,6 +698,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-verified-pill--google {
 	background-color: #eef7ff;
+	border: 1px solid #d4e6ff;
 	color: #075bd5;
 }
 
@@ -652,13 +714,13 @@ body.cyberried-custom-home .site-header input[type="search"] {
 .cr-google-summary__badge {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 4px 12px;
+	gap: 7px;
+	padding: 6px 14px;
 	border-radius: 999px;
 	background-color: #ffffff;
 	border: 1px solid var(--cr-border);
 	color: var(--cr-ink);
-	box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+	box-shadow: 0 3px 10px rgba(17, 24, 39, 0.06);
 }
 
 .cr-google-summary__badge strong {
@@ -903,12 +965,15 @@ body.cyberried-custom-home .site-header input[type="search"] {
 @media (prefers-reduced-motion: reduce) {
 	.cr-hero__track,
 	.cr-btn,
+	.cr-review-card,
+	.cr-review-card::before,
 	.cr-offer-card,
 	.cr-kit-card,
 	.cr-kit-card__media img,
 	.cr-ig-tile,
 	.cr-ig-tile img {
 		transition: none;
+		animation: none;
 	}
 }
 
