@@ -224,11 +224,11 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		),
 		2 => array(
 			'title'    => 'Shop by Player',
-			'view_all' => '',
+			'view_all' => '/product-category/jersey/',
 		),
 		3 => array(
 			'title'    => 'Shop by Club',
-			'view_all' => '',
+			'view_all' => '/product-category/jersey/',
 		),
 	);
 

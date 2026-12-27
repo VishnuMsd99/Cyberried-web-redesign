@@ -203,11 +203,11 @@ function cyberried_get_category_icon_sections() {
 		'webp/12-bayern-munich.webp'    => 'bayern-munich-jersey',
 	);
 
-	// Section View all destinations (only set where a real matching destination exists).
+	// Section View all destinations mapped to verified existing store pages/categories.
 	$view_all_defaults = array(
 		1 => '/shop/',
-		2 => '',
-		3 => '',
+		2 => '/product-category/jersey/',
+		3 => '/product-category/jersey/',
 	);
 
 	$sections_out = array();
@@ -221,8 +221,12 @@ function cyberried_get_category_icon_sections() {
 
 		if ( '' !== $raw_view_all ) {
 			if ( '/shop/' === $raw_view_all && function_exists( 'wc_get_page_permalink' ) ) {
-				$shop_link = wc_get_page_permalink( 'shop' );
+				$shop_link    = wc_get_page_permalink( 'shop' );
 				$view_all_url = $shop_link ? $shop_link : home_url( '/shop/' );
+			} elseif ( '/product-category/jersey/' === $raw_view_all ) {
+				$jersey_term = get_term_by( 'slug', 'jersey', 'product_cat' );
+				$jersey_link = ( $jersey_term && ! is_wp_error( $jersey_term ) ) ? get_term_link( $jersey_term ) : '';
+				$view_all_url = ( $jersey_link && ! is_wp_error( $jersey_link ) ) ? $jersey_link : home_url( '/shop/' );
 			} elseif ( 0 === strpos( $raw_view_all, 'http' ) ) {
 				$view_all_url = $raw_view_all;
 			} else {
@@ -324,8 +328,9 @@ function cyberried_get_category_icons_html() {
 				<header class="cyb-cats__head">
 					<h2><?php echo esc_html( $section['title'] ); ?></h2>
 					<?php if ( ! empty( $section['view_all'] ) ) : ?>
-						<a href="<?php echo esc_url( $section['view_all'] ); ?>">
-							<?php esc_html_e( 'View all', 'motta-child' ); ?> &rarr;
+						<a class="cyb-cats__view-all" href="<?php echo esc_url( $section['view_all'] ); ?>">
+							<span><?php esc_html_e( 'View All', 'motta-child' ); ?></span>
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
 						</a>
 					<?php endif; ?>
 				</header>
