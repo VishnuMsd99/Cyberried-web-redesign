@@ -17,8 +17,8 @@ $offers        = cyberried_get_home_offers();
 $trending      = cyberried_get_home_trending_products( 8 );
 $ig_items      = cyberried_get_home_instagram_items();
 $shop_url      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-$ig_handle     = get_theme_mod( 'cr_ig_handle', '@cyberriedstore' );
-$ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberriedstore/' );
+$ig_handle     = get_theme_mod( 'cr_ig_handle', '@cyberried_store' );
+$ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
 ?>
 
 <main id="cr-home" class="cr-home" aria-label="<?php esc_attr_e( 'Storefront Homepage', 'motta-child' ); ?>">

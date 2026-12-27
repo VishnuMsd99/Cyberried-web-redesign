@@ -245,8 +245,8 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		)
 	);
 	cyberried_add_customizer_field( $wp_customize, 'cr_ig_title', 'cyberried_home_instagram', 'Section Heading', 'Spotted on Instagram' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_ig_handle', 'cyberried_home_instagram', 'Instagram Handle', '@cyberriedstore' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_ig_profile_url', 'cyberried_home_instagram', 'Instagram Profile URL', 'https://www.instagram.com/cyberriedstore/', 'url' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_ig_handle', 'cyberried_home_instagram', 'Instagram Handle', '@cyberried_store' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_ig_profile_url', 'cyberried_home_instagram', 'Instagram Profile URL', 'https://www.instagram.com/cyberried_store/', 'url' );
 
 	for ( $i = 1; $i <= 6; $i++ ) {
 		cyberried_add_customizer_image( $wp_customize, "cr_ig_{$i}_image", 'cyberried_home_instagram', "Instagram Tile {$i}: Image (Optional)" );

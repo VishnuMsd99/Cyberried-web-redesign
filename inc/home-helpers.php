@@ -364,7 +364,7 @@ function cyberried_get_home_trending_products( $limit = 8 ) {
  * @return array
  */
 function cyberried_get_home_instagram_items() {
-	$profile_url = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberriedstore/' );
+	$profile_url = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
 	$fallback_products = cyberried_get_home_trending_products( 6 );
 	$items             = array();
 
