@@ -224,7 +224,23 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 								<p class="cr-review-card__quote">&ldquo;<?php echo esc_html( $review['text'] ); ?>&rdquo;</p>
 							</div>
 							<div class="cr-review-card__foot">
-								<span class="cr-avatar" style="background-color: <?php echo esc_attr( $bg_color ); ?>;" aria-hidden="true"><?php echo esc_html( $initials ); ?></span>
+								<span class="cr-avatar" style="background-color: <?php echo esc_attr( $bg_color ); ?>;" aria-hidden="true">
+									<?php if ( ! empty( $review['avatar'] ) ) : ?>
+										<img
+											src="<?php echo esc_url( $review['avatar'] ); ?>"
+											alt=""
+											width="38"
+											height="38"
+											loading="lazy"
+											decoding="async"
+											referrerpolicy="no-referrer"
+											onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"
+										>
+										<span style="display:none;"><?php echo esc_html( $initials ); ?></span>
+									<?php else : ?>
+										<?php echo esc_html( $initials ); ?>
+									<?php endif; ?>
+								</span>
 								<div class="cr-review-card__author">
 									<strong><?php echo esc_html( $review['author'] ); ?></strong>
 									<?php if ( ! empty( $review['url'] ) ) : ?>

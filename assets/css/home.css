@@ -643,6 +643,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	width: 38px;
 	height: 38px;
 	border-radius: 50%;
+	overflow: hidden;
 	color: #ffffff;
 	font-size: 0.78rem;
 	font-weight: 700;
@@ -650,6 +651,13 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	align-items: center;
 	justify-content: center;
 	box-shadow: 0 3px 8px rgba(17, 24, 39, 0.14);
+}
+
+.cr-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
 }
 
 .cr-review-card__author {
