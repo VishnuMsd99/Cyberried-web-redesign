@@ -36,6 +36,17 @@ function cyberried_should_show_marquee() {
 }
 
 /**
+ * Return file modification timestamp for automatic browser cache busting.
+ *
+ * @param string $relative_path Path relative to child theme directory.
+ * @return string
+ */
+function cyberried_asset_ver( $relative_path ) {
+	$full_path = CYBERRIED_CHILD_DIR . '/' . ltrim( $relative_path, '/' );
+	return file_exists( $full_path ) ? (string) filemtime( $full_path ) : CYBERRIED_CHILD_VERSION;
+}
+
+/**
  * Enqueue parent Motta styles and page-scoped child assets.
  */
 function cyberried_child_enqueue_assets() {
@@ -50,14 +61,14 @@ function cyberried_child_enqueue_assets() {
 		'motta-child-style',
 		get_stylesheet_uri(),
 		array( 'motta', 'cyberried-poppins' ),
-		CYBERRIED_CHILD_VERSION
+		cyberried_asset_ver( 'style.css' )
 	);
 
 	wp_register_style(
 		'cyberried-cats',
 		CYBERRIED_CHILD_URI . '/assets/css/cyb-cats.css',
 		array( 'motta-child-style' ),
-		CYBERRIED_CHILD_VERSION
+		cyberried_asset_ver( 'assets/css/cyb-cats.css' )
 	);
 
 	if ( cyberried_should_show_marquee() ) {
@@ -65,7 +76,7 @@ function cyberried_child_enqueue_assets() {
 			'cyberried-marquee',
 			CYBERRIED_CHILD_URI . '/assets/css/marquee.css',
 			array( 'motta-child-style' ),
-			CYBERRIED_CHILD_VERSION
+			cyberried_asset_ver( 'assets/css/marquee.css' )
 		);
 	}
 
@@ -79,14 +90,14 @@ function cyberried_child_enqueue_assets() {
 			'cyberried-home',
 			CYBERRIED_CHILD_URI . '/assets/css/home.css',
 			$home_css_deps,
-			CYBERRIED_CHILD_VERSION
+			cyberried_asset_ver( 'assets/css/home.css' )
 		);
 
 		wp_enqueue_script(
 			'cyberried-home',
 			CYBERRIED_CHILD_URI . '/assets/js/home.js',
 			array(),
-			CYBERRIED_CHILD_VERSION,
+			cyberried_asset_ver( 'assets/js/home.js' ),
 			true
 		);
 	}
