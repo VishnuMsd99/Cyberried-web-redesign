@@ -41,7 +41,7 @@
 			stopAutoplay();
 			timer = window.setInterval(function () {
 				goTo(current + 1);
-			}, 5500);
+			}, 4800);
 		}
 
 		function stopAutoplay() {
@@ -99,10 +99,67 @@
 			startAutoplay();
 		}, { passive: true });
 
+		viewport.addEventListener('touchcancel', startAutoplay, { passive: true });
+
 		startAutoplay();
 	}
 
 	function initTrackScrollers() {
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const controllers = {};
+
+		function scrollTrackStep(track, direction, isAuto) {
+			const firstItem = track.firstElementChild;
+			const cardStep = firstItem ? Math.round(firstItem.getBoundingClientRect().width + 16) : 320;
+			const step = isAuto ? cardStep : Math.max(cardStep, Math.round(track.clientWidth * 0.75));
+			const maxScroll = track.scrollWidth - track.clientWidth;
+
+			if (maxScroll <= 4) return;
+
+			if (direction > 0 && track.scrollLeft >= maxScroll - 8) {
+				track.scrollTo({ left: 0, behavior: 'smooth' });
+			} else if (direction < 0 && track.scrollLeft <= 8) {
+				track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+			} else {
+				track.scrollBy({
+					left: direction * step,
+					behavior: 'smooth',
+				});
+			}
+		}
+
+		document.querySelectorAll('[data-cr-track]').forEach(function (track) {
+			const name = track.getAttribute('data-cr-track');
+			const intervalMs = 'reviews' === name ? 4200 : 4800;
+			let timer = null;
+
+			function stop() {
+				if (timer) {
+					window.clearInterval(timer);
+					timer = null;
+				}
+			}
+
+			function start() {
+				if (reduceMotion) return;
+				stop();
+				timer = window.setInterval(function () {
+					scrollTrackStep(track, 1, true);
+				}, intervalMs);
+			}
+
+			track.addEventListener('mouseenter', stop);
+			track.addEventListener('mouseleave', start);
+			track.addEventListener('focusin', stop);
+			track.addEventListener('focusout', start);
+			track.addEventListener('touchstart', stop, { passive: true });
+			track.addEventListener('touchend', start, { passive: true });
+			track.addEventListener('touchcancel', start, { passive: true });
+
+			controllers[name] = { start: start, stop: stop };
+			start();
+		});
+
 		document.querySelectorAll('[data-cr-scroll-prev], [data-cr-scroll-next]').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				const isPrev = btn.hasAttribute('data-cr-scroll-prev');
@@ -110,11 +167,10 @@
 				const track = document.querySelector('[data-cr-track="' + targetName + '"]');
 				if (!track) return;
 
-				const step = Math.max(280, Math.round(track.clientWidth * 0.75));
-				track.scrollBy({
-					left: isPrev ? -step : step,
-					behavior: 'smooth',
-				});
+				scrollTrackStep(track, isPrev ? -1 : 1, false);
+				if (controllers[targetName]) {
+					controllers[targetName].start();
+				}
 			});
 		});
 	}
@@ -144,20 +200,52 @@
 
 		const panels = Array.from(root.querySelectorAll('[data-cr-dotw-panel]'));
 		const buttons = Array.from(root.querySelectorAll('[data-cr-dotw-btn]'));
+		let activeIdx = 0;
+		let dotwTimer = null;
 
-		buttons.forEach(function (btn) {
+		function activateDeal(targetIdx) {
+			activeIdx = (targetIdx + buttons.length) % buttons.length;
+			const target = buttons[activeIdx].getAttribute('data-cr-dotw-btn');
+			panels.forEach(function (p) {
+				p.classList.toggle('is-active', p.getAttribute('data-cr-dotw-panel') === target);
+			});
+			buttons.forEach(function (b) {
+				const active = b.getAttribute('data-cr-dotw-btn') === target;
+				b.classList.toggle('is-active', active);
+				b.setAttribute('aria-selected', active ? 'true' : 'false');
+			});
+		}
+
+		function stopDealCycle() {
+			if (dotwTimer) {
+				window.clearInterval(dotwTimer);
+				dotwTimer = null;
+			}
+		}
+
+		function startDealCycle() {
+			if (buttons.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			stopDealCycle();
+			dotwTimer = window.setInterval(function () {
+				activateDeal(activeIdx + 1);
+			}, 6500);
+		}
+
+		buttons.forEach(function (btn, idx) {
 			btn.addEventListener('click', function () {
-				const target = btn.getAttribute('data-cr-dotw-btn');
-				panels.forEach(function (p) {
-					p.classList.toggle('is-active', p.getAttribute('data-cr-dotw-panel') === target);
-				});
-				buttons.forEach(function (b) {
-					const active = b.getAttribute('data-cr-dotw-btn') === target;
-					b.classList.toggle('is-active', active);
-					b.setAttribute('aria-selected', active ? 'true' : 'false');
-				});
+				activateDeal(idx);
+				startDealCycle();
 			});
 		});
+
+		root.addEventListener('mouseenter', stopDealCycle);
+		root.addEventListener('mouseleave', startDealCycle);
+		root.addEventListener('focusin', stopDealCycle);
+		root.addEventListener('focusout', startDealCycle);
+		root.addEventListener('touchstart', stopDealCycle, { passive: true });
+		root.addEventListener('touchend', startDealCycle, { passive: true });
+
+		startDealCycle();
 
 		const timers = Array.from(root.querySelectorAll('[data-cr-countdown]'));
 		if (!timers.length) return;

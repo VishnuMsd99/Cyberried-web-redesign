@@ -524,6 +524,7 @@ add_shortcode( 'cyberried_category_icons', 'cyberried_category_icons_shortcode' 
 function cyberried_clear_google_reviews_cache() {
 	delete_transient( 'cyberried_google_reviews_v1' );
 	delete_transient( 'cyberried_google_reviews_v2' );
+	delete_transient( 'cyberried_google_reviews_v3' );
 }
 add_action( 'customize_save_after', 'cyberried_clear_google_reviews_cache' );
 
@@ -551,7 +552,7 @@ function cyberried_get_google_reviews_data() {
 	}
 
 	$cred_hash = md5( $place_id . '|' . $api_key . '|' . $min_rating );
-	$cached    = get_transient( 'cyberried_google_reviews_v2' );
+	$cached    = get_transient( 'cyberried_google_reviews_v3' );
 
 	if ( is_array( $cached ) && isset( $cached['hash'] ) && $cached['hash'] === $cred_hash ) {
 		$cached_data             = $cached['data'];
@@ -584,7 +585,7 @@ function cyberried_get_google_reviews_data() {
 			$result['reviews'] = array_values( $existing_pool );
 		}
 		set_transient(
-			'cyberried_google_reviews_v2',
+			'cyberried_google_reviews_v3',
 			array(
 				'hash' => $cred_hash,
 				'data' => $result,
@@ -616,7 +617,11 @@ function cyberried_get_google_reviews_data() {
 			$text  = isset( $rev['text']['text'] ) ? trim( wp_strip_all_tags( (string) $rev['text']['text'] ) ) : '';
 			$name  = isset( $rev['authorAttribution']['displayName'] ) ? trim( (string) $rev['authorAttribution']['displayName'] ) : '';
 			$uri   = isset( $rev['authorAttribution']['uri'] ) ? esc_url_raw( (string) $rev['authorAttribution']['uri'] ) : '';
-			$photo = isset( $rev['authorAttribution']['photoUri'] ) ? esc_url_raw( (string) $rev['authorAttribution']['photoUri'] ) : '';
+			$photo = isset( $rev['authorAttribution']['photoUri'] ) ? trim( (string) $rev['authorAttribution']['photoUri'] ) : '';
+			if ( 0 === strpos( $photo, '//' ) ) {
+				$photo = 'https:' . $photo;
+			}
+			$photo = $photo ? esc_url_raw( $photo ) : '';
 			$when  = isset( $rev['relativePublishTimeDescription'] ) ? sanitize_text_field( (string) $rev['relativePublishTimeDescription'] ) : '';
 
 			if ( $stars < $min_rating || '' === $text || '' === $name ) {
@@ -644,7 +649,7 @@ function cyberried_get_google_reviews_data() {
 	$result['reviews'] = array_values( $pool );
 
 	set_transient(
-		'cyberried_google_reviews_v2',
+		'cyberried_google_reviews_v3',
 		array(
 			'hash' => $cred_hash,
 			'data' => $result,

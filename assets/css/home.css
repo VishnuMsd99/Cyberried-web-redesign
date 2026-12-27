@@ -1015,6 +1015,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
+	min-height: 220px;
 	padding: 24px;
 	border-radius: 16px;
 	background-color: var(--cr-surface);
@@ -1102,6 +1103,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	height: 38px;
 	border-radius: 50%;
 	overflow: hidden;
+	border: 2px solid #ffffff;
 	color: #ffffff;
 	font-size: 0.78rem;
 	font-weight: 700;
