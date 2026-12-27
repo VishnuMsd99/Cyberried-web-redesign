@@ -635,6 +635,36 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	color: #15803d;
 }
 
+.cr-verified-pill--google {
+	background-color: #eef7ff;
+	color: #075bd5;
+}
+
+.cr-google-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 8px;
+	font-size: 0.875rem;
+}
+
+.cr-google-summary__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background-color: #ffffff;
+	border: 1px solid var(--cr-border);
+	color: var(--cr-ink);
+	box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
+}
+
+.cr-google-summary__badge strong {
+	color: #d97706;
+}
+
 /* 4. OFFERS SLIDER (Elevated Rounded Cards) */
 .cr-offer-card {
 	scroll-snap-align: start;

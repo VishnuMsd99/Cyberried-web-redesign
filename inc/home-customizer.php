@@ -257,21 +257,37 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_cat_item_{$idx}_slug", 'cyberried_home_explore', "Icon {$idx}: Category Slug", $def['slug'] );
 	}
 
-	// 3. Reviews Section.
+	// 3. Reviews Section (Google Places API + WooCommerce Store Reviews).
 	$wp_customize->add_section(
 		'cyberried_home_reviews',
 		array(
-			'title' => __( '3. Customer Reviews', 'motta-child' ),
-			'panel' => 'cyberried_home_panel',
+			'title'       => __( '3. Customer Reviews (Google API)', 'motta-child' ),
+			'description' => __( 'Connect Google Places API (New) to show live Google Rating & rotating reviews cached every 24 hours.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
 		)
 	);
 	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_title', 'cyberried_home_reviews', 'Section Heading', 'What fans are saying.' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_subtitle', 'cyberried_home_reviews', 'Section Subtitle', 'Over 10,000+ orders shipped · 4.8★ average rating' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_subtitle', 'cyberried_home_reviews', 'Fallback Subtitle (used before Google API connects)', 'Over 10,000+ orders shipped · 4.8★ average rating' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_google_place_id', 'cyberried_home_reviews', 'Google Place ID (e.g. ChIJ...)', '' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_google_api_key', 'cyberried_home_reviews', 'Google Places API Key (Server-side only)', '' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_google_maps_url', 'cyberried_home_reviews', 'Google Maps Business Link (Read/Write Reviews)', '', 'url' );
+	cyberried_add_customizer_field(
+		$wp_customize,
+		'cr_google_min_rating',
+		'cyberried_home_reviews',
+		'Minimum Star Rating to Show',
+		'4',
+		'select',
+		array(
+			'4' => __( '4 Stars & Above', 'motta-child' ),
+			'5' => __( '5 Stars Only', 'motta-child' ),
+		)
+	);
 
 	for ( $i = 1; $i <= 4; $i++ ) {
-		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_name", 'cyberried_home_reviews', "Review {$i}: Customer Name (Optional override)", '' );
-		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_text", 'cyberried_home_reviews', "Review {$i}: Quote (Optional override)", '', 'textarea' );
-		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_tag", 'cyberried_home_reviews', "Review {$i}: Product / City Tag", '' );
+		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_name", 'cyberried_home_reviews', "Manual Review {$i}: Customer Name (Optional)", '' );
+		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_text", 'cyberried_home_reviews', "Manual Review {$i}: Quote (Optional)", '', 'textarea' );
+		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_tag", 'cyberried_home_reviews', "Manual Review {$i}: Product / City Tag", '' );
 	}
 
 	// 4. Offers Slider Section.

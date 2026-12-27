@@ -388,78 +388,222 @@ function cyberried_category_icons_shortcode() {
 add_shortcode( 'cyberried_category_icons', 'cyberried_category_icons_shortcode' );
 
 /**
- * Fetch verified WooCommerce customer reviews, supplemented by Customizer slots.
- *
- * @return array
+ * Clear cached Google Reviews when Customizer settings are saved.
  */
-function cyberried_get_home_reviews() {
-	$reviews = array();
+function cyberried_clear_google_reviews_cache() {
+	delete_transient( 'cyberried_google_reviews_v1' );
+}
+add_action( 'customize_save_after', 'cyberried_clear_google_reviews_cache' );
+
+/**
+ * Fetch and cache Google Places API (New) reviews for 24 hours,
+ * accumulating unique reviews into a local WP option for timed rotation.
+ *
+ * @return array{rating: float, total: int, maps_url: string, reviews: array}
+ */
+function cyberried_get_google_reviews_data() {
+	$place_id   = trim( (string) get_theme_mod( 'cr_google_place_id', '' ) );
+	$api_key    = trim( (string) get_theme_mod( 'cr_google_api_key', '' ) );
+	$maps_url   = trim( (string) get_theme_mod( 'cr_google_maps_url', '' ) );
+	$min_rating = max( 4, min( 5, absint( get_theme_mod( 'cr_google_min_rating', 4 ) ) ) );
+
+	$result = array(
+		'rating'   => 0.0,
+		'total'    => 0,
+		'maps_url' => $maps_url,
+		'reviews'  => array(),
+	);
+
+	if ( '' === $place_id || '' === $api_key ) {
+		return $result;
+	}
+
+	$cred_hash = md5( $place_id . '|' . $api_key . '|' . $min_rating );
+	$cached    = get_transient( 'cyberried_google_reviews_v1' );
+
+	if ( is_array( $cached ) && isset( $cached['hash'] ) && $cached['hash'] === $cred_hash ) {
+		$cached_data             = $cached['data'];
+		$cached_data['maps_url'] = $maps_url;
+		return $cached_data;
+	}
+
+	$endpoint = 'https://places.googleapis.com/v1/places/' . rawurlencode( $place_id );
+	$response = wp_remote_get(
+		$endpoint,
+		array(
+			'timeout' => 8,
+			'headers' => array(
+				'Content-Type'     => 'application/json',
+				'X-Goog-Api-Key'   => $api_key,
+				'X-Goog-FieldMask' => 'rating,userRatingCount,reviews.rating,reviews.text,reviews.relativePublishTimeDescription,reviews.authorAttribution',
+			),
+		)
+	);
+
+	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		// Cache failure briefly (5 minutes) so page load never stalls repeatedly.
+		$existing_pool = get_option( 'cyberried_google_reviews_pool', array() );
+		if ( is_array( $existing_pool ) && ! empty( $existing_pool ) ) {
+			$result['reviews'] = array_values( $existing_pool );
+		}
+		set_transient(
+			'cyberried_google_reviews_v1',
+			array(
+				'hash' => $cred_hash,
+				'data' => $result,
+			),
+			5 * MINUTE_IN_SECONDS
+		);
+		return $result;
+	}
+
+	$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
+	if ( ! is_array( $body ) ) {
+		return $result;
+	}
+
+	$result['rating'] = isset( $body['rating'] ) ? (float) $body['rating'] : 0.0;
+	$result['total']  = isset( $body['userRatingCount'] ) ? absint( $body['userRatingCount'] ) : 0;
+
+	// Accumulate unique Google reviews over time in a capped local pool (max 50).
+	$pool = get_option( 'cyberried_google_reviews_pool', array() );
+	if ( ! is_array( $pool ) ) {
+		$pool = array();
+	}
+
+	if ( ! empty( $body['reviews'] ) && is_array( $body['reviews'] ) ) {
+		foreach ( $body['reviews'] as $rev ) {
+			$stars = isset( $rev['rating'] ) ? absint( $rev['rating'] ) : 0;
+			$text  = isset( $rev['text']['text'] ) ? trim( wp_strip_all_tags( (string) $rev['text']['text'] ) ) : '';
+			$name  = isset( $rev['authorAttribution']['displayName'] ) ? trim( (string) $rev['authorAttribution']['displayName'] ) : '';
+			$uri   = isset( $rev['authorAttribution']['uri'] ) ? esc_url_raw( (string) $rev['authorAttribution']['uri'] ) : '';
+			$when  = isset( $rev['relativePublishTimeDescription'] ) ? sanitize_text_field( (string) $rev['relativePublishTimeDescription'] ) : '';
+
+			if ( $stars < $min_rating || '' === $text || '' === $name ) {
+				continue;
+			}
+
+			$key          = md5( strtolower( $name ) . '|' . mb_substr( $text, 0, 60 ) );
+			$pool[ $key ] = array(
+				'author'  => $name,
+				'text'    => wp_trim_words( $text, 28, '...' ),
+				'rating'  => max( 4, min( 5, $stars ) ),
+				'context' => $when ? sprintf( __( 'Google · %s', 'motta-child' ), $when ) : __( 'Google Review', 'motta-child' ),
+				'url'     => $uri ? $uri : $maps_url,
+				'source'  => 'google',
+			);
+		}
+
+		if ( count( $pool ) > 50 ) {
+			$pool = array_slice( $pool, -50, 50, true );
+		}
+		update_option( 'cyberried_google_reviews_pool', $pool, false );
+	}
+
+	$result['reviews'] = array_values( $pool );
+
+	set_transient(
+		'cyberried_google_reviews_v1',
+		array(
+			'hash' => $cred_hash,
+			'data' => $result,
+		),
+		DAY_IN_SECONDS
+	);
+
+	return $result;
+}
+
+/**
+ * Fetch combined Customer Reviews (Manual + Google Places Pool + Verified WooCommerce Reviews)
+ * with hourly deterministic rotation so visitors see fresh combinations over time.
+ *
+ * @return array{summary: array, items: array}
+ */
+function cyberried_get_home_reviews_bundle() {
+	$manual_reviews = array();
+	$min_rating     = max( 4, min( 5, absint( get_theme_mod( 'cr_google_min_rating', 4 ) ) ) );
 
 	for ( $i = 1; $i <= 4; $i++ ) {
 		$name = trim( (string) get_theme_mod( "cr_review_{$i}_name", '' ) );
 		$text = trim( (string) get_theme_mod( "cr_review_{$i}_text", '' ) );
 		$tag  = trim( (string) get_theme_mod( "cr_review_{$i}_tag", '' ) );
 		if ( $name && $text ) {
-			$reviews[] = array(
+			$manual_reviews[] = array(
 				'author'  => $name,
 				'text'    => $text,
 				'rating'  => 5,
 				'context' => $tag ? $tag : __( 'Verified buyer', 'motta-child' ),
 				'url'     => '',
+				'source'  => 'store',
 			);
 		}
 	}
 
-	$needed = max( 0, 6 - count( $reviews ) );
-	if ( $needed > 0 ) {
-		$comments = get_comments(
-			array(
-				'post_type'  => 'product',
-				'status'     => 'approve',
-				'type'       => 'review',
-				'number'     => $needed * 2,
-				'orderby'    => 'comment_date_gmt',
-				'order'      => 'DESC',
-				'meta_query' => array(
-					array(
-						'key'     => 'rating',
-						'value'   => array( 4, 5 ),
-						'compare' => 'IN',
-					),
+	$google_data    = cyberried_get_google_reviews_data();
+	$google_reviews = ! empty( $google_data['reviews'] ) ? $google_data['reviews'] : array();
+
+	$store_reviews = array();
+	$comments      = get_comments(
+		array(
+			'post_type'  => 'product',
+			'status'     => 'approve',
+			'type'       => 'review',
+			'number'     => 16,
+			'orderby'    => 'comment_date_gmt',
+			'order'      => 'DESC',
+			'meta_query' => array(
+				array(
+					'key'     => 'rating',
+					'value'   => ( 5 === $min_rating ) ? array( 5 ) : array( 4, 5 ),
+					'compare' => 'IN',
 				),
-			)
-		);
+			),
+		)
+	);
 
-		foreach ( $comments as $comment ) {
-			if ( count( $reviews ) >= 6 ) {
-				break;
-			}
-			$body = trim( wp_strip_all_tags( $comment->comment_content ) );
-			if ( mb_strlen( $body ) < 12 ) {
-				continue;
-			}
-			$rating        = max( 4, min( 5, absint( get_comment_meta( $comment->comment_ID, 'rating', true ) ) ) );
-			$product_title = get_the_title( $comment->comment_post_ID );
-			$product_url   = get_permalink( $comment->comment_post_ID );
-
-			$reviews[] = array(
-				'author'  => $comment->comment_author ? $comment->comment_author : __( 'Verified customer', 'motta-child' ),
-				'text'    => wp_trim_words( $body, 26, '...' ),
-				'rating'  => $rating,
-				'context' => $product_title ? wp_trim_words( $product_title, 6, '...' ) : __( 'Verified purchase', 'motta-child' ),
-				'url'     => $product_url ? $product_url : '',
-			);
+	foreach ( $comments as $comment ) {
+		$body = trim( wp_strip_all_tags( $comment->comment_content ) );
+		if ( mb_strlen( $body ) < 12 ) {
+			continue;
 		}
+		$rating        = max( 4, min( 5, absint( get_comment_meta( $comment->comment_ID, 'rating', true ) ) ) );
+		$product_title = get_the_title( $comment->comment_post_ID );
+		$product_url   = get_permalink( $comment->comment_post_ID );
+
+		$store_reviews[] = array(
+			'author'  => $comment->comment_author ? $comment->comment_author : __( 'Verified customer', 'motta-child' ),
+			'text'    => wp_trim_words( $body, 26, '...' ),
+			'rating'  => $rating,
+			'context' => $product_title ? wp_trim_words( $product_title, 6, '...' ) : __( 'Verified purchase', 'motta-child' ),
+			'url'     => $product_url ? $product_url : '',
+			'source'  => 'store',
+		);
 	}
 
-	if ( empty( $reviews ) ) {
-		$reviews = array(
+	// Rotate Google + Store reviews cleanly by hourly window so sets cycle over time.
+	$combined_pool = array_merge( $google_reviews, $store_reviews );
+	$count_pool    = count( $combined_pool );
+	if ( $count_pool > 6 ) {
+		$hour_bucket = (int) floor( time() / HOUR_IN_SECONDS );
+		$offset      = ( $hour_bucket * 3 ) % $count_pool;
+		$combined_pool = array_merge(
+			array_slice( $combined_pool, $offset ),
+			array_slice( $combined_pool, 0, $offset )
+		);
+	}
+
+	$items = array_slice( array_merge( $manual_reviews, $combined_pool ), 0, 9 );
+
+	if ( empty( $items ) ) {
+		$items = array(
 			array(
 				'author'  => 'Arjun K.',
 				'text'    => 'Crisp crest embroidery and true-to-size fit. Delivery was quick and packaging felt solid.',
 				'rating'  => 5,
 				'context' => 'CR7 Edition Jersey',
 				'url'     => '',
+				'source'  => 'store',
 			),
 			array(
 				'author'  => 'Rahul M.',
@@ -467,6 +611,7 @@ function cyberried_get_home_reviews() {
 				'rating'  => 5,
 				'context' => 'Retro Collection',
 				'url'     => '',
+				'source'  => 'store',
 			),
 			array(
 				'author'  => 'Faisal N.',
@@ -474,11 +619,19 @@ function cyberried_get_home_reviews() {
 				'rating'  => 5,
 				'context' => 'Messi Argentina Kit',
 				'url'     => '',
+				'source'  => 'store',
 			),
 		);
 	}
 
-	return $reviews;
+	return array(
+		'summary' => array(
+			'rating'   => $google_data['rating'],
+			'total'    => $google_data['total'],
+			'maps_url' => $google_data['maps_url'],
+		),
+		'items'   => $items,
+	);
 }
 
 /**

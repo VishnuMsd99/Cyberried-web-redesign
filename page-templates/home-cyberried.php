@@ -10,10 +10,12 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$hero_slides = cyberried_get_home_hero_slides();
-$cats_html   = cyberried_get_category_icons_html();
-$reviews     = cyberried_get_home_reviews();
-$offers      = cyberried_get_home_offers();
+$hero_slides   = cyberried_get_home_hero_slides();
+$cats_html     = cyberried_get_category_icons_html();
+$review_bundle = cyberried_get_home_reviews_bundle();
+$reviews       = $review_bundle['items'];
+$google_meta   = $review_bundle['summary'];
+$offers        = cyberried_get_home_offers();
 $trending    = cyberried_get_home_trending_products( 8 );
 $ig_items    = cyberried_get_home_instagram_items();
 $shop_url    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
@@ -152,14 +154,36 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		</section>
 	<?php endif; ?>
 
-	<!-- 3. CUSTOMER REVIEWS -->
+	<!-- 3. CUSTOMER REVIEWS (Google Places API + Store Reviews) -->
 	<?php if ( ! empty( $reviews ) ) : ?>
 		<section class="cr-section cr-section--band cr-reviews">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
 						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_reviews_title', 'What fans are saying.' ) ); ?></h2>
-						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Over 10,000+ orders shipped · 4.8★ average rating' ) ); ?></p>
+						<?php if ( ! empty( $google_meta['rating'] ) && ! empty( $google_meta['total'] ) ) : ?>
+							<div class="cr-google-summary">
+								<span class="cr-google-summary__badge">
+									<strong><?php echo esc_html( number_format( (float) $google_meta['rating'], 1 ) ); ?> &#9733;</strong>
+									<span>
+										<?php
+										printf(
+											/* translators: %s: total Google review count */
+											esc_html__( 'on Google (%s reviews)', 'motta-child' ),
+											esc_html( number_format_i18n( (int) $google_meta['total'] ) )
+										);
+										?>
+									</span>
+								</span>
+								<?php if ( ! empty( $google_meta['maps_url'] ) ) : ?>
+									<a class="cr-link-text" href="<?php echo esc_url( $google_meta['maps_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+										<?php esc_html_e( 'See all on Google Maps', 'motta-child' ); ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php else : ?>
+							<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Over 10,000+ orders shipped · 4.8★ average rating' ) ); ?></p>
+						<?php endif; ?>
 					</div>
 					<div class="cr-slider-nav">
 						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="reviews" aria-label="<?php esc_attr_e( 'Previous reviews', 'motta-child' ); ?>">
@@ -174,9 +198,10 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 				<div class="cr-track cr-track--reviews" data-cr-track="reviews">
 					<?php foreach ( $reviews as $idx => $review ) : ?>
 						<?php
-						$parts    = preg_split( '/\s+/', trim( $review['author'] ) );
-						$initials = strtoupper( mb_substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? mb_substr( $parts[1], 0, 1 ) : '' ) );
-						$bg_color = $avatar_palette[ $idx % count( $avatar_palette ) ];
+						$parts     = preg_split( '/\s+/', trim( $review['author'] ) );
+						$initials  = strtoupper( mb_substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? mb_substr( $parts[1], 0, 1 ) : '' ) );
+						$bg_color  = $avatar_palette[ $idx % count( $avatar_palette ) ];
+						$is_google = ( isset( $review['source'] ) && 'google' === $review['source'] );
 						?>
 						<article class="cr-review-card">
 							<div>
@@ -192,12 +217,14 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 								<div class="cr-review-card__author">
 									<strong><?php echo esc_html( $review['author'] ); ?></strong>
 									<?php if ( ! empty( $review['url'] ) ) : ?>
-										<a href="<?php echo esc_url( $review['url'] ); ?>"><?php echo esc_html( $review['context'] ); ?></a>
+										<a href="<?php echo esc_url( $review['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $review['context'] ); ?></a>
 									<?php else : ?>
 										<span><?php echo esc_html( $review['context'] ); ?></span>
 									<?php endif; ?>
 								</div>
-								<span class="cr-verified-pill"><?php esc_html_e( 'VERIFIED', 'motta-child' ); ?></span>
+								<span class="cr-verified-pill<?php echo $is_google ? ' cr-verified-pill--google' : ''; ?>">
+									<?php echo $is_google ? esc_html__( 'GOOGLE', 'motta-child' ) : esc_html__( 'VERIFIED', 'motta-child' ); ?>
+								</span>
 							</div>
 						</article>
 					<?php endforeach; ?>
