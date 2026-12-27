@@ -1,6 +1,6 @@
 /**
  * Cyberried Custom Homepage — Lightweight Vanilla JS Interactions
- * Zero external dependencies (~2.5 KB).
+ * Zero external dependencies (~2.2 KB).
  */
 (function () {
 	'use strict';
@@ -72,6 +72,17 @@
 			});
 		});
 
+		viewport.setAttribute('tabindex', '0');
+		viewport.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowLeft') {
+				goTo(current - 1);
+				startAutoplay();
+			} else if (e.key === 'ArrowRight') {
+				goTo(current + 1);
+				startAutoplay();
+			}
+		});
+
 		viewport.addEventListener('mouseenter', stopAutoplay);
 		viewport.addEventListener('mouseleave', startAutoplay);
 
@@ -127,35 +138,9 @@
 		});
 	}
 
-	function initScrollReveal() {
-		const nodes = document.querySelectorAll('[data-cr-reveal]');
-		if (!nodes.length) return;
-
-		if (!('IntersectionObserver' in window)) {
-			nodes.forEach(function (n) {
-				n.classList.add('is-visible');
-			});
-			return;
-		}
-
-		const observer = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (entry.isIntersecting) {
-					entry.target.classList.add('is-visible');
-					observer.unobserve(entry.target);
-				}
-			});
-		}, { threshold: 0.12 });
-
-		nodes.forEach(function (node) {
-			observer.observe(node);
-		});
-	}
-
 	document.addEventListener('DOMContentLoaded', function () {
 		initHeroSlider();
 		initTrackScrollers();
 		initCouponCopy();
-		initScrollReveal();
 	});
 })();

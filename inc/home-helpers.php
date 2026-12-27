@@ -3,7 +3,7 @@
  * Data query helpers for the Cyberried custom Homepage.
  *
  * Fetches WooCommerce categories, featured/trending products, verified
- * product reviews, offers, and Instagram tiles with safe fallbacks.
+ * product reviews, offers, and Instagram tiles with reliable image fallbacks.
  *
  * @package Motta_Child
  */
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Get the representative image URL for a WooCommerce product category.
- * Falls back to the first in-stock product image inside that category.
+ * Scans up to 5 popular in-stock products inside the category if no category thumbnail exists.
  *
  * @param WP_Term $term Category term object.
  * @param string  $size Image size name.
@@ -35,14 +35,14 @@ function cyberried_get_category_image_url( $term, $size = 'woocommerce_thumbnail
 		$products = wc_get_products(
 			array(
 				'status'       => 'publish',
-				'limit'        => 1,
+				'limit'        => 5,
 				'stock_status' => 'instock',
 				'category'     => array( $term->slug ),
 				'orderby'      => 'popularity',
 			)
 		);
-		if ( ! empty( $products ) ) {
-			$img_id = $products[0]->get_image_id();
+		foreach ( $products as $product ) {
+			$img_id = $product->get_image_id();
 			if ( $img_id ) {
 				$src = wp_get_attachment_image_url( $img_id, $size );
 				if ( $src ) {
@@ -56,59 +56,95 @@ function cyberried_get_category_image_url( $term, $size = 'woocommerce_thumbnail
 }
 
 /**
- * Build Hero Slider data combining Customizer overrides with live category links/images.
+ * Build Hero Slider data combining Customizer uploads/layout with live category links/images.
  *
  * @return array
  */
 function cyberried_get_home_hero_slides() {
 	$defaults = array(
 		1 => array(
-			'badge'    => 'New Collections 2025/26',
-			'title'    => 'Latest Season Jerseys',
-			'subtitle' => 'Match-grade embroidery, breathable fabric & iconic club kits delivered across India.',
-			'cta'      => 'Shop New Arrivals',
+			'badge'    => 'New season 2025/26',
+			'title'    => 'Latest matchday & fan jerseys',
+			'subtitle' => 'Match-grade embroidery, breathable fabric, and fresh club drops shipped across India.',
+			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
+			'layout'   => 'split',
 		),
 		2 => array(
-			'badge'    => 'CR7 Legacy Collection',
-			'title'    => 'Cristiano Ronaldo Jerseys',
-			'subtitle' => 'Iconic Sporting, Manchester, Madrid & Portugal kits curated for true CR7 fans.',
-			'cta'      => 'Explore Ronaldo Kits',
+			'badge'    => 'CR7 collection',
+			'title'    => 'Cristiano Ronaldo iconic kits',
+			'subtitle' => 'Classic Sporting, Manchester, Madrid, and Portugal editions curated for CR7 fans.',
+			'cta'      => 'Explore Ronaldo kits',
 			'slug'     => 'cr7-jersey',
+			'layout'   => 'split',
 		),
 		3 => array(
-			'badge'    => 'GOAT Edition',
-			'title'    => 'Lionel Messi Jerseys',
-			'subtitle' => 'Classic Barcelona, Argentina champions & special edition Messi jerseys.',
-			'cta'      => 'Explore Messi Kits',
+			'badge'    => 'Messi collection',
+			'title'    => 'Lionel Messi legacy jerseys',
+			'subtitle' => 'Barcelona retro classics, Argentina world champion kits, and special player editions.',
+			'cta'      => 'Explore Messi kits',
 			'slug'     => 'messi-jersey',
+			'layout'   => 'split',
+		),
+		4 => array(
+			'badge'    => '',
+			'title'    => '',
+			'subtitle' => '',
+			'cta'      => 'Shop collection',
+			'slug'     => '',
+			'layout'   => 'banner',
+		),
+		5 => array(
+			'badge'    => '',
+			'title'    => '',
+			'subtitle' => '',
+			'cta'      => 'Shop collection',
+			'slug'     => '',
+			'layout'   => 'banner',
 		),
 	);
 
 	$slides = array();
 	foreach ( $defaults as $i => $def ) {
-		$slug      = sanitize_title( get_theme_mod( "cr_hero_{$i}_cat_slug", $def['slug'] ) );
-		$term      = $slug ? get_term_by( 'slug', $slug, 'product_cat' ) : false;
+		$title      = trim( (string) get_theme_mod( "cr_hero_{$i}_title", $def['title'] ) );
+		$img_id     = absint( get_theme_mod( "cr_hero_{$i}_image", 0 ) );
+		$mob_img_id = absint( get_theme_mod( "cr_hero_{$i}_mobile_image", 0 ) );
+
+		// Skip optional slides 4-5 unless user configured a title or uploaded a photo.
+		if ( $i >= 4 && '' === $title && 0 === $img_id && 0 === $mob_img_id ) {
+			continue;
+		}
+
+		$slug       = sanitize_title( get_theme_mod( "cr_hero_{$i}_cat_slug", $def['slug'] ) );
+		$term       = $slug ? get_term_by( 'slug', $slug, 'product_cat' ) : false;
 		$custom_url = trim( (string) get_theme_mod( "cr_hero_{$i}_url", '' ) );
-		$link      = $custom_url ? $custom_url : ( $term && ! is_wp_error( $term ) ? get_term_link( $term ) : home_url( '/shop/' ) );
+		$link       = $custom_url ? $custom_url : ( $term && ! is_wp_error( $term ) ? get_term_link( $term ) : home_url( '/shop/' ) );
 		if ( is_wp_error( $link ) ) {
 			$link = home_url( '/shop/' );
 		}
 
-		$img_id  = absint( get_theme_mod( "cr_hero_{$i}_image", 0 ) );
-		$img_url = $img_id ? wp_get_attachment_image_url( $img_id, 'full' ) : '';
+		$img_url     = $img_id ? wp_get_attachment_image_url( $img_id, 'full' ) : '';
+		$mob_img_url = $mob_img_id ? wp_get_attachment_image_url( $mob_img_id, 'large' ) : '';
+
 		if ( ! $img_url && $term && ! is_wp_error( $term ) ) {
 			$img_url = cyberried_get_category_image_url( $term, 'large' );
 		}
 
+		$layout = get_theme_mod( "cr_hero_{$i}_layout", $def['layout'] );
+		if ( ! in_array( $layout, array( 'split', 'banner' ), true ) ) {
+			$layout = 'split';
+		}
+
 		$slides[] = array(
-			'badge'    => get_theme_mod( "cr_hero_{$i}_badge", $def['badge'] ),
-			'title'    => get_theme_mod( "cr_hero_{$i}_title", $def['title'] ),
-			'subtitle' => get_theme_mod( "cr_hero_{$i}_subtitle", $def['subtitle'] ),
-			'cta'      => get_theme_mod( "cr_hero_{$i}_cta", $def['cta'] ),
-			'url'      => $link,
-			'image'    => $img_url,
-			'count'    => ( $term && ! is_wp_error( $term ) ) ? (int) $term->count : 0,
+			'layout'       => $layout,
+			'badge'        => get_theme_mod( "cr_hero_{$i}_badge", $def['badge'] ),
+			'title'        => $title ? $title : __( 'Featured collection', 'motta-child' ),
+			'subtitle'     => get_theme_mod( "cr_hero_{$i}_subtitle", $def['subtitle'] ),
+			'cta'          => get_theme_mod( "cr_hero_{$i}_cta", $def['cta'] ),
+			'url'          => $link,
+			'image'        => $img_url,
+			'mobile_image' => $mob_img_url,
+			'count'        => ( $term && ! is_wp_error( $term ) ) ? (int) $term->count : 0,
 		);
 	}
 
@@ -159,7 +195,6 @@ function cyberried_get_home_explore_categories() {
 function cyberried_get_home_reviews() {
 	$reviews = array();
 
-	// Check Customizer manual overrides first.
 	for ( $i = 1; $i <= 4; $i++ ) {
 		$name = trim( (string) get_theme_mod( "cr_review_{$i}_name", '' ) );
 		$text = trim( (string) get_theme_mod( "cr_review_{$i}_text", '' ) );
@@ -169,13 +204,12 @@ function cyberried_get_home_reviews() {
 				'author'  => $name,
 				'text'    => $text,
 				'rating'  => 5,
-				'context' => $tag ? $tag : __( 'Verified Buyer', 'motta-child' ),
+				'context' => $tag ? $tag : __( 'Verified buyer', 'motta-child' ),
 				'url'     => '',
 			);
 		}
 	}
 
-	// Pull real 4-5 star approved product reviews from WooCommerce DB to fill up to 6 cards.
 	$needed = max( 0, 6 - count( $reviews ) );
 	if ( $needed > 0 ) {
 		$comments = get_comments(
@@ -204,40 +238,39 @@ function cyberried_get_home_reviews() {
 			if ( mb_strlen( $body ) < 12 ) {
 				continue;
 			}
-			$rating       = max( 4, min( 5, absint( get_comment_meta( $comment->comment_ID, 'rating', true ) ) ) );
+			$rating        = max( 4, min( 5, absint( get_comment_meta( $comment->comment_ID, 'rating', true ) ) ) );
 			$product_title = get_the_title( $comment->comment_post_ID );
 			$product_url   = get_permalink( $comment->comment_post_ID );
 
 			$reviews[] = array(
-				'author'  => $comment->comment_author ? $comment->comment_author : __( 'Verified Customer', 'motta-child' ),
+				'author'  => $comment->comment_author ? $comment->comment_author : __( 'Verified customer', 'motta-child' ),
 				'text'    => wp_trim_words( $body, 26, '...' ),
 				'rating'  => $rating,
-				'context' => $product_title ? wp_trim_words( $product_title, 6, '...' ) : __( 'Verified Purchase', 'motta-child' ),
+				'context' => $product_title ? wp_trim_words( $product_title, 6, '...' ) : __( 'Verified purchase', 'motta-child' ),
 				'url'     => $product_url ? $product_url : '',
 			);
 		}
 	}
 
-	// Clean fallback if store has zero DB reviews yet.
 	if ( empty( $reviews ) ) {
 		$reviews = array(
 			array(
 				'author'  => 'Arjun K.',
-				'text'    => 'Crisp crest embroidery and true-to-size fit. Delivery was quick and packaging felt premium.',
+				'text'    => 'Crisp crest embroidery and true-to-size fit. Delivery was quick and packaging felt solid.',
 				'rating'  => 5,
 				'context' => 'CR7 Edition Jersey',
 				'url'     => '',
 			),
 			array(
 				'author'  => 'Rahul M.',
-				'text'    => 'Picked up two retro kits — fabric quality is super breathable even in humid weather.',
+				'text'    => 'Picked up two retro kits — fabric quality stays comfortable even in humid weather.',
 				'rating'  => 5,
 				'context' => 'Retro Collection',
 				'url'     => '',
 			),
 			array(
 				'author'  => 'Faisal N.',
-				'text'    => 'Authentic look and clean printing on the back. Already ordered my third jersey.',
+				'text'    => 'Clean back print and accurate badge stitching. Already ordered my third jersey.',
 				'rating'  => 5,
 				'context' => 'Messi Argentina Kit',
 				'url'     => '',
@@ -256,35 +289,35 @@ function cyberried_get_home_reviews() {
 function cyberried_get_home_offers() {
 	$defaults = array(
 		1 => array(
-			'badge' => 'Clearance Deal',
-			'title' => 'Clearance Sale Jerseys',
-			'desc'  => 'Limited stock retro & club classics at special drop prices.',
+			'badge' => 'Clearance deal',
+			'title' => 'Clearance sale jerseys',
+			'desc'  => 'Limited-stock retro and club kits at reduced drop prices.',
 			'code'  => '',
-			'cta'   => 'Shop Clearance',
+			'cta'   => 'Shop clearance',
 			'url'   => '/product-category/clearance-sale/',
 		),
 		2 => array(
-			'badge' => 'Season Drop',
-			'title' => '2025/26 New Arrivals',
-			'desc'  => 'Freshly stocked embroidered & player-version jerseys.',
+			'badge' => 'Season drop',
+			'title' => '2025/26 new arrivals',
+			'desc'  => 'Freshly stocked embroidered and player-version jerseys.',
 			'code'  => '',
-			'cta'   => 'View New Drops',
+			'cta'   => 'View new drops',
 			'url'   => '/product-category/season-jerseys/',
 		),
 		3 => array(
-			'badge' => 'Fan Favourites',
-			'title' => 'Retro & Classic Kits',
-			'desc'  => 'Timeless football nostalgia from 90s & 2000s legends.',
+			'badge' => 'Retro archive',
+			'title' => 'Classic 90s & 2000s kits',
+			'desc'  => 'Timeless football nostalgia recreated with crisp crest detail.',
 			'code'  => '',
-			'cta'   => 'Browse Retro',
+			'cta'   => 'Browse retro',
 			'url'   => '/product-category/retro-jersey/',
 		),
 		4 => array(
-			'badge' => 'Special Edition',
-			'title' => 'World Cup & Cricket',
-			'desc'  => 'International tournament kits & IPL fan editions.',
+			'badge' => 'Special edition',
+			'title' => 'World Cup & cricket kits',
+			'desc'  => 'International tournament jerseys and IPL fan editions.',
 			'code'  => '',
-			'cta'   => 'Explore All',
+			'cta'   => 'Explore editions',
 			'url'   => '/product-category/special-edition/',
 		),
 	);
@@ -364,7 +397,7 @@ function cyberried_get_home_trending_products( $limit = 8 ) {
  * @return array
  */
 function cyberried_get_home_instagram_items() {
-	$profile_url = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
+	$profile_url       = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
 	$fallback_products = cyberried_get_home_trending_products( 6 );
 	$items             = array();
 
@@ -375,7 +408,7 @@ function cyberried_get_home_instagram_items() {
 		$alt     = sprintf( __( 'Cyberried Store community look %d', 'motta-child' ), $i );
 
 		if ( ! $img_url && isset( $fallback_products[ $i - 1 ] ) ) {
-			$prod    = $fallback_products[ $i - 1 ];
+			$prod     = $fallback_products[ $i - 1 ];
 			$prod_img = $prod->get_image_id();
 			if ( $prod_img ) {
 				$img_url = wp_get_attachment_image_url( $prod_img, 'woocommerce_thumbnail' );

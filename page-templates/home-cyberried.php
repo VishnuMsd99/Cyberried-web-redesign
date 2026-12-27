@@ -1,7 +1,7 @@
 <?php
 /**
  * Template Name: Cyberried Custom Home
- * Description: Lightweight, SEO-friendly custom homepage preserving Motta Header & Footer.
+ * Description: Lightweight, editorial, SEO-friendly custom homepage preserving Motta Header & Footer.
  *
  * @package Motta_Child
  */
@@ -10,15 +10,15 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$hero_slides   = cyberried_get_home_hero_slides();
-$categories    = cyberried_get_home_explore_categories();
-$reviews       = cyberried_get_home_reviews();
-$offers        = cyberried_get_home_offers();
-$trending      = cyberried_get_home_trending_products( 8 );
-$ig_items      = cyberried_get_home_instagram_items();
-$shop_url      = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
-$ig_handle     = get_theme_mod( 'cr_ig_handle', '@cyberried_store' );
-$ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
+$hero_slides = cyberried_get_home_hero_slides();
+$categories  = cyberried_get_home_explore_categories();
+$reviews     = cyberried_get_home_reviews();
+$offers      = cyberried_get_home_offers();
+$trending    = cyberried_get_home_trending_products( 8 );
+$ig_items    = cyberried_get_home_instagram_items();
+$shop_url    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+$ig_handle   = get_theme_mod( 'cr_ig_handle', '@cyberried_store' );
+$ig_profile  = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/cyberried_store/' );
 ?>
 
 <main id="cr-home" class="cr-home" aria-label="<?php esc_attr_e( 'Storefront Homepage', 'motta-child' ); ?>">
@@ -31,9 +31,31 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 					<?php foreach ( $hero_slides as $index => $slide ) : ?>
 						<?php
 						$is_first    = ( 0 === $index );
+						$is_banner   = ( 'banner' === $slide['layout'] && ! empty( $slide['image'] ) );
 						$heading_tag = $is_first ? 'h1' : 'h2';
+						$slide_class = 'cr-hero__slide' . ( $is_first ? ' is-active' : '' ) . ( $is_banner ? ' cr-hero__slide--banner' : ' cr-hero__slide--split' );
 						?>
-						<article class="cr-hero__slide<?php echo $is_first ? ' is-active' : ''; ?>" data-cr-hero-slide="<?php echo esc_attr( $index ); ?>">
+						<article class="<?php echo esc_attr( $slide_class ); ?>" data-cr-hero-slide="<?php echo esc_attr( $index ); ?>">
+							<?php if ( $is_banner ) : ?>
+								<div class="cr-hero__bg">
+									<picture>
+										<?php if ( ! empty( $slide['mobile_image'] ) ) : ?>
+											<source media="(max-width: 767px)" srcset="<?php echo esc_url( $slide['mobile_image'] ); ?>">
+										<?php endif; ?>
+										<img
+											src="<?php echo esc_url( $slide['image'] ); ?>"
+											alt="<?php echo esc_attr( $slide['title'] ); ?>"
+											width="1320"
+											height="560"
+											loading="eager"
+											decoding="<?php echo $is_first ? 'sync' : 'async'; ?>"
+											<?php echo $is_first ? 'fetchpriority="high"' : ''; ?>
+										>
+									</picture>
+								</div>
+								<div class="cr-hero__scrim" aria-hidden="true"></div>
+							<?php endif; ?>
+
 							<div class="cr-hero__content">
 								<?php if ( ! empty( $slide['badge'] ) ) : ?>
 									<span class="cr-hero__badge"><?php echo esc_html( $slide['badge'] ); ?></span>
@@ -48,16 +70,15 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 								<?php endif; ?>
 
 								<div class="cr-hero__actions">
-									<a class="cr-btn cr-btn--primary" href="<?php echo esc_url( $slide['url'] ); ?>">
+									<a class="cr-btn cr-btn--hero" href="<?php echo esc_url( $slide['url'] ); ?>">
 										<?php echo esc_html( $slide['cta'] ); ?>
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
 									</a>
 									<?php if ( ! empty( $slide['count'] ) ) : ?>
 										<span class="cr-hero__meta">
 											<?php
 											printf(
 												/* translators: %d: number of products */
-												esc_html__( '%d+ Jerseys Ready', 'motta-child' ),
+												esc_html__( '%d+ jerseys in stock', 'motta-child' ),
 												(int) $slide['count']
 											);
 											?>
@@ -66,26 +87,34 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 								</div>
 							</div>
 
-							<div class="cr-hero__media">
-								<?php if ( ! empty( $slide['image'] ) ) : ?>
-									<img
-										src="<?php echo esc_url( $slide['image'] ); ?>"
-										alt="<?php echo esc_attr( $slide['title'] ); ?>"
-										width="720"
-										height="540"
-										<?php echo $is_first ? 'fetchpriority="high" decoding="sync"' : 'loading="lazy" decoding="async"'; ?>
-									>
-								<?php endif; ?>
-							</div>
+							<?php if ( ! $is_banner ) : ?>
+								<div class="cr-hero__media">
+									<?php if ( ! empty( $slide['image'] ) ) : ?>
+										<div class="cr-hero__frame">
+											<picture>
+												<?php if ( ! empty( $slide['mobile_image'] ) ) : ?>
+													<source media="(max-width: 767px)" srcset="<?php echo esc_url( $slide['mobile_image'] ); ?>">
+												<?php endif; ?>
+												<img
+													src="<?php echo esc_url( $slide['image'] ); ?>"
+													alt="<?php echo esc_attr( $slide['title'] ); ?>"
+													width="540"
+													height="540"
+													loading="eager"
+													decoding="<?php echo $is_first ? 'sync' : 'async'; ?>"
+													<?php echo $is_first ? 'fetchpriority="high"' : ''; ?>
+												>
+											</picture>
+										</div>
+									<?php endif; ?>
+								</div>
+							<?php endif; ?>
 						</article>
 					<?php endforeach; ?>
 				</div>
 
 				<?php if ( count( $hero_slides ) > 1 ) : ?>
 					<div class="cr-hero__controls">
-						<button type="button" class="cr-icon-btn" data-cr-hero-prev aria-label="<?php esc_attr_e( 'Previous slide', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-						</button>
 						<div class="cr-hero__dots" role="tablist" aria-label="<?php esc_attr_e( 'Slide pagination', 'motta-child' ); ?>">
 							<?php foreach ( $hero_slides as $index => $slide ) : ?>
 								<button
@@ -97,9 +126,14 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 								></button>
 							<?php endforeach; ?>
 						</div>
-						<button type="button" class="cr-icon-btn" data-cr-hero-next aria-label="<?php esc_attr_e( 'Next slide', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-						</button>
+						<div class="cr-hero__arrows">
+							<button type="button" class="cr-icon-btn cr-icon-btn--hero" data-cr-hero-prev aria-label="<?php esc_attr_e( 'Previous slide', 'motta-child' ); ?>">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+							</button>
+							<button type="button" class="cr-icon-btn cr-icon-btn--hero" data-cr-hero-next aria-label="<?php esc_attr_e( 'Next slide', 'motta-child' ); ?>">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+							</button>
+						</div>
 					</div>
 				<?php endif; ?>
 			</div>
@@ -108,23 +142,22 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 
 	<!-- 2. EXPLORE CATEGORIES -->
 	<?php if ( ! empty( $categories ) ) : ?>
-		<section class="cr-section cr-explore" data-cr-reveal>
+		<section class="cr-section cr-explore">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_explore_title', 'Explore by Category' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_explore_title', 'Explore by category' ) ); ?></h2>
 						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_explore_subtitle', 'Jump straight into your favourite club, player, or edition' ) ); ?></p>
 					</div>
-					<a class="cr-link-arrow" href="<?php echo esc_url( $shop_url ); ?>">
-						<?php esc_html_e( 'View All Shop', 'motta-child' ); ?>
-						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+					<a class="cr-link-text" href="<?php echo esc_url( $shop_url ); ?>">
+						<?php esc_html_e( 'Browse all kits', 'motta-child' ); ?>
 					</a>
 				</div>
 
 				<div class="cr-explore__grid">
 					<?php foreach ( $categories as $cat ) : ?>
-						<a class="cr-cat-card" href="<?php echo esc_url( $cat['url'] ); ?>">
-							<div class="cr-cat-card__thumb">
+						<a class="cr-cat-tile" href="<?php echo esc_url( $cat['url'] ); ?>">
+							<div class="cr-cat-tile__thumb">
 								<img
 									src="<?php echo esc_url( $cat['image'] ); ?>"
 									alt="<?php echo esc_attr( $cat['name'] ); ?>"
@@ -134,18 +167,16 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 									decoding="async"
 								>
 							</div>
-							<div class="cr-cat-card__body">
-								<h3 class="cr-cat-card__title"><?php echo esc_html( $cat['name'] ); ?></h3>
-								<span class="cr-cat-card__count">
-									<?php
-									printf(
-										/* translators: %d: category product count */
-										esc_html__( '%d items', 'motta-child' ),
-										(int) $cat['count']
-									);
-									?>
-								</span>
-							</div>
+							<h3 class="cr-cat-tile__title"><?php echo esc_html( $cat['name'] ); ?></h3>
+							<span class="cr-cat-tile__count">
+								<?php
+								printf(
+									/* translators: %d: category product count */
+									esc_html__( '%d kits', 'motta-child' ),
+									(int) $cat['count']
+								);
+								?>
+							</span>
 						</a>
 					<?php endforeach; ?>
 				</div>
@@ -155,36 +186,36 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 
 	<!-- 3. CUSTOMER REVIEWS SLIDER -->
 	<?php if ( ! empty( $reviews ) ) : ?>
-		<section class="cr-section cr-section--tinted cr-reviews" data-cr-reveal>
+		<section class="cr-section cr-section--band cr-reviews">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_reviews_title', 'Loved by Jersey Collectors' ) ); ?></h2>
-						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Verified feedback from real football & cricket fans' ) ); ?></p>
+						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_reviews_title', 'Loved by jersey collectors' ) ); ?></h2>
+						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Verified feedback from football and cricket fans across India' ) ); ?></p>
 					</div>
 					<div class="cr-slider-nav">
 						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="reviews" aria-label="<?php esc_attr_e( 'Previous reviews', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
 						</button>
 						<button type="button" class="cr-icon-btn" data-cr-scroll-next="reviews" aria-label="<?php esc_attr_e( 'Next reviews', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
 						</button>
 					</div>
 				</div>
 
 				<div class="cr-track" data-cr-track="reviews">
 					<?php foreach ( $reviews as $review ) : ?>
-						<article class="cr-review-card">
-							<div class="cr-review-card__top">
+						<article class="cr-review-item">
+							<div class="cr-review-item__top">
 								<div class="cr-stars" aria-label="<?php printf( esc_attr__( '%d out of 5 stars', 'motta-child' ), (int) $review['rating'] ); ?>">
 									<?php for ( $s = 0; $s < (int) $review['rating']; $s++ ) : ?>
-										<svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
+										<svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
 									<?php endfor; ?>
 								</div>
-								<span class="cr-verified-pill"><?php esc_html_e( 'Verified', 'motta-child' ); ?></span>
+								<span class="cr-review-item__badge"><?php esc_html_e( 'Verified buyer', 'motta-child' ); ?></span>
 							</div>
-							<p class="cr-review-card__quote">&ldquo;<?php echo esc_html( $review['text'] ); ?>&rdquo;</p>
-							<div class="cr-review-card__foot">
+							<blockquote class="cr-review-item__quote">&ldquo;<?php echo esc_html( $review['text'] ); ?>&rdquo;</blockquote>
+							<div class="cr-review-item__meta">
 								<strong><?php echo esc_html( $review['author'] ); ?></strong>
 								<?php if ( ! empty( $review['url'] ) ) : ?>
 									<a href="<?php echo esc_url( $review['url'] ); ?>"><?php echo esc_html( $review['context'] ); ?></a>
@@ -201,42 +232,41 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 
 	<!-- 4. OFFERS SLIDER -->
 	<?php if ( ! empty( $offers ) ) : ?>
-		<section class="cr-section cr-offers" data-cr-reveal>
+		<section class="cr-section cr-offers">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_offers_title', 'Exclusive Store Offers' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_offers_title', 'Current store offers' ) ); ?></h2>
 					</div>
 					<div class="cr-slider-nav">
 						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="offers" aria-label="<?php esc_attr_e( 'Previous offers', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
 						</button>
 						<button type="button" class="cr-icon-btn" data-cr-scroll-next="offers" aria-label="<?php esc_attr_e( 'Next offers', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
 						</button>
 					</div>
 				</div>
 
 				<div class="cr-track cr-track--offers" data-cr-track="offers">
 					<?php foreach ( $offers as $offer ) : ?>
-						<article class="cr-offer-card">
-							<div class="cr-offer-card__body">
+						<article class="cr-offer-pass">
+							<div class="cr-offer-pass__body">
 								<?php if ( ! empty( $offer['badge'] ) ) : ?>
-									<span class="cr-offer-card__badge"><?php echo esc_html( $offer['badge'] ); ?></span>
+									<span class="cr-offer-pass__tag"><?php echo esc_html( $offer['badge'] ); ?></span>
 								<?php endif; ?>
-								<h3 class="cr-offer-card__title"><?php echo esc_html( $offer['title'] ); ?></h3>
-								<p class="cr-offer-card__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
+								<h3 class="cr-offer-pass__title"><?php echo esc_html( $offer['title'] ); ?></h3>
+								<p class="cr-offer-pass__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
 							</div>
-							<div class="cr-offer-card__foot">
+							<div class="cr-offer-pass__foot">
 								<?php if ( ! empty( $offer['code'] ) ) : ?>
 									<button type="button" class="cr-coupon-btn" data-cr-copy="<?php echo esc_attr( $offer['code'] ); ?>">
 										<span><?php echo esc_html( $offer['code'] ); ?></span>
 										<small data-cr-copy-label><?php esc_html_e( 'Copy', 'motta-child' ); ?></small>
 									</button>
 								<?php endif; ?>
-								<a class="cr-link-arrow" href="<?php echo esc_url( $offer['url'] ); ?>">
+								<a class="cr-link-text" href="<?php echo esc_url( $offer['url'] ); ?>">
 									<?php echo esc_html( $offer['cta'] ); ?>
-									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
 								</a>
 							</div>
 						</article>
@@ -248,16 +278,15 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 
 	<!-- 5. FEATURED / TRENDING ITEMS -->
 	<?php if ( ! empty( $trending ) ) : ?>
-		<section class="cr-section cr-section--tinted cr-trending" data-cr-reveal>
+		<section class="cr-section cr-section--band cr-trending">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_trending_title', 'Trending & Featured Kits' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_trending_title', 'Trending & featured kits' ) ); ?></h2>
 						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_trending_subtitle', 'Most-picked jerseys right now on Cyberried Store' ) ); ?></p>
 					</div>
-					<a class="cr-link-arrow" href="<?php echo esc_url( $shop_url ); ?>">
-						<?php esc_html_e( 'Explore Full Catalog', 'motta-child' ); ?>
-						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+					<a class="cr-link-text" href="<?php echo esc_url( $shop_url ); ?>">
+						<?php esc_html_e( 'View full catalog', 'motta-child' ); ?>
 					</a>
 				</div>
 
@@ -282,28 +311,28 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 							}
 						}
 						?>
-						<article class="cr-product-card">
-							<a class="cr-product-card__media" href="<?php echo esc_url( $prod_url ); ?>">
+						<article class="cr-kit-card">
+							<a class="cr-kit-card__media" href="<?php echo esc_url( $prod_url ); ?>">
 								<?php if ( $discount_label ) : ?>
-									<span class="cr-product-card__badge"><?php echo esc_html( $discount_label ); ?></span>
+									<span class="cr-kit-card__badge"><?php echo esc_html( $discount_label ); ?></span>
 								<?php endif; ?>
 								<img
 									src="<?php echo esc_url( $img_url ); ?>"
 									alt="<?php echo esc_attr( $prod_title ); ?>"
-									width="320"
-									height="320"
+									width="340"
+									height="340"
 									loading="lazy"
 									decoding="async"
 								>
 							</a>
-							<div class="cr-product-card__body">
-								<h3 class="cr-product-card__title">
+							<div class="cr-kit-card__body">
+								<h3 class="cr-kit-card__title">
 									<a href="<?php echo esc_url( $prod_url ); ?>"><?php echo esc_html( $prod_title ); ?></a>
 								</h3>
-								<div class="cr-product-card__price">
+								<div class="cr-kit-card__price">
 									<?php echo wp_kses_post( $product->get_price_html() ); ?>
 								</div>
-								<div class="cr-product-card__action">
+								<div class="cr-kit-card__action">
 									<?php if ( $is_simple ) : ?>
 										<a
 											href="<?php echo esc_url( $product->add_to_cart_url() ); ?>"
@@ -313,11 +342,11 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 											class="cr-btn cr-btn--outline add_to_cart_button ajax_add_to_cart"
 											rel="nofollow"
 										>
-											<?php esc_html_e( 'Add to Cart', 'motta-child' ); ?>
+											<?php esc_html_e( 'Add to cart', 'motta-child' ); ?>
 										</a>
 									<?php else : ?>
 										<a href="<?php echo esc_url( $prod_url ); ?>" class="cr-btn cr-btn--outline">
-											<?php esc_html_e( 'Select Size', 'motta-child' ); ?>
+											<?php esc_html_e( 'Choose size', 'motta-child' ); ?>
 										</a>
 									<?php endif; ?>
 								</div>
@@ -331,14 +360,14 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 
 	<!-- 6. INSTAGRAM COMMUNITY SECTION (BOTTOM) -->
 	<?php if ( ! empty( $ig_items ) ) : ?>
-		<section class="cr-section cr-instagram" data-cr-reveal>
+		<section class="cr-section cr-instagram">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
 						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_ig_title', 'Spotted on Instagram' ) ); ?></h2>
 						<p class="cr-section__subtitle"><?php echo esc_html( $ig_handle ); ?></p>
 					</div>
-					<a class="cr-btn cr-btn--subtle" href="<?php echo esc_url( $ig_profile ); ?>" target="_blank" rel="noopener noreferrer">
+					<a class="cr-btn cr-btn--pitch" href="<?php echo esc_url( $ig_profile ); ?>" target="_blank" rel="noopener noreferrer">
 						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
 						<?php esc_html_e( 'Follow on Instagram', 'motta-child' ); ?>
 					</a>
@@ -356,7 +385,7 @@ $ig_profile    = get_theme_mod( 'cr_ig_profile_url', 'https://www.instagram.com/
 								decoding="async"
 							>
 							<span class="cr-ig-tile__overlay" aria-hidden="true">
-								<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
 							</span>
 						</a>
 					<?php endforeach; ?>

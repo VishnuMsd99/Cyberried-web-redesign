@@ -2,8 +2,9 @@
 /**
  * WordPress Customizer settings for the Cyberried custom Homepage.
  *
- * Allows store admins to update Hero slides, Category slugs, Offers,
- * Reviews, Featured product heading, and Instagram links without editing code.
+ * Allows store admins to upload custom Hero photos (Desktop & Mobile),
+ * choose Split vs Full-Bleed Banner layout, and edit Categories, Reviews,
+ * Offers, Trending heading, and Instagram tiles without editing code.
  *
  * @package Motta_Child
  */
@@ -11,21 +12,24 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Helper to register a text/url/textarea setting + control concisely.
+ * Helper to register a text/url/textarea/select setting + control concisely.
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
  * @param string               $id           Setting ID.
  * @param string               $section      Section ID.
  * @param string               $label        Control label.
  * @param mixed                $default      Default value.
- * @param string               $type         Control type (text, url, textarea).
+ * @param string               $type         Control type (text, url, textarea, select).
+ * @param array                $choices      Optional select choices.
  */
-function cyberried_add_customizer_field( $wp_customize, $id, $section, $label, $default = '', $type = 'text' ) {
+function cyberried_add_customizer_field( $wp_customize, $id, $section, $label, $default = '', $type = 'text', $choices = array() ) {
 	$sanitize = 'sanitize_text_field';
 	if ( 'url' === $type ) {
 		$sanitize = 'esc_url_raw';
 	} elseif ( 'textarea' === $type ) {
 		$sanitize = 'sanitize_textarea_field';
+	} elseif ( 'select' === $type ) {
+		$sanitize = 'sanitize_key';
 	}
 
 	$wp_customize->add_setting(
@@ -37,14 +41,17 @@ function cyberried_add_customizer_field( $wp_customize, $id, $section, $label, $
 		)
 	);
 
-	$wp_customize->add_control(
-		$id,
-		array(
-			'label'   => $label,
-			'section' => $section,
-			'type'    => $type,
-		)
+	$args = array(
+		'label'   => $label,
+		'section' => $section,
+		'type'    => $type,
 	);
+
+	if ( 'select' === $type && ! empty( $choices ) ) {
+		$args['choices'] = $choices;
+	}
+
+	$wp_customize->add_control( $id, $args );
 }
 
 /**
@@ -88,52 +95,79 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		'cyberried_home_panel',
 		array(
 			'title'       => __( 'Cyberried Home Redesign', 'motta-child' ),
-			'description' => __( 'Edit Hero Slider, Categories, Reviews, Offers, Trending Items, and Instagram feed.', 'motta-child' ),
+			'description' => __( 'Upload custom Hero photos, edit Categories, Reviews, Offers, Trending Items, and Instagram feed.', 'motta-child' ),
 			'priority'    => 35,
 		)
 	);
 
-	// 1. Hero Slider Section.
+	// 1. Hero Slider Section (up to 5 slides).
 	$wp_customize->add_section(
 		'cyberried_home_hero',
 		array(
-			'title' => __( '1. Hero Slider (New / CR7 / Messi)', 'motta-child' ),
-			'panel' => 'cyberried_home_panel',
+			'title'       => __( '1. Hero Slider (Photos & Collections)', 'motta-child' ),
+			'description' => __( 'Slides 1-3 are active by default. Slides 4-5 appear automatically when you add a Title or Image.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
 		)
 	);
 
 	$hero_defaults = array(
 		1 => array(
-			'badge'    => 'New Collections 2025/26',
-			'title'    => 'Latest Season Jerseys',
-			'subtitle' => 'Match-grade embroidery, breathable fabric & iconic club kits delivered across India.',
-			'cta'      => 'Shop New Arrivals',
+			'badge'    => 'New season 2025/26',
+			'title'    => 'Latest matchday & fan jerseys',
+			'subtitle' => 'Match-grade embroidery, breathable fabric, and fresh club drops shipped across India.',
+			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
+			'layout'   => 'split',
 		),
 		2 => array(
-			'badge'    => 'CR7 Legacy Collection',
-			'title'    => 'Cristiano Ronaldo Jerseys',
-			'subtitle' => 'Iconic Sporting, Manchester, Madrid & Portugal kits curated for true CR7 fans.',
-			'cta'      => 'Explore Ronaldo Kits',
+			'badge'    => 'CR7 collection',
+			'title'    => 'Cristiano Ronaldo iconic kits',
+			'subtitle' => 'Classic Sporting, Manchester, Madrid, and Portugal editions curated for CR7 fans.',
+			'cta'      => 'Explore Ronaldo kits',
 			'slug'     => 'cr7-jersey',
+			'layout'   => 'split',
 		),
 		3 => array(
-			'badge'    => 'GOAT Edition',
-			'title'    => 'Lionel Messi Jerseys',
-			'subtitle' => 'Classic Barcelona, Argentina champions & special edition Messi jerseys.',
-			'cta'      => 'Explore Messi Kits',
+			'badge'    => 'Messi collection',
+			'title'    => 'Lionel Messi legacy jerseys',
+			'subtitle' => 'Barcelona retro classics, Argentina world champion kits, and special player editions.',
+			'cta'      => 'Explore Messi kits',
 			'slug'     => 'messi-jersey',
+			'layout'   => 'split',
+		),
+		4 => array(
+			'badge'    => '',
+			'title'    => '',
+			'subtitle' => '',
+			'cta'      => 'Shop collection',
+			'slug'     => '',
+			'layout'   => 'banner',
+		),
+		5 => array(
+			'badge'    => '',
+			'title'    => '',
+			'subtitle' => '',
+			'cta'      => 'Shop collection',
+			'slug'     => '',
+			'layout'   => 'banner',
 		),
 	);
 
+	$layout_choices = array(
+		'split'  => __( 'Split Showcase (Text left + Kit photo right)', 'motta-child' ),
+		'banner' => __( 'Full-Bleed Photo Banner (Custom wide photo background)', 'motta-child' ),
+	);
+
 	foreach ( $hero_defaults as $i => $defaults ) {
-		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_badge", 'cyberried_home_hero', "Slide {$i}: Badge", $defaults['badge'] );
-		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_title", 'cyberried_home_hero', "Slide {$i}: Title", $defaults['title'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_layout", 'cyberried_home_hero', "Slide {$i}: Display Style", $defaults['layout'], 'select', $layout_choices );
+		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_image", 'cyberried_home_hero', "Slide {$i}: Desktop Photo (1440x620 for Banner / 800x600 for Split)" );
+		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_mobile_image", 'cyberried_home_hero', "Slide {$i}: Mobile Photo (Optional, e.g. 800x900)" );
+		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_badge", 'cyberried_home_hero', "Slide {$i}: Small Label", $defaults['badge'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_title", 'cyberried_home_hero', "Slide {$i}: Headline", $defaults['title'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_subtitle", 'cyberried_home_hero', "Slide {$i}: Subtitle", $defaults['subtitle'], 'textarea' );
-		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_cta", 'cyberried_home_hero', "Slide {$i}: Button Text", $defaults['cta'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_cta", 'cyberried_home_hero', "Slide {$i}: Button Label", $defaults['cta'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_cat_slug", 'cyberried_home_hero', "Slide {$i}: Category Slug (auto-links if URL empty)", $defaults['slug'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_url", 'cyberried_home_hero', "Slide {$i}: Custom Link URL (Optional)", '', 'url' );
-		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_image", 'cyberried_home_hero', "Slide {$i}: Banner Image (Recommended 1400x700 WebP)" );
 	}
 
 	// 2. Explore Categories Section.
@@ -144,7 +178,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'panel' => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_explore_title', 'cyberried_home_explore', 'Section Heading', 'Explore by Category' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_explore_title', 'cyberried_home_explore', 'Section Heading', 'Explore by category' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_explore_subtitle', 'cyberried_home_explore', 'Section Subtitle', 'Jump straight into your favourite club, player, or edition' );
 	cyberried_add_customizer_field(
 		$wp_customize,
@@ -162,8 +196,8 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'panel' => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_title', 'cyberried_home_reviews', 'Section Heading', 'Loved by Jersey Collectors' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_subtitle', 'cyberried_home_reviews', 'Section Subtitle', 'Verified feedback from real football & cricket fans' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_title', 'cyberried_home_reviews', 'Section Heading', 'Loved by jersey collectors' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_reviews_subtitle', 'cyberried_home_reviews', 'Section Subtitle', 'Verified feedback from football and cricket fans across India' );
 
 	for ( $i = 1; $i <= 4; $i++ ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_name", 'cyberried_home_reviews', "Review {$i}: Customer Name (Optional override)", '' );
@@ -179,45 +213,45 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'panel' => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_offers_title', 'cyberried_home_offers', 'Section Heading', 'Exclusive Store Offers' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_offers_title', 'cyberried_home_offers', 'Section Heading', 'Current store offers' );
 
 	$offer_defaults = array(
 		1 => array(
-			'badge' => 'Clearance Deal',
-			'title' => 'Clearance Sale Jerseys',
-			'desc'  => 'Limited stock retro & club classics at special drop prices.',
+			'badge' => 'Clearance deal',
+			'title' => 'Clearance sale jerseys',
+			'desc'  => 'Limited-stock retro and club kits at reduced drop prices.',
 			'code'  => '',
-			'cta'   => 'Shop Clearance',
+			'cta'   => 'Shop clearance',
 			'url'   => '/product-category/clearance-sale/',
 		),
 		2 => array(
-			'badge' => 'Season Drop',
-			'title' => '2025/26 New Arrivals',
-			'desc'  => 'Freshly stocked embroidered & player-version jerseys.',
+			'badge' => 'Season drop',
+			'title' => '2025/26 new arrivals',
+			'desc'  => 'Freshly stocked embroidered and player-version jerseys.',
 			'code'  => '',
-			'cta'   => 'View New Drops',
+			'cta'   => 'View new drops',
 			'url'   => '/product-category/season-jerseys/',
 		),
 		3 => array(
-			'badge' => 'Fan Favourites',
-			'title' => 'Retro & Classic Kits',
-			'desc'  => 'Timeless football nostalgia from 90s & 2000s legends.',
+			'badge' => 'Retro archive',
+			'title' => 'Classic 90s & 2000s kits',
+			'desc'  => 'Timeless football nostalgia recreated with crisp crest detail.',
 			'code'  => '',
-			'cta'   => 'Browse Retro',
+			'cta'   => 'Browse retro',
 			'url'   => '/product-category/retro-jersey/',
 		),
 		4 => array(
-			'badge' => 'Special Edition',
-			'title' => 'World Cup & Cricket',
-			'desc'  => 'International tournament kits & IPL fan editions.',
+			'badge' => 'Special edition',
+			'title' => 'World Cup & cricket kits',
+			'desc'  => 'International tournament jerseys and IPL fan editions.',
 			'code'  => '',
-			'cta'   => 'Explore All',
+			'cta'   => 'Explore editions',
 			'url'   => '/product-category/special-edition/',
 		),
 	);
 
 	foreach ( $offer_defaults as $i => $defaults ) {
-		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_badge", 'cyberried_home_offers', "Offer {$i}: Badge", $defaults['badge'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_badge", 'cyberried_home_offers', "Offer {$i}: Label", $defaults['badge'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_title", 'cyberried_home_offers', "Offer {$i}: Title", $defaults['title'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_desc", 'cyberried_home_offers', "Offer {$i}: Description", $defaults['desc'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_code", 'cyberried_home_offers', "Offer {$i}: Coupon Code (Optional)", $defaults['code'] );
@@ -233,7 +267,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'panel' => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_trending_title', 'cyberried_home_trending', 'Section Heading', 'Trending & Featured Kits' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trending_title', 'cyberried_home_trending', 'Section Heading', 'Trending & featured kits' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_trending_subtitle', 'cyberried_home_trending', 'Section Subtitle', 'Most-picked jerseys right now on Cyberried Store' );
 
 	// 6. Instagram Community Section.
