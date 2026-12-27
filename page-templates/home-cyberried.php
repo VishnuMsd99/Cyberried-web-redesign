@@ -11,8 +11,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 $hero_slides = cyberried_get_home_hero_slides();
-$club_cats   = cyberried_get_club_categories();
-$player_cats = cyberried_get_player_categories();
+$cats_html   = cyberried_get_category_icons_html();
 $reviews     = cyberried_get_home_reviews();
 $offers      = cyberried_get_home_offers();
 $trending    = cyberried_get_home_trending_products( 8 );
@@ -144,112 +143,11 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		</div>
 	</section>
 
-	<!-- 2A. CATEGORIES: SHOP BY CLUB -->
-	<?php if ( ! empty( $club_cats ) ) : ?>
-		<section class="cr-section cr-clubs">
+	<!-- 2. CATEGORY ICON GRID (3 Rows x 4 Columns from categories.json + webp/) -->
+	<?php if ( ! empty( $cats_html ) ) : ?>
+		<section class="cr-section cr-cats-section" aria-label="<?php esc_attr_e( 'Store Categories', 'motta-child' ); ?>">
 			<div class="cr-container">
-				<div class="cr-section__head">
-					<div>
-						<span class="cr-section__kicker"><?php echo esc_html( get_theme_mod( 'cr_clubs_eyebrow', 'Shop by club' ) ); ?></span>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_clubs_title', 'Your team. Every kit.' ) ); ?></h2>
-					</div>
-					<div class="cr-slider-nav">
-						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="clubs" aria-label="<?php esc_attr_e( 'Previous clubs', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-						</button>
-						<button type="button" class="cr-icon-btn" data-cr-scroll-next="clubs" aria-label="<?php esc_attr_e( 'Next clubs', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-						</button>
-					</div>
-				</div>
-
-				<div class="cr-track cr-track--clubs" data-cr-track="clubs">
-					<?php foreach ( $club_cats as $club ) : ?>
-						<a
-							class="cr-club-card<?php echo $club['light'] ? ' cr-club-card--light' : ''; ?>"
-							href="<?php echo esc_url( $club['url'] ); ?>"
-							style="background: <?php echo esc_attr( $club['bg'] ); ?>;"
-						>
-							<div class="cr-club-card__top">
-								<?php if ( ! empty( $club['thumb'] ) ) : ?>
-									<span class="cr-club-card__crest cr-club-card__crest--img">
-										<img src="<?php echo esc_url( $club['thumb'] ); ?>" alt="<?php echo esc_attr( $club['name'] ); ?>" width="44" height="44" loading="lazy">
-									</span>
-								<?php else : ?>
-									<span class="cr-club-card__crest"><?php echo esc_html( $club['mono'] ); ?></span>
-								<?php endif; ?>
-							</div>
-							<div class="cr-club-card__bottom">
-								<h3 class="cr-club-card__title"><?php echo esc_html( $club['name'] ); ?></h3>
-								<span class="cr-club-card__count">
-									<?php
-									printf(
-										/* translators: %d: category product count */
-										esc_html__( '%d kits', 'motta-child' ),
-										(int) $club['count']
-									);
-									?>
-								</span>
-							</div>
-						</a>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<!-- 2B. CATEGORIES: SHOP BY PLAYER & COLLECTIONS -->
-	<?php if ( ! empty( $player_cats ) ) : ?>
-		<section class="cr-section cr-section--compact cr-players">
-			<div class="cr-container">
-				<div class="cr-section__head">
-					<div>
-						<span class="cr-section__kicker"><?php echo esc_html( get_theme_mod( 'cr_players_eyebrow', 'Shop by player & style' ) ); ?></span>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_players_title', 'The greats. Now on your back.' ) ); ?></h2>
-					</div>
-					<div class="cr-slider-nav">
-						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="players" aria-label="<?php esc_attr_e( 'Previous collections', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-						</button>
-						<button type="button" class="cr-icon-btn" data-cr-scroll-next="players" aria-label="<?php esc_attr_e( 'Next collections', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-						</button>
-					</div>
-				</div>
-
-				<div class="cr-track cr-track--players" data-cr-track="players">
-					<?php foreach ( $player_cats as $player ) : ?>
-						<a class="cr-player-card" href="<?php echo esc_url( $player['url'] ); ?>">
-							<div class="cr-player-card__top" style="background: <?php echo esc_attr( $player['bg'] ); ?>;">
-								<?php if ( ! empty( $player['num'] ) ) : ?>
-									<span class="cr-player-card__num"><?php echo esc_html( $player['num'] ); ?></span>
-								<?php endif; ?>
-								<?php if ( ! empty( $player['image'] ) ) : ?>
-									<img
-										src="<?php echo esc_url( $player['image'] ); ?>"
-										alt="<?php echo esc_attr( $player['name'] ); ?>"
-										width="180"
-										height="180"
-										loading="lazy"
-										decoding="async"
-									>
-								<?php else : ?>
-									<span class="cr-player-card__initial"><?php echo esc_html( $player['initial'] ); ?></span>
-								<?php endif; ?>
-							</div>
-							<div class="cr-player-card__bottom">
-								<h3 class="cr-player-card__title"><?php echo esc_html( $player['name'] ); ?></h3>
-								<span class="cr-player-card__sub">
-									<?php
-									echo esc_html( $player['sub'] );
-									echo ' · ';
-									printf( esc_html__( '%d kits', 'motta-child' ), (int) $player['count'] );
-									?>
-								</span>
-							</div>
-						</a>
-					<?php endforeach; ?>
-				</div>
+				<?php echo $cats_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside cyberried_get_category_icons_html(). ?>
 			</div>
 		</section>
 	<?php endif; ?>

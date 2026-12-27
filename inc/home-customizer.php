@@ -3,7 +3,8 @@
  * WordPress Customizer settings for the Cyberried custom Homepage & Top Marquee.
  *
  * Allows store admins to edit the Top Moving Bar text, Hero photos & modes,
- * Club & Player Categories, Reviews, Offers, Trending heading, and Instagram.
+ * 3-row Category Icon Grid labels/slugs/View-all links, Reviews, Offers,
+ * Trending heading, and Instagram without editing code.
  *
  * @package Motta_Child
  */
@@ -98,7 +99,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		'cyberried_home_panel',
 		array(
 			'title'       => __( 'Cyberried Home Redesign', 'motta-child' ),
-			'description' => __( 'Edit Top Moving Bar, Hero Slider photos, Club & Player Categories, Reviews, Offers, Trending, and Instagram.', 'motta-child' ),
+			'description' => __( 'Edit Top Moving Bar, Hero Slider photos, Category Icon Grid, Reviews, Offers, Trending, and Instagram.', 'motta-child' ),
 			'priority'    => 35,
 		)
 	);
@@ -206,33 +207,55 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_url", 'cyberried_home_hero', "Slide {$i}: Custom Link URL (Optional)", '', 'url' );
 	}
 
-	// 2. Categories Section (Shop by Club + Shop by Player & Collections).
+	// 2. Category Icon Grid (3 Rows driven by categories.json + editable overrides).
 	$wp_customize->add_section(
 		'cyberried_home_explore',
 		array(
-			'title' => __( '2. Categories (Club & Player)', 'motta-child' ),
-			'panel' => 'cyberried_home_panel',
+			'title'       => __( '2. Category Icon Grid (3 Rows)', 'motta-child' ),
+			'description' => __( 'Edit headings, View all links, or icon labels. Leave View all URL blank to omit the link.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_clubs_eyebrow', 'cyberried_home_explore', 'Clubs Label', 'Shop by club' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_clubs_title', 'cyberried_home_explore', 'Clubs Heading', 'Your team. Every kit.' );
-	cyberried_add_customizer_field(
-		$wp_customize,
-		'cr_club_slugs',
-		'cyberried_home_explore',
-		'Club Category Slugs (comma-separated)',
-		'real-madrid,barcelona-jersey,liverpool-jersey,arsenal,bayern-munich-jersey,manchester-united,manchester-city,ac-milan-jersey,argentina-jersey,portugal-jersey,cricket-jersey,ipl-jersey'
+
+	$section_defaults = array(
+		1 => array(
+			'title'    => 'Categories',
+			'view_all' => '/shop/',
+		),
+		2 => array(
+			'title'    => 'Shop by Player',
+			'view_all' => '',
+		),
+		3 => array(
+			'title'    => 'Shop by Club',
+			'view_all' => '',
+		),
 	);
 
-	cyberried_add_customizer_field( $wp_customize, 'cr_players_eyebrow', 'cyberried_home_explore', 'Players & Editions Label', 'Shop by player & style' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_players_title', 'cyberried_home_explore', 'Players & Editions Heading', 'The greats. Now on your back.' );
-	cyberried_add_customizer_field(
-		$wp_customize,
-		'cr_player_slugs',
-		'cyberried_home_explore',
-		'Player & Collection Slugs (comma-separated)',
-		'cr7-jersey,messi-jersey,neymar-jersey,david-beckham,maldini-jersey,kaka-jersey,retro-jersey,season-jerseys,embroidery-jersey,special-edition,world-cup-jersey,five-sleeve-jersey'
+	foreach ( $section_defaults as $sec_idx => $sec_def ) {
+		cyberried_add_customizer_field( $wp_customize, "cr_cat_row_{$sec_idx}_title", 'cyberried_home_explore', "Row {$sec_idx}: Section Title", $sec_def['title'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_cat_row_{$sec_idx}_view_all", 'cyberried_home_explore', "Row {$sec_idx}: View All Path/URL (blank = omit)", $sec_def['view_all'] );
+	}
+
+	$item_defaults = array(
+		1  => array( 'label' => 'Football Jerseys', 'slug' => 'jersey' ),
+		2  => array( 'label' => 'Cricket Jerseys', 'slug' => 'cricket-jersey' ),
+		3  => array( 'label' => 'T-Shirts', 'slug' => 't-shirt' ),
+		4  => array( 'label' => 'Shorts', 'slug' => 'shorts' ),
+		5  => array( 'label' => 'CR7 Jerseys', 'slug' => 'cr7-jersey' ),
+		6  => array( 'label' => 'Messi Jerseys', 'slug' => 'messi-jersey' ),
+		7  => array( 'label' => 'Maldini Jerseys', 'slug' => 'maldini-jersey' ),
+		8  => array( 'label' => 'Beckham Jerseys', 'slug' => 'david-beckham' ),
+		9  => array( 'label' => 'Barcelona Jerseys', 'slug' => 'barcelona-jersey' ),
+		10 => array( 'label' => 'Real Madrid Jerseys', 'slug' => 'real-madrid' ),
+		11 => array( 'label' => 'Man United Jerseys', 'slug' => 'manchester-united' ),
+		12 => array( 'label' => 'Bayern Jerseys', 'slug' => 'bayern-munich-jersey' ),
 	);
+
+	foreach ( $item_defaults as $idx => $def ) {
+		cyberried_add_customizer_field( $wp_customize, "cr_cat_item_{$idx}_label", 'cyberried_home_explore', "Icon {$idx}: Editable Label", $def['label'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_cat_item_{$idx}_slug", 'cyberried_home_explore', "Icon {$idx}: Category Slug", $def['slug'] );
+	}
 
 	// 3. Reviews Section.
 	$wp_customize->add_section(

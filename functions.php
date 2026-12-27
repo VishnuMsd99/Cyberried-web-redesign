@@ -53,6 +53,13 @@ function cyberried_child_enqueue_assets() {
 		CYBERRIED_CHILD_VERSION
 	);
 
+	wp_register_style(
+		'cyberried-cats',
+		CYBERRIED_CHILD_URI . '/assets/css/cyb-cats.css',
+		array( 'motta-child-style' ),
+		CYBERRIED_CHILD_VERSION
+	);
+
 	if ( cyberried_should_show_marquee() ) {
 		wp_enqueue_style(
 			'cyberried-marquee',
@@ -67,6 +74,7 @@ function cyberried_child_enqueue_assets() {
 			? array( 'motta', 'motta-woocommerce-style', 'motta-child-style' )
 			: array( 'motta', 'motta-child-style' );
 
+		wp_enqueue_style( 'cyberried-cats' );
 		wp_enqueue_style(
 			'cyberried-home',
 			CYBERRIED_CHILD_URI . '/assets/css/home.css',

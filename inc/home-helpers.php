@@ -1,9 +1,9 @@
 <?php
 /**
- * Data query helpers for the Cyberried custom Homepage & Marquee.
+ * Data query helpers for the Cyberried custom Homepage, Category Icon Grid, & Marquee.
  *
- * Fetches Marquee items, Hero slides, Club & Player categories,
- * featured/trending products, verified reviews, offers, and Instagram tiles.
+ * Reads categories.json for the 3-row 4-column category icon grid and maps
+ * every item to verified WooCommerce store links (omitting missing links cleanly).
  *
  * @package Motta_Child
  */
@@ -12,7 +12,6 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Parse Top Moving Marquee Bar messages from Customizer textarea.
- * Supports | (pipe) or newline separators.
  *
  * @return array
  */
@@ -172,128 +171,216 @@ function cyberried_get_home_hero_slides() {
 }
 
 /**
- * Fetch Club Categories styled like the mockup's Shop by Club cards.
+ * Resolve the 3-row 4-column category icon sections from categories.json,
+ * pairing each item with its live WooCommerce category link and WebP/PNG icon.
  *
  * @return array
  */
-function cyberried_get_club_categories() {
-	$default_slugs = 'real-madrid,barcelona-jersey,liverpool-jersey,arsenal,bayern-munich-jersey,manchester-united,manchester-city,ac-milan-jersey,argentina-jersey,portugal-jersey,cricket-jersey,ipl-jersey';
-	$raw_slugs     = get_theme_mod( 'cr_club_slugs', $default_slugs );
-	$slugs         = array_filter( array_map( 'sanitize_title', explode( ',', $raw_slugs ) ) );
-
-	$club_styles = array(
-		'real-madrid'          => array( 'bg' => 'linear-gradient(135deg, #f8e8b0 0%, #e5c976 100%)', 'mono' => 'RM', 'light' => true ),
-		'barcelona-jersey'     => array( 'bg' => 'linear-gradient(135deg, #004d98 0%, #a50044 100%)', 'mono' => 'FCB', 'light' => false ),
-		'liverpool-jersey'     => array( 'bg' => 'linear-gradient(135deg, #c8102e 0%, #7d091c 100%)', 'mono' => 'LFC', 'light' => false ),
-		'arsenal'              => array( 'bg' => 'linear-gradient(135deg, #ef0107 0%, #9c0712 100%)', 'mono' => 'AFC', 'light' => false ),
-		'bayern-munich-jersey' => array( 'bg' => 'linear-gradient(135deg, #dc052d 0%, #103263 100%)', 'mono' => 'FCB', 'light' => false ),
-		'manchester-united'    => array( 'bg' => 'linear-gradient(135deg, #da291c 0%, #1a1a1a 100%)', 'mono' => 'MUFC', 'light' => false ),
-		'manchester-city'      => array( 'bg' => 'linear-gradient(135deg, #6cabdd 0%, #1c2c5b 100%)', 'mono' => 'MCFC', 'light' => false ),
-		'ac-milan-jersey'      => array( 'bg' => 'linear-gradient(135deg, #fb090b 0%, #141414 100%)', 'mono' => 'ACM', 'light' => false ),
-		'argentina-jersey'     => array( 'bg' => 'linear-gradient(135deg, #75aadb 0%, #1c5a99 100%)', 'mono' => 'ARG', 'light' => false ),
-		'portugal-jersey'      => array( 'bg' => 'linear-gradient(135deg, #e42518 0%, #046a38 100%)', 'mono' => 'POR', 'light' => false ),
-		'cricket-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%)', 'mono' => 'IND', 'light' => false ),
-		'ipl-jersey'           => array( 'bg' => 'linear-gradient(135deg, #7c3aed 0%, #1e1b4b 100%)', 'mono' => 'IPL', 'light' => false ),
-	);
-
-	$fallback_gradients = array(
-		'linear-gradient(135deg, #1d2128 0%, #374151 100%)',
-		'linear-gradient(135deg, #0f766e 0%, #134e4a 100%)',
-		'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
-	);
-
-	$items = array();
-	$idx   = 0;
-	foreach ( $slugs as $slug ) {
-		$term = get_term_by( 'slug', $slug, 'product_cat' );
-		if ( ! $term || is_wp_error( $term ) || 0 === (int) $term->count ) {
-			continue;
-		}
-		$link = get_term_link( $term );
-		if ( is_wp_error( $link ) ) {
-			continue;
-		}
-
-		$style    = isset( $club_styles[ $slug ] ) ? $club_styles[ $slug ] : array(
-			'bg'    => $fallback_gradients[ $idx % count( $fallback_gradients ) ],
-			'mono'  => strtoupper( mb_substr( preg_replace( '/[^a-zA-Z]/', '', $term->name ), 0, 3 ) ),
-			'light' => false,
-		);
-		$thumb_id = absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) );
-		$thumb    = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'thumbnail' ) : '';
-
-		$items[] = array(
-			'name'  => $term->name,
-			'count' => (int) $term->count,
-			'url'   => $link,
-			'bg'    => $style['bg'],
-			'mono'  => $style['mono'],
-			'light' => ! empty( $style['light'] ),
-			'thumb' => $thumb,
-		);
-		++$idx;
+function cyberried_get_category_icon_sections() {
+	$json_path = CYBERRIED_CHILD_DIR . '/categories.json';
+	if ( ! is_readable( $json_path ) ) {
+		return array();
 	}
 
-	return $items;
+	$decoded = json_decode( (string) file_get_contents( $json_path ), true );
+	if ( ! is_array( $decoded ) || empty( $decoded['sections'] ) || ! is_array( $decoded['sections'] ) ) {
+		return array();
+	}
+
+	// Exact verified live store slugs keyed by icon filename prefix / collection name.
+	$slug_map = array(
+		'webp/01-football-jerseys.webp' => 'jersey',
+		'webp/02-cricket-jerseys.webp'  => 'cricket-jersey',
+		'webp/03-t-shirts.webp'         => 't-shirt',
+		'webp/04-shorts.webp'           => 'shorts',
+		'webp/05-ronaldo-cr7.webp'      => 'cr7-jersey',
+		'webp/06-messi.webp'            => 'messi-jersey',
+		'webp/07-maldini.webp'          => 'maldini-jersey',
+		'webp/08-beckham.webp'          => 'david-beckham',
+		'webp/09-barcelona.webp'        => 'barcelona-jersey',
+		'webp/10-real-madrid.webp'      => 'real-madrid',
+		'webp/11-man-united.webp'       => 'manchester-united',
+		'webp/12-bayern-munich.webp'    => 'bayern-munich-jersey',
+	);
+
+	// Section View all destinations (only set where a real matching destination exists).
+	$view_all_defaults = array(
+		1 => '/shop/',
+		2 => '',
+		3 => '',
+	);
+
+	$sections_out = array();
+	$global_index = 0;
+
+	foreach ( $decoded['sections'] as $sec_pos => $section ) {
+		$sec_num      = $sec_pos + 1;
+		$sec_title    = get_theme_mod( "cr_cat_row_{$sec_num}_title", (string) ( $section['section'] ?? '' ) );
+		$raw_view_all = trim( (string) get_theme_mod( "cr_cat_row_{$sec_num}_view_all", $view_all_defaults[ $sec_num ] ?? '' ) );
+		$view_all_url = '';
+
+		if ( '' !== $raw_view_all ) {
+			if ( '/shop/' === $raw_view_all && function_exists( 'wc_get_page_permalink' ) ) {
+				$shop_link = wc_get_page_permalink( 'shop' );
+				$view_all_url = $shop_link ? $shop_link : home_url( '/shop/' );
+			} elseif ( 0 === strpos( $raw_view_all, 'http' ) ) {
+				$view_all_url = $raw_view_all;
+			} else {
+				$view_all_url = home_url( $raw_view_all );
+			}
+		}
+
+		$items_out = array();
+		$raw_items = isset( $section['items'] ) && is_array( $section['items'] ) ? $section['items'] : array();
+
+		foreach ( $raw_items as $item ) {
+			++$global_index;
+			$webp_rel     = ltrim( (string) ( $item['webp'] ?? '' ), '/' );
+			$png_rel      = ltrim( (string) ( $item['png'] ?? '' ), '/' );
+			$default_slug = isset( $slug_map[ $webp_rel ] ) ? $slug_map[ $webp_rel ] : '';
+			$slug         = sanitize_title( get_theme_mod( "cr_cat_item_{$global_index}_slug", $default_slug ) );
+			$label        = trim( (string) get_theme_mod( "cr_cat_item_{$global_index}_label", (string) ( $item['label'] ?? '' ) ) );
+
+			// Resolve existing WooCommerce category URL (omit link if destination does not exist).
+			$item_url = '';
+			if ( $slug ) {
+				$term = get_term_by( 'slug', $slug, 'product_cat' );
+				if ( $term && ! is_wp_error( $term ) ) {
+					$term_link = get_term_link( $term );
+					if ( ! is_wp_error( $term_link ) ) {
+						$item_url = $term_link;
+					}
+				}
+			}
+
+			// Prefer WebP icon from webp/ folder, falling back to png/ if present.
+			$icon_url = '';
+			if ( $webp_rel && file_exists( CYBERRIED_CHILD_DIR . '/' . $webp_rel ) ) {
+				$icon_url = CYBERRIED_CHILD_URI . '/' . $webp_rel;
+			} elseif ( $png_rel && file_exists( CYBERRIED_CHILD_DIR . '/' . $png_rel ) ) {
+				$icon_url = CYBERRIED_CHILD_URI . '/' . $png_rel;
+			}
+
+			if ( ! $icon_url ) {
+				continue;
+			}
+
+			$items_out[] = array(
+				'label'   => $label,
+				'url'     => $item_url,
+				'icon'    => $icon_url,
+				'loading' => ( 1 === $sec_num ) ? 'eager' : 'lazy',
+			);
+		}
+
+		if ( ! empty( $items_out ) ) {
+			$sections_out[] = array(
+				'title'    => $sec_title,
+				'view_all' => $view_all_url,
+				'items'    => $items_out,
+			);
+		}
+	}
+
+	return $sections_out;
 }
 
 /**
- * Fetch Player & Collection Categories styled like the mockup's Shop by Player cards.
+ * Format category label neatly onto two lines on mobile (e.g. "Football\nJerseys")
+ * while keeping full editable text in WP Customizer / categories.json.
  *
- * @return array
+ * @param string $label Raw category label.
+ * @return string Safe HTML with <br> if applicable.
  */
-function cyberried_get_player_categories() {
-	$default_slugs = 'cr7-jersey,messi-jersey,neymar-jersey,david-beckham,maldini-jersey,kaka-jersey,retro-jersey,season-jerseys,embroidery-jersey,special-edition,world-cup-jersey,five-sleeve-jersey';
-	$raw_slugs     = get_theme_mod( 'cr_player_slugs', $default_slugs );
-	$slugs         = array_filter( array_map( 'sanitize_title', explode( ',', $raw_slugs ) ) );
-
-	$meta_map = array(
-		'cr7-jersey'         => array( 'bg' => 'linear-gradient(135deg, #b91c1c 0%, #18181b 100%)', 'num' => '7', 'sub' => 'CR7 Collection' ),
-		'messi-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%)', 'num' => '10', 'sub' => 'GOAT Edition' ),
-		'neymar-jersey'      => array( 'bg' => 'linear-gradient(135deg, #eab308 0%, #15803d 100%)', 'num' => '11', 'sub' => 'Selecao & Club' ),
-		'david-beckham'      => array( 'bg' => 'linear-gradient(135deg, #dc2626 0%, #7f1d1d 100%)', 'num' => '23', 'sub' => 'Classic Icons' ),
-		'maldini-jersey'     => array( 'bg' => 'linear-gradient(135deg, #991b1b 0%, #111827 100%)', 'num' => '3', 'sub' => 'Milan Legend' ),
-		'kaka-jersey'        => array( 'bg' => 'linear-gradient(135deg, #1d4ed8 0%, #172554 100%)', 'num' => '22', 'sub' => 'Retro Classics' ),
-		'retro-jersey'       => array( 'bg' => 'linear-gradient(135deg, #0f766e 0%, #134e4a 100%)', 'num' => '90s', 'sub' => 'Retro Vault' ),
-		'season-jerseys'     => array( 'bg' => 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)', 'num' => '26', 'sub' => 'New Season' ),
-		'embroidery-jersey'  => array( 'bg' => 'linear-gradient(135deg, #334155 0%, #0f172a 100%)', 'num' => 'PRO', 'sub' => 'Embroidered' ),
-		'special-edition'    => array( 'bg' => 'linear-gradient(135deg, #6d28d9 0%, #312e81 100%)', 'num' => 'SE', 'sub' => 'Limited Drop' ),
-		'world-cup-jersey'   => array( 'bg' => 'linear-gradient(135deg, #059669 0%, #064e3b 100%)', 'num' => 'WC', 'sub' => 'International' ),
-		'five-sleeve-jersey' => array( 'bg' => 'linear-gradient(135deg, #475569 0%, #1e293b 100%)', 'num' => '5S', 'sub' => 'Oversized Fit' ),
-	);
-
-	$items = array();
-	foreach ( $slugs as $slug ) {
-		$term = get_term_by( 'slug', $slug, 'product_cat' );
-		if ( ! $term || is_wp_error( $term ) || 0 === (int) $term->count ) {
-			continue;
-		}
-		$link = get_term_link( $term );
-		if ( is_wp_error( $link ) ) {
-			continue;
-		}
-
-		$meta  = isset( $meta_map[ $slug ] ) ? $meta_map[ $slug ] : array(
-			'bg'  => 'linear-gradient(135deg, #1d2128 0%, #334155 100%)',
-			'num' => '',
-			'sub' => __( 'Collection', 'motta-child' ),
-		);
-		$image = cyberried_get_category_image_url( $term, 'woocommerce_thumbnail' );
-
-		$items[] = array(
-			'name'    => $term->name,
-			'count'   => (int) $term->count,
-			'url'     => $link,
-			'bg'      => $meta['bg'],
-			'num'     => $meta['num'],
-			'sub'     => $meta['sub'],
-			'initial' => strtoupper( mb_substr( $term->name, 0, 1 ) ),
-			'image'   => $image,
-		);
+function cyberried_format_cat_icon_label( $label ) {
+	$escaped = esc_html( $label );
+	if ( false !== strpos( $escaped, "\n" ) ) {
+		return nl2br( $escaped, false );
 	}
 
-	return $items;
+	if ( preg_match( '/^(.+?)\s+(Jerseys)$/i', $escaped, $matches ) ) {
+		return $matches[1] . '<br>' . $matches[2];
+	}
+
+	return $escaped;
 }
+
+/**
+ * Render the 3-row 4-column Category Icon Grid block.
+ *
+ * @return string Rendered HTML.
+ */
+function cyberried_get_category_icons_html() {
+	$sections = cyberried_get_category_icon_sections();
+	if ( empty( $sections ) ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<div class="cyb-cats">
+		<?php foreach ( $sections as $section ) : ?>
+			<section class="cyb-cats__group" aria-label="<?php echo esc_attr( $section['title'] ); ?>">
+				<header class="cyb-cats__head">
+					<h2><?php echo esc_html( $section['title'] ); ?></h2>
+					<?php if ( ! empty( $section['view_all'] ) ) : ?>
+						<a href="<?php echo esc_url( $section['view_all'] ); ?>">
+							<?php esc_html_e( 'View all', 'motta-child' ); ?> &rarr;
+						</a>
+					<?php endif; ?>
+				</header>
+				<div class="items">
+					<?php foreach ( $section['items'] as $item ) : ?>
+						<?php $formatted_label = cyberried_format_cat_icon_label( $item['label'] ); ?>
+						<?php if ( ! empty( $item['url'] ) ) : ?>
+							<a class="cyb-cats__item" href="<?php echo esc_url( $item['url'] ); ?>">
+								<span class="art">
+									<img
+										src="<?php echo esc_url( $item['icon'] ); ?>"
+										width="256"
+										height="256"
+										loading="<?php echo esc_attr( $item['loading'] ); ?>"
+										decoding="async"
+										alt=""
+									>
+								</span>
+								<span class="cyb-cats__label"><?php echo wp_kses( $formatted_label, array( 'br' => array() ) ); ?></span>
+							</a>
+						<?php else : ?>
+							<div class="cyb-cats__item cyb-cats__item--disabled" aria-disabled="true">
+								<span class="art">
+									<img
+										src="<?php echo esc_url( $item['icon'] ); ?>"
+										width="256"
+										height="256"
+										loading="<?php echo esc_attr( $item['loading'] ); ?>"
+										decoding="async"
+										alt="<?php echo esc_attr( $item['label'] ); ?>"
+									>
+								</span>
+								<span class="cyb-cats__label"><?php echo wp_kses( $formatted_label, array( 'br' => array() ) ); ?></span>
+							</div>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</div>
+			</section>
+		<?php endforeach; ?>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Shortcode [cyberried_category_icons] so the 3-row icon grid can also be placed
+ * on the existing Elementor homepage while preserving the rest of the page.
+ *
+ * @return string
+ */
+function cyberried_category_icons_shortcode() {
+	wp_enqueue_style( 'cyberried-cats' );
+	return cyberried_get_category_icons_html();
+}
+add_shortcode( 'cyberried_category_icons', 'cyberried_category_icons_shortcode' );
 
 /**
  * Fetch verified WooCommerce customer reviews, supplemented by Customizer slots.

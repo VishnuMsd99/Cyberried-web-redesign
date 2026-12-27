@@ -1,0 +1,104 @@
+{
+  "columns": 4,
+  "sections": [
+    {
+      "section": "Categories",
+      "items": [
+        {
+          "position": 1,
+          "label": "Football Jerseys",
+          "collection": "Football jerseys",
+          "webp": "webp/01-football-jerseys.webp",
+          "png": "png/01-football-jerseys.png"
+        },
+        {
+          "position": 2,
+          "label": "Cricket Jerseys",
+          "collection": "Cricket jerseys",
+          "webp": "webp/02-cricket-jerseys.webp",
+          "png": "png/02-cricket-jerseys.png"
+        },
+        {
+          "position": 3,
+          "label": "T-Shirts",
+          "collection": "T-shirts",
+          "webp": "webp/03-t-shirts.webp",
+          "png": "png/03-t-shirts.png"
+        },
+        {
+          "position": 4,
+          "label": "Shorts",
+          "collection": "Shorts",
+          "webp": "webp/04-shorts.webp",
+          "png": "png/04-shorts.png"
+        }
+      ]
+    },
+    {
+      "section": "Shop by Player",
+      "items": [
+        {
+          "position": 1,
+          "label": "CR7 Jerseys",
+          "collection": "Cristiano Ronaldo",
+          "webp": "webp/05-ronaldo-cr7.webp",
+          "png": "png/05-ronaldo-cr7.png"
+        },
+        {
+          "position": 2,
+          "label": "Messi Jerseys",
+          "collection": "Lionel Messi",
+          "webp": "webp/06-messi.webp",
+          "png": "png/06-messi.png"
+        },
+        {
+          "position": 3,
+          "label": "Maldini Jerseys",
+          "collection": "Paolo Maldini",
+          "webp": "webp/07-maldini.webp",
+          "png": "png/07-maldini.png"
+        },
+        {
+          "position": 4,
+          "label": "Beckham Jerseys",
+          "collection": "David Beckham",
+          "webp": "webp/08-beckham.webp",
+          "png": "png/08-beckham.png"
+        }
+      ]
+    },
+    {
+      "section": "Shop by Club",
+      "items": [
+        {
+          "position": 1,
+          "label": "Barcelona Jerseys",
+          "collection": "FC Barcelona",
+          "webp": "webp/09-barcelona.webp",
+          "png": "png/09-barcelona.png"
+        },
+        {
+          "position": 2,
+          "label": "Real Madrid Jerseys",
+          "collection": "Real Madrid",
+          "webp": "webp/10-real-madrid.webp",
+          "png": "png/10-real-madrid.png"
+        },
+        {
+          "position": 3,
+          "label": "Man United Jerseys",
+          "collection": "Manchester United",
+          "webp": "webp/11-man-united.webp",
+          "png": "png/11-man-united.png"
+        },
+        {
+          "position": 4,
+          "label": "Bayern Jerseys",
+          "collection": "Bayern Munich",
+          "webp": "webp/12-bayern-munich.webp",
+          "png": "png/12-bayern-munich.png"
+        }
+      ]
+    }
+  ]
+}
