@@ -22,9 +22,16 @@ require_once CYBERRIED_CHILD_DIR . '/inc/home-helpers.php';
  */
 function cyberried_child_enqueue_assets() {
 	wp_enqueue_style(
+		'cyberried-poppins',
+		'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
+		array(),
+		null
+	);
+
+	wp_enqueue_style(
 		'motta-child-style',
 		get_stylesheet_uri(),
-		array( 'motta' ),
+		array( 'motta', 'cyberried-poppins' ),
 		CYBERRIED_CHILD_VERSION
 	);
 

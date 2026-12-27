@@ -4,6 +4,11 @@
  */
 
 /* Reset Motta page wrapper constraints only on custom home template */
+body.cyberried-custom-home {
+	--mt-font__main: "Poppins", sans-serif;
+	font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
 body.cyberried-custom-home .page-header {
 	display: none;
 }
@@ -33,7 +38,7 @@ body.cyberried-custom-home .site-content > .container {
 	--cr-radius: 14px;
 	--cr-radius-sm: 10px;
 	--cr-shadow: 0 8px 28px rgba(29, 33, 40, 0.06);
-	--cr-font: var(--mt-font__main, "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+	--cr-font: "Poppins", var(--mt-font__main, system-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 	font-family: var(--cr-font);
 	color: var(--cr-ink);
 	background-color: var(--cr-surface);
