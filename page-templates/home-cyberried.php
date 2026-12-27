@@ -197,63 +197,67 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 									</a>
 								</div>
 
-								<!-- Right Column: Heading, Price, Countdown & CTA -->
+								<!-- Right Column: Product Meta + Countdown/CTA Deal Box -->
 								<div class="cr-dotw__info">
-									<h3 class="cr-dotw__product-title">
-										<a href="<?php echo esc_url( $deal['url'] ); ?>"><?php echo esc_html( $deal['name'] ); ?></a>
-									</h3>
+									<div class="cr-dotw__meta">
+										<h3 class="cr-dotw__product-title">
+											<a href="<?php echo esc_url( $deal['url'] ); ?>"><?php echo esc_html( $deal['name'] ); ?></a>
+										</h3>
 
-									<?php if ( ! empty( $deal['excerpt'] ) ) : ?>
-										<p class="cr-dotw__excerpt"><?php echo esc_html( $deal['excerpt'] ); ?></p>
-									<?php endif; ?>
-
-									<div class="cr-dotw__price-row">
-										<div class="cr-dotw__price"><?php echo wp_kses_post( $deal['price_html'] ); ?></div>
-										<?php if ( ! empty( $deal['savings_html'] ) ) : ?>
-											<span class="cr-dotw__savings">
-												<?php
-												printf(
-													/* translators: %s: saved amount HTML */
-													esc_html__( 'Save %s', 'motta-child' ),
-													wp_kses_post( $deal['savings_html'] )
-												);
-												?>
-											</span>
+										<?php if ( ! empty( $deal['excerpt'] ) ) : ?>
+											<p class="cr-dotw__excerpt"><?php echo esc_html( $deal['excerpt'] ); ?></p>
 										<?php endif; ?>
+
+										<div class="cr-dotw__price-row">
+											<div class="cr-dotw__price"><?php echo wp_kses_post( $deal['price_html'] ); ?></div>
+											<?php if ( ! empty( $deal['savings_html'] ) ) : ?>
+												<span class="cr-dotw__savings">
+													<?php
+													printf(
+														/* translators: %s: saved amount HTML */
+														esc_html__( 'Save %s', 'motta-child' ),
+														wp_kses_post( $deal['savings_html'] )
+													);
+													?>
+												</span>
+											<?php endif; ?>
+										</div>
 									</div>
 
-									<?php if ( $show_countdown && ! empty( $deal['end_ts'] ) ) : ?>
-										<div class="cr-dotw__timer-wrap">
-											<span class="cr-dotw__timer-label"><?php esc_html_e( 'Offer ends in', 'motta-child' ); ?></span>
-											<div class="cr-dotw__timer" data-cr-countdown="<?php echo esc_attr( $deal['end_ts'] ); ?>">
-												<div class="cr-dotw__time-box"><strong data-cd="d">00</strong><span><?php esc_html_e( 'Days', 'motta-child' ); ?></span></div>
-												<div class="cr-dotw__time-box"><strong data-cd="h">00</strong><span><?php esc_html_e( 'Hrs', 'motta-child' ); ?></span></div>
-												<div class="cr-dotw__time-box"><strong data-cd="m">00</strong><span><?php esc_html_e( 'Min', 'motta-child' ); ?></span></div>
-												<div class="cr-dotw__time-box"><strong data-cd="s">00</strong><span><?php esc_html_e( 'Sec', 'motta-child' ); ?></span></div>
+									<div class="cr-dotw__deal-box">
+										<?php if ( $show_countdown && ! empty( $deal['end_ts'] ) ) : ?>
+											<div class="cr-dotw__timer-wrap">
+												<span class="cr-dotw__timer-label"><?php esc_html_e( 'Offer ends in', 'motta-child' ); ?></span>
+												<div class="cr-dotw__timer" data-cr-countdown="<?php echo esc_attr( $deal['end_ts'] ); ?>">
+													<div class="cr-dotw__time-box"><strong data-cd="d">00</strong><span><?php esc_html_e( 'Days', 'motta-child' ); ?></span></div>
+													<div class="cr-dotw__time-box"><strong data-cd="h">00</strong><span><?php esc_html_e( 'Hrs', 'motta-child' ); ?></span></div>
+													<div class="cr-dotw__time-box"><strong data-cd="m">00</strong><span><?php esc_html_e( 'Min', 'motta-child' ); ?></span></div>
+													<div class="cr-dotw__time-box"><strong data-cd="s">00</strong><span><?php esc_html_e( 'Sec', 'motta-child' ); ?></span></div>
+												</div>
 											</div>
-										</div>
-									<?php endif; ?>
-
-									<div class="cr-dotw__actions">
-										<?php if ( $deal['is_simple'] ) : ?>
-											<a
-												href="<?php echo esc_url( $deal['atc_url'] ); ?>"
-												data-quantity="1"
-												data-product_id="<?php echo esc_attr( $deal['id'] ); ?>"
-												data-product_sku="<?php echo esc_attr( $deal['sku'] ); ?>"
-												class="cr-btn cr-btn--hero add_to_cart_button ajax_add_to_cart"
-												rel="nofollow"
-											>
-												<?php esc_html_e( 'Grab Deal Now', 'motta-child' ); ?>
-											</a>
-										<?php else : ?>
-											<a href="<?php echo esc_url( $deal['url'] ); ?>" class="cr-btn cr-btn--hero">
-												<?php esc_html_e( 'Select Size & Grab Deal', 'motta-child' ); ?>
-											</a>
 										<?php endif; ?>
-										<a class="cr-link-text" href="<?php echo esc_url( $deal['url'] ); ?>">
-											<?php esc_html_e( 'View details', 'motta-child' ); ?>
-										</a>
+
+										<div class="cr-dotw__actions">
+											<?php if ( $deal['is_simple'] ) : ?>
+												<a
+													href="<?php echo esc_url( $deal['atc_url'] ); ?>"
+													data-quantity="1"
+													data-product_id="<?php echo esc_attr( $deal['id'] ); ?>"
+													data-product_sku="<?php echo esc_attr( $deal['sku'] ); ?>"
+													class="cr-btn cr-btn--hero add_to_cart_button ajax_add_to_cart"
+													rel="nofollow"
+												>
+													<?php esc_html_e( 'Grab Deal Now', 'motta-child' ); ?>
+												</a>
+											<?php else : ?>
+												<a href="<?php echo esc_url( $deal['url'] ); ?>" class="cr-btn cr-btn--hero">
+													<?php esc_html_e( 'Select Size & Grab Deal', 'motta-child' ); ?>
+												</a>
+											<?php endif; ?>
+											<a class="cr-link-text" href="<?php echo esc_url( $deal['url'] ); ?>">
+												<?php esc_html_e( 'View details', 'motta-child' ); ?>
+											</a>
+										</div>
 									</div>
 								</div>
 							</article>
