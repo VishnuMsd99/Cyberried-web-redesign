@@ -479,6 +479,10 @@ function cyberried_get_category_icons_html() {
 										decoding="async"
 										alt=""
 									>
+									<span class="cyb-cats__hover-badge" aria-hidden="true">
+										<span class="cyb-cats__hover-title"><?php echo wp_kses( $formatted_label, array( 'br' => array() ) ); ?></span>
+										<span class="cyb-cats__hover-cta"><?php esc_html_e( 'Explore →', 'motta-child' ); ?></span>
+									</span>
 								</span>
 								<span class="cyb-cats__label"><?php echo wp_kses( $formatted_label, array( 'br' => array() ) ); ?></span>
 							</a>
