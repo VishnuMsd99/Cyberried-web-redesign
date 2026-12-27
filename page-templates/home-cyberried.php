@@ -38,22 +38,28 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 							<?php
 							$is_first    = ( 0 === $index );
 							$is_banner   = ( 'banner' === $slide['layout'] && ! empty( $slide['image'] ) );
+							$vibe        = ! empty( $slide['vibe'] ) ? sanitize_key( $slide['vibe'] ) : 'cobalt';
+							$has_bg      = $is_banner || ( 'light' !== $vibe && ! empty( $slide['bg_image'] ) );
 							$heading_tag = $is_first ? 'h1' : 'h2';
-							$slide_class = 'cr-hero__slide' . ( $is_first ? ' is-active' : '' ) . ( $is_banner ? ' cr-hero__slide--banner' : ' cr-hero__slide--split' );
+							$slide_class = 'cr-hero__slide'
+								. ( $is_first ? ' is-active' : '' )
+								. ( $is_banner ? ' cr-hero__slide--banner' : ' cr-hero__slide--split' )
+								. ' cr-hero__slide--vibe-' . $vibe
+								. ( $has_bg ? ' cr-hero__slide--stadium' : '' );
 							?>
 							<article class="<?php echo esc_attr( $slide_class ); ?>" data-cr-hero-slide="<?php echo esc_attr( $index ); ?>">
-								<?php if ( $is_banner ) : ?>
+								<?php if ( $has_bg ) : ?>
 									<div class="cr-hero__bg">
 										<picture>
-											<?php if ( ! empty( $slide['mobile_image'] ) ) : ?>
+											<?php if ( $is_banner && ! empty( $slide['mobile_image'] ) ) : ?>
 												<source media="(max-width: 767px)" srcset="<?php echo esc_url( $slide['mobile_image'] ); ?>">
 											<?php endif; ?>
 											<img
-												src="<?php echo esc_url( $slide['image'] ); ?>"
-												alt="<?php echo esc_attr( $slide['title'] ); ?>"
-												width="1320"
-												height="560"
-												loading="eager"
+												src="<?php echo esc_url( $is_banner ? $slide['image'] : $slide['bg_image'] ); ?>"
+												alt="<?php echo esc_attr( $is_banner ? $slide['title'] : '' ); ?>"
+												width="1280"
+												height="720"
+												loading="<?php echo $is_first ? 'eager' : 'lazy'; ?>"
 												decoding="<?php echo $is_first ? 'sync' : 'async'; ?>"
 												<?php echo $is_first ? 'fetchpriority="high"' : ''; ?>
 											>

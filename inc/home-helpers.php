@@ -89,6 +89,8 @@ function cyberried_get_home_hero_slides() {
 			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
 			'layout'   => 'split',
+			'vibe'     => 'cobalt',
+			'bg_file'  => 'assets/images/hero-stadium-1.jpg',
 		),
 		2 => array(
 			'badge'    => 'CR7 special edition',
@@ -97,6 +99,8 @@ function cyberried_get_home_hero_slides() {
 			'cta'      => 'Shop CR7 edition',
 			'slug'     => 'cr7-jersey',
 			'layout'   => 'split',
+			'vibe'     => 'gold',
+			'bg_file'  => 'assets/images/hero-stadium-2.jpg',
 		),
 		3 => array(
 			'badge'    => 'Messi legacy',
@@ -105,6 +109,8 @@ function cyberried_get_home_hero_slides() {
 			'cta'      => 'Shop Messi edition',
 			'slug'     => 'messi-jersey',
 			'layout'   => 'split',
+			'vibe'     => 'cyan',
+			'bg_file'  => 'assets/images/hero-stadium-3.jpg',
 		),
 		4 => array(
 			'badge'    => '',
@@ -113,6 +119,8 @@ function cyberried_get_home_hero_slides() {
 			'cta'      => 'Shop collection',
 			'slug'     => '',
 			'layout'   => 'banner',
+			'vibe'     => 'emerald',
+			'bg_file'  => 'assets/images/hero-stadium-1.jpg',
 		),
 		5 => array(
 			'badge'    => '',
@@ -121,6 +129,8 @@ function cyberried_get_home_hero_slides() {
 			'cta'      => 'Shop collection',
 			'slug'     => '',
 			'layout'   => 'banner',
+			'vibe'     => 'crimson',
+			'bg_file'  => 'assets/images/hero-stadium-2.jpg',
 		),
 	);
 
@@ -154,8 +164,24 @@ function cyberried_get_home_hero_slides() {
 			$layout = 'split';
 		}
 
+		$vibe = sanitize_key( get_theme_mod( "cr_hero_{$i}_vibe", $def['vibe'] ) );
+		if ( ! in_array( $vibe, array( 'cobalt', 'gold', 'cyan', 'emerald', 'crimson', 'light' ), true ) ) {
+			$vibe = $def['vibe'];
+		}
+
+		$bg_img_id  = absint( get_theme_mod( "cr_hero_{$i}_bg_image", 0 ) );
+		$bg_img_url = $bg_img_id ? wp_get_attachment_image_url( $bg_img_id, 'full' ) : '';
+		if ( ! $bg_img_url && ! empty( $def['bg_file'] ) ) {
+			$bg_path = trailingslashit( get_stylesheet_directory() ) . $def['bg_file'];
+			if ( file_exists( $bg_path ) ) {
+				$bg_img_url = trailingslashit( get_stylesheet_directory_uri() ) . $def['bg_file'] . '?v=' . filemtime( $bg_path );
+			}
+		}
+
 		$slides[] = array(
 			'layout'       => $layout,
+			'vibe'         => $vibe,
+			'bg_image'     => $bg_img_url,
 			'badge'        => get_theme_mod( "cr_hero_{$i}_badge", $def['badge'] ),
 			'title'        => $title ? $title : __( 'Featured collection', 'motta-child' ),
 			'subtitle'     => get_theme_mod( "cr_hero_{$i}_subtitle", $def['subtitle'] ),

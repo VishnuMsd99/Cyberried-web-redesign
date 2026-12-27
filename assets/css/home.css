@@ -278,7 +278,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	gap: 10px;
 }
 
-/* 1. HERO SLIDER (Mockup-aligned ice-blue diagonal gradient + edge-overlapping 48px white circular arrows) */
+/* 1. HERO SLIDER (Per-Slide Stadium Matchday Atmospheres + Edge-Overlapping 48px Arrows) */
 .cr-hero {
 	padding: 14px 0 8px;
 }
@@ -291,9 +291,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: relative;
 	overflow: hidden;
 	border-radius: 18px;
-	background-color: #eef6fc;
+	background-color: #0b1222;
 	box-shadow: var(--cr-shadow-lg);
-	border: 1px solid rgba(14, 165, 233, 0.14);
+	border: 1px solid rgba(15, 23, 42, 0.14);
 }
 
 .cr-hero__track {
@@ -306,15 +306,69 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: relative;
 	flex: 0 0 100%;
 	width: 100%;
-	min-height: 365px;
+	min-height: 375px;
+	--hero-accent: #38bdf8;
+	--hero-btn-hover-ink: #0b1222;
+	--hero-glow: rgba(56, 189, 248, 0.32);
+	--hero-badge-bg: rgba(56, 189, 248, 0.16);
+	--hero-badge-border: rgba(56, 189, 248, 0.38);
+}
+
+.cr-hero__slide--vibe-cobalt {
+	--hero-accent: #38bdf8;
+	--hero-btn-hover-ink: #081226;
+	--hero-glow: rgba(56, 189, 248, 0.36);
+	--hero-badge-bg: rgba(56, 189, 248, 0.16);
+	--hero-badge-border: rgba(125, 211, 252, 0.42);
+	background-color: #081226;
+}
+
+.cr-hero__slide--vibe-gold {
+	--hero-accent: #facc15;
+	--hero-btn-hover-ink: #181308;
+	--hero-glow: rgba(250, 204, 21, 0.34);
+	--hero-badge-bg: rgba(250, 204, 21, 0.16);
+	--hero-badge-border: rgba(253, 224, 71, 0.45);
+	background-color: #14110b;
+}
+
+.cr-hero__slide--vibe-cyan {
+	--hero-accent: #22d3ee;
+	--hero-btn-hover-ink: #061822;
+	--hero-glow: rgba(34, 211, 238, 0.35);
+	--hero-badge-bg: rgba(34, 211, 238, 0.16);
+	--hero-badge-border: rgba(103, 232, 249, 0.42);
+	background-color: #071724;
+}
+
+.cr-hero__slide--vibe-emerald {
+	--hero-accent: #34d399;
+	--hero-btn-hover-ink: #061d14;
+	--hero-glow: rgba(52, 211, 153, 0.34);
+	--hero-badge-bg: rgba(52, 211, 153, 0.16);
+	--hero-badge-border: rgba(110, 231, 183, 0.42);
+	background-color: #061912;
+}
+
+.cr-hero__slide--vibe-crimson {
+	--hero-accent: #fb7185;
+	--hero-btn-hover-ink: #22090e;
+	--hero-glow: rgba(251, 113, 133, 0.34);
+	--hero-badge-bg: rgba(251, 113, 133, 0.16);
+	--hero-badge-border: rgba(253, 164, 175, 0.42);
+	background-color: #1c0b10;
 }
 
 .cr-hero__slide--split {
 	display: grid;
-	grid-template-columns: 1.1fr 0.9fr;
+	grid-template-columns: 1.12fr 0.88fr;
 	align-items: center;
 	gap: 28px;
 	padding: 34px 68px 54px;
+	color: #ffffff;
+}
+
+.cr-hero__slide--vibe-light {
 	background: linear-gradient(135deg, #e3f2fd 0%, #f4f9fe 52%, #ffffff 100%);
 	color: var(--cr-ink);
 }
@@ -337,6 +391,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	object-position: center 48%;
 	display: block;
 }
 
@@ -344,36 +399,53 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
-	background: linear-gradient(90deg, rgba(13, 16, 23, 0.84) 0%, rgba(13, 16, 23, 0.48) 54%, rgba(13, 16, 23, 0.12) 100%);
+	background: linear-gradient(96deg, rgba(6, 10, 20, 0.92) 0%, rgba(6, 10, 20, 0.66) 46%, rgba(6, 10, 20, 0.16) 100%);
+}
+
+.cr-hero__slide--vibe-gold .cr-hero__scrim {
+	background: linear-gradient(96deg, rgba(16, 12, 6, 0.92) 0%, rgba(16, 12, 6, 0.62) 46%, rgba(16, 12, 6, 0.14) 100%);
 }
 
 .cr-hero__content {
 	position: relative;
 	z-index: 2;
-	max-width: 540px;
+	max-width: 550px;
 }
 
 .cr-hero__badge {
-	display: inline-block;
-	font-size: 0.78rem;
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 12px;
+	border-radius: 999px;
+	font-size: 0.74rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: var(--cr-sky-dark);
-	margin-bottom: 12px;
+	color: var(--hero-accent);
+	background-color: var(--hero-badge-bg);
+	border: 1px solid var(--hero-badge-border);
+	backdrop-filter: blur(6px);
+	margin-bottom: 14px;
 }
 
-.cr-hero__slide--banner .cr-hero__badge {
-	color: #7dd3fc;
+.cr-hero__slide--vibe-light .cr-hero__badge {
+	color: var(--cr-sky-dark);
+	background-color: rgba(7, 91, 213, 0.09);
+	border-color: rgba(7, 91, 213, 0.22);
 }
 
 .cr-hero__title {
 	margin: 0 0 12px;
 	font-size: clamp(1.85rem, 3.6vw, 3rem);
-	font-weight: 700;
-	line-height: 1.08;
+	font-weight: 800;
+	line-height: 1.07;
 	letter-spacing: -0.03em;
 	color: inherit;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.cr-hero__slide--vibe-light .cr-hero__title {
+	text-shadow: none;
 }
 
 .cr-hero__subtitle {
@@ -381,21 +453,24 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	max-width: 46ch;
 	font-size: 0.975rem;
 	line-height: 1.6;
-	color: var(--cr-muted);
-}
-
-.cr-hero__slide--banner .cr-hero__subtitle {
 	color: #e2e8f0;
 }
 
+.cr-hero__slide--vibe-light .cr-hero__subtitle {
+	color: var(--cr-muted);
+}
+
+.cr-hero__slide--stadium .cr-btn--hero,
 .cr-hero__slide--banner .cr-btn--hero {
 	background-color: #ffffff;
 	color: var(--cr-ink);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
 }
 
+.cr-hero__slide--stadium .cr-btn--hero:hover,
 .cr-hero__slide--banner .cr-btn--hero:hover {
-	background-color: var(--cr-sky);
-	color: #ffffff;
+	background-color: var(--hero-accent);
+	color: var(--hero-btn-hover-ink);
 }
 
 .cr-hero__actions {
@@ -407,13 +482,13 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-hero__meta {
 	font-size: 0.875rem;
-	font-weight: 500;
-	color: var(--cr-muted);
+	font-weight: 600;
+	color: #cbd5e1;
 	font-variant-numeric: tabular-nums;
 }
 
-.cr-hero__slide--banner .cr-hero__meta {
-	color: #cbd5e1;
+.cr-hero__slide--vibe-light .cr-hero__meta {
+	color: var(--cr-muted);
 }
 
 .cr-hero__media {
@@ -425,11 +500,26 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-hero__frame {
 	width: 100%;
-	max-width: 310px;
+	max-width: 300px;
 	aspect-ratio: 1 / 1;
-	border-radius: 16px;
+	padding: 8px;
+	border-radius: 20px;
 	overflow: hidden;
-	background-color: #ffffff;
+	background: rgba(255, 255, 255, 0.14);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45), 0 0 34px var(--hero-glow);
+	transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cr-hero__slide:hover .cr-hero__frame {
+	transform: translateY(-3px);
+}
+
+.cr-hero__slide--vibe-light .cr-hero__frame {
+	padding: 0;
+	background: #ffffff;
+	backdrop-filter: none;
 	box-shadow: 0 16px 36px rgba(17, 24, 39, 0.14);
 	border: 1px solid rgba(17, 24, 39, 0.06);
 }
@@ -439,6 +529,8 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	border-radius: 13px;
+	background-color: #ffffff;
 	display: block;
 }
 
@@ -452,10 +544,11 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 6px 10px;
+	padding: 6px 12px;
 	border-radius: 999px;
-	background-color: rgba(255, 255, 255, 0.72);
-	backdrop-filter: blur(6px);
+	background-color: rgba(10, 15, 28, 0.56);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	backdrop-filter: blur(8px);
 }
 
 #cr-home button.cr-hero__dot {
@@ -466,15 +559,15 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	padding: 0;
 	border: 0;
 	border-radius: 999px;
-	background-color: rgba(20, 23, 28, 0.25);
+	background-color: rgba(255, 255, 255, 0.38);
 	box-shadow: none;
 	cursor: pointer;
 	transition: width 0.25s ease, background-color 0.25s ease;
 }
 
 #cr-home button.cr-hero__dot.is-active {
-	width: 32px;
-	background-color: var(--cr-ink);
+	width: 34px;
+	background-color: #ffffff;
 }
 
 /* Mockup-style 48x48px White Circular Arrows Overlapping Left & Right Edges */
@@ -1393,8 +1486,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	.cr-hero__slide--banner {
 		padding: 28px 22px 60px;
 	}
-	.cr-hero__scrim {
-		background: linear-gradient(0deg, rgba(13, 16, 23, 0.9) 0%, rgba(13, 16, 23, 0.45) 60%, rgba(13, 16, 23, 0.16) 100%);
+	.cr-hero__scrim,
+	.cr-hero__slide--vibe-gold .cr-hero__scrim {
+		background: linear-gradient(0deg, rgba(6, 10, 20, 0.92) 0%, rgba(6, 10, 20, 0.56) 58%, rgba(6, 10, 20, 0.2) 100%);
 	}
 	.cr-hero__media {
 		order: -1;

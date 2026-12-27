@@ -155,6 +155,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
 			'layout'   => 'split',
+			'vibe'     => 'cobalt',
 		),
 		2 => array(
 			'badge'    => 'CR7 special edition',
@@ -163,6 +164,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'cta'      => 'Shop CR7 edition',
 			'slug'     => 'cr7-jersey',
 			'layout'   => 'split',
+			'vibe'     => 'gold',
 		),
 		3 => array(
 			'badge'    => 'Messi legacy',
@@ -171,6 +173,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'cta'      => 'Shop Messi edition',
 			'slug'     => 'messi-jersey',
 			'layout'   => 'split',
+			'vibe'     => 'cyan',
 		),
 		4 => array(
 			'badge'    => '',
@@ -179,6 +182,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'cta'      => 'Shop collection',
 			'slug'     => '',
 			'layout'   => 'banner',
+			'vibe'     => 'emerald',
 		),
 		5 => array(
 			'badge'    => '',
@@ -187,6 +191,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'cta'      => 'Shop collection',
 			'slug'     => '',
 			'layout'   => 'banner',
+			'vibe'     => 'crimson',
 		),
 	);
 
@@ -195,8 +200,19 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		'banner' => __( 'Full-Bleed Photo Banner (Custom wide photo background)', 'motta-child' ),
 	);
 
+	$vibe_choices = array(
+		'cobalt'  => __( 'Matchday Cobalt (Electric Blue Stadium)', 'motta-child' ),
+		'gold'    => __( 'Championship Gold (Warm Amber Floodlights)', 'motta-child' ),
+		'cyan'    => __( 'Albiceleste Cyan (Night Pitch Teal)', 'motta-child' ),
+		'emerald' => __( 'Classic Pitch Emerald', 'motta-child' ),
+		'crimson' => __( 'Derby Night Crimson', 'motta-child' ),
+		'light'   => __( 'Clean Minimal Light', 'motta-child' ),
+	);
+
 	foreach ( $hero_defaults as $i => $defaults ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_layout", 'cyberried_home_hero', "Slide {$i}: Display Style", $defaults['layout'], 'select', $layout_choices );
+		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_vibe", 'cyberried_home_hero', "Slide {$i}: Stadium Vibe Theme", $defaults['vibe'], 'select', $vibe_choices );
+		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_bg_image", 'cyberried_home_hero', "Slide {$i}: Stadium Backdrop Photo (Optional Override)" );
 		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_image", 'cyberried_home_hero', "Slide {$i}: Desktop Photo (1440x620 for Banner / 800x600 for Split)" );
 		cyberried_add_customizer_image( $wp_customize, "cr_hero_{$i}_mobile_image", 'cyberried_home_hero', "Slide {$i}: Mobile Photo (Optional)" );
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_badge", 'cyberried_home_hero', "Slide {$i}: Small Label", $defaults['badge'] );
