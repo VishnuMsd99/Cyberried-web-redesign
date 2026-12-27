@@ -252,7 +252,7 @@ function cyberried_get_deal_of_the_week_items( $limit = 5 ) {
 		if ( '' === trim( wp_strip_all_tags( $raw_desc ) ) ) {
 			$raw_desc = $product->get_description();
 		}
-		$excerpt = wp_trim_words( wp_strip_all_tags( (string) $raw_desc ), 22, '...' );
+		$excerpt = wp_trim_words( wp_strip_all_tags( (string) $raw_desc ), 14, '...' );
 
 		$deals[] = array(
 			'id'           => $product->get_id(),

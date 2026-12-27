@@ -10,15 +10,9 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 
-$hero_slides   = cyberried_get_home_hero_slides();
-$dotw_items    = cyberried_get_deal_of_the_week_items( 5 );
-$dotw_slug     = sanitize_title( get_theme_mod( 'cr_dotw_slug', 'deal-of-the-week' ) );
-$dotw_term     = $dotw_slug ? get_term_by( 'slug', $dotw_slug, 'product_cat' ) : false;
-$dotw_cat_url  = ( $dotw_term && ! is_wp_error( $dotw_term ) ) ? get_term_link( $dotw_term ) : '';
-if ( is_wp_error( $dotw_cat_url ) ) {
-	$dotw_cat_url = '';
-}
-$cats_html     = cyberried_get_category_icons_html();
+$hero_slides = cyberried_get_home_hero_slides();
+$dotw_items  = cyberried_get_deal_of_the_week_items( 5 );
+$cats_html   = cyberried_get_category_icons_html();
 $review_bundle = cyberried_get_home_reviews_bundle();
 $reviews       = $review_bundle['items'];
 $google_meta   = $review_bundle['summary'];
@@ -160,21 +154,15 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 				<div class="cr-dotw__card" data-cr-dotw>
 					<div class="cr-dotw__head">
 						<div class="cr-dotw__heading-wrap">
-							<span class="cr-dotw__live-pill">
-								<span class="cr-dotw__live-dot" aria-hidden="true"></span>
-								<?php esc_html_e( 'Weekly Drop', 'motta-child' ); ?>
-							</span>
 							<h2 class="cr-dotw__title">
 								<span class="cr-dotw__title-text"><?php echo esc_html( get_theme_mod( 'cr_dotw_title', 'Deal of the Week' ) ); ?></span>
 								<span class="cr-dotw__underline" aria-hidden="true"></span>
 							</h2>
+							<span class="cr-dotw__live-pill">
+								<span class="cr-dotw__live-dot" aria-hidden="true"></span>
+								<?php esc_html_e( 'Weekly Drop', 'motta-child' ); ?>
+							</span>
 						</div>
-
-						<?php if ( ! empty( $dotw_cat_url ) ) : ?>
-							<a class="cr-btn cr-btn--pill-outline" href="<?php echo esc_url( $dotw_cat_url ); ?>">
-								<?php esc_html_e( 'All Weekly Deals', 'motta-child' ); ?>
-							</a>
-						<?php endif; ?>
 					</div>
 
 					<div class="cr-dotw__panels">

@@ -545,15 +545,15 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	grid-auto-columns: calc((100% - 48px) / 4);
 }
 
-/* 1B. DEAL OF THE WEEK (2-Column Auto-Fetch Spotlight + Animated Underline) */
+/* 1B. DEAL OF THE WEEK (Compact Single-Viewport 2-Column Spotlight + Animated Underline) */
 .cr-dotw {
-	padding: 32px 0 12px;
+	padding: 20px 0 6px;
 }
 
 .cr-dotw__card {
 	position: relative;
-	padding: 32px 36px;
-	border-radius: 20px;
+	padding: 20px 28px;
+	border-radius: 18px;
 	background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 65%, #eef6ff 100%);
 	border: 1px solid rgba(14, 165, 233, 0.2);
 	box-shadow: var(--cr-shadow-md);
@@ -563,26 +563,26 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 16px;
-	margin-bottom: 24px;
+	gap: 12px;
+	margin-bottom: 14px;
 }
 
 .cr-dotw__heading-wrap {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 6px;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
 }
 
 .cr-dotw__live-pill {
 	display: inline-flex;
 	align-items: center;
-	gap: 7px;
-	padding: 4px 11px;
+	gap: 6px;
+	padding: 4px 10px;
 	border-radius: 999px;
 	background-color: #fee2e2;
 	color: #b91c1c;
-	font-size: 0.72rem;
+	font-size: 0.7rem;
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
@@ -611,8 +611,8 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: relative;
 	display: inline-block;
 	margin: 0;
-	padding-bottom: 10px;
-	font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+	padding-bottom: 7px;
+	font-size: clamp(1.3rem, 2.1vw, 1.75rem);
 	font-weight: 800;
 	line-height: 1.15;
 	letter-spacing: -0.025em;
@@ -624,7 +624,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 4px;
+	height: 3.5px;
 	border-radius: 999px;
 	background: linear-gradient(90deg, #075bd5 0%, #0ea5e9 45%, #dc2626 75%, #075bd5 100%);
 	background-size: 220% 100%;
@@ -642,9 +642,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-dotw__grid {
 	display: none;
-	grid-template-columns: 0.92fr 1.08fr;
+	grid-template-columns: 280px 1fr;
 	align-items: center;
-	gap: 36px;
+	gap: 28px;
 }
 
 .cr-dotw__grid.is-active {
@@ -667,12 +667,13 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: relative;
 	display: block;
 	aspect-ratio: 1 / 1;
-	max-width: 440px;
+	width: 100%;
+	max-width: 280px;
 	margin: 0 auto;
-	border-radius: 18px;
+	border-radius: 14px;
 	background: radial-gradient(circle at 50% 45%, #ffffff 0%, #e9f2fc 100%);
 	border: 1px solid rgba(14, 165, 233, 0.16);
-	box-shadow: 0 14px 34px rgba(17, 24, 39, 0.1);
+	box-shadow: 0 10px 26px rgba(17, 24, 39, 0.09);
 	overflow: hidden;
 }
 
@@ -701,22 +702,22 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-dotw__discount {
 	position: absolute;
-	top: 14px;
-	left: 14px;
+	top: 10px;
+	left: 10px;
 	z-index: 2;
-	padding: 6px 12px;
+	padding: 4px 10px;
 	border-radius: 999px;
 	background-color: var(--cr-sale);
 	color: #ffffff;
-	font-size: 0.78rem;
+	font-size: 0.72rem;
 	font-weight: 700;
 	letter-spacing: 0.02em;
-	box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+	box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
 }
 
 .cr-dotw__product-title {
-	margin: 0 0 12px;
-	font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+	margin: 0 0 6px;
+	font-size: clamp(1.125rem, 1.8vw, 1.45rem);
 	font-weight: 700;
 	line-height: 1.25;
 	letter-spacing: -0.02em;
@@ -732,33 +733,33 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 .cr-dotw__excerpt {
-	margin: 0 0 18px;
-	font-size: 0.9375rem;
-	line-height: 1.6;
+	margin: 0 0 10px;
+	font-size: 0.85rem;
+	line-height: 1.5;
 	color: var(--cr-muted);
-	max-width: 52ch;
+	max-width: 56ch;
 }
 
 .cr-dotw__price-row {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 12px;
-	margin-bottom: 20px;
+	gap: 10px;
+	margin-bottom: 12px;
 }
 
 .cr-dotw__price {
-	font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+	font-size: clamp(1.25rem, 1.9vw, 1.5rem);
 	font-weight: 800;
 	color: var(--cr-ink);
 	font-variant-numeric: tabular-nums;
 }
 
 .cr-dotw__price del {
-	font-size: 1rem;
+	font-size: 0.92rem;
 	font-weight: 500;
 	color: var(--cr-muted);
-	margin-right: 8px;
+	margin-right: 6px;
 }
 
 .cr-dotw__price ins {
@@ -767,47 +768,50 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 .cr-dotw__savings {
-	padding: 5px 12px;
+	padding: 4px 10px;
 	border-radius: 999px;
 	background-color: #dcfce7;
 	color: #15803d;
-	font-size: 0.8125rem;
+	font-size: 0.78rem;
 	font-weight: 700;
 }
 
 .cr-dotw__timer-wrap {
-	margin-bottom: 24px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
 }
 
 .cr-dotw__timer-label {
-	display: block;
-	font-size: 0.75rem;
+	font-size: 0.72rem;
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 	color: var(--cr-muted);
-	margin-bottom: 8px;
+	margin: 0;
 }
 
 .cr-dotw__timer {
 	display: inline-flex;
 	flex-wrap: wrap;
-	gap: 10px;
+	gap: 8px;
 }
 
 .cr-dotw__time-box {
-	min-width: 64px;
-	padding: 10px 12px;
-	border-radius: 12px;
+	min-width: 52px;
+	padding: 6px 8px;
+	border-radius: 10px;
 	background-color: #ffffff;
 	border: 1px solid var(--cr-border);
-	box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+	box-shadow: 0 3px 10px rgba(17, 24, 39, 0.05);
 	text-align: center;
 }
 
 .cr-dotw__time-box strong {
 	display: block;
-	font-size: 1.25rem;
+	font-size: 1.0625rem;
 	font-weight: 800;
 	line-height: 1.1;
 	color: var(--cr-ink);
@@ -817,7 +821,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 .cr-dotw__time-box span {
 	display: block;
 	margin-top: 2px;
-	font-size: 0.6875rem;
+	font-size: 0.65rem;
 	font-weight: 600;
 	color: var(--cr-muted);
 }
@@ -826,16 +830,21 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 18px;
+	gap: 16px;
+}
+
+.cr-dotw__actions .cr-btn--hero {
+	min-height: 40px;
+	padding: 9px 22px;
 }
 
 .cr-dotw__switcher {
 	display: flex;
 	flex-wrap: nowrap;
-	gap: 10px;
+	gap: 8px;
 	overflow-x: auto;
-	margin-top: 24px;
-	padding-top: 18px;
+	margin-top: 14px;
+	padding-top: 12px;
 	border-top: 1px solid var(--cr-border);
 	scrollbar-width: none;
 }
@@ -847,24 +856,24 @@ body.cyberried-custom-home .site-header input[type="search"] {
 #cr-home button.cr-dotw__thumb-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
+	gap: 8px;
 	flex: 0 0 auto;
-	padding: 6px 12px 6px 6px;
-	border-radius: 12px;
+	padding: 5px 10px 5px 5px;
+	border-radius: 10px;
 	background-color: #ffffff;
 	border: 1.5px solid var(--cr-border);
 	color: var(--cr-ink);
-	font-size: 0.8125rem;
+	font-size: 0.78rem;
 	font-weight: 600;
-	box-shadow: 0 3px 10px rgba(17, 24, 39, 0.04);
+	box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
 	cursor: pointer;
 	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #cr-home button.cr-dotw__thumb-btn img {
-	width: 40px;
-	height: 40px;
-	border-radius: 8px;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
 	object-fit: cover;
 	display: block;
 }
@@ -1370,22 +1379,21 @@ body.cyberried-custom-home .site-header input[type="search"] {
 		right: 8px;
 	}
 	.cr-dotw__card {
-		padding: 22px 16px;
-	}
-	.cr-dotw__head {
-		flex-direction: column;
-		align-items: flex-start;
+		padding: 16px 14px;
 	}
 	.cr-dotw__grid.is-active {
 		grid-template-columns: 1fr;
-		gap: 20px;
+		gap: 14px;
 	}
 	.cr-dotw__stage {
-		max-width: 300px;
+		max-width: 210px;
+	}
+	.cr-dotw__timer-wrap {
+		gap: 8px;
 	}
 	.cr-dotw__time-box {
-		min-width: 56px;
-		padding: 8px 10px;
+		min-width: 48px;
+		padding: 6px 8px;
 	}
 	.cr-track--reviews,
 	.cr-track--offers {
