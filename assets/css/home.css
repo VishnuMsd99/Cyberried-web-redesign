@@ -650,14 +650,18 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 .cr-trust--ice {
-	--trust-bg: #ebf5ff;
+	--trust-bg: linear-gradient(95deg, #e5f1ff 0%, #f0f7ff 50%, #e2f2fe 100%);
 	--trust-ink: var(--cr-ink);
 	--trust-icon: #075bd5;
 	--trust-badge-bg: #ffffff;
-	--trust-badge-border: rgba(7, 91, 213, 0.16);
+	--trust-badge-border: #cce0ff;
 	--trust-divider: rgba(7, 91, 213, 0.14);
-	border-top-color: rgba(7, 91, 213, 0.08);
-	border-bottom-color: rgba(7, 91, 213, 0.1);
+	border-top-color: #d0e4ff;
+	border-bottom-color: #d0e4ff;
+}
+
+.cr-trust--ice .cr-trust__icon {
+	box-shadow: 0 4px 12px rgba(7, 91, 213, 0.1);
 }
 
 .cr-trust--custom {

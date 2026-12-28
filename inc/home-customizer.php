@@ -269,12 +269,12 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		'cr_trust_style',
 		'cyberried_home_trust',
 		'Bar Theme Style',
-		'cobalt',
+		'ice',
 		'select',
 		array(
-			'cobalt'   => __( 'Cyberried Brand Blue (Default)', 'motta-child' ),
-			'midnight' => __( 'Matchday Midnight Navy (Matches Top Bar)', 'motta-child' ),
-			'ice'      => __( 'Soft Ice Blue (Light)', 'motta-child' ),
+			'ice'      => __( 'Cyberried Light Blue (Default)', 'motta-child' ),
+			'cobalt'   => __( 'Cyberried Brand Blue (Bold)', 'motta-child' ),
+			'midnight' => __( 'Matchday Midnight Navy (Dark)', 'motta-child' ),
 			'custom'   => __( 'Custom Colors (Use pickers below)', 'motta-child' ),
 		)
 	);

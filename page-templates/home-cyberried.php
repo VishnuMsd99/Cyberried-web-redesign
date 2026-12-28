@@ -155,9 +155,9 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 	<!-- 1A. TRUST HIGHLIGHTS BAR -->
 	<?php if ( get_theme_mod( 'cr_trust_enabled', true ) ) : ?>
 		<?php
-		$trust_style = sanitize_key( get_theme_mod( 'cr_trust_style', 'cobalt' ) );
+		$trust_style = sanitize_key( get_theme_mod( 'cr_trust_style', 'ice' ) );
 		if ( ! in_array( $trust_style, array( 'cobalt', 'midnight', 'ice', 'custom' ), true ) ) {
-			$trust_style = 'cobalt';
+			$trust_style = 'ice';
 		}
 		$trust_inline = '';
 		if ( 'custom' === $trust_style ) {
