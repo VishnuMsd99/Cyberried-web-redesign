@@ -223,6 +223,23 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_hero_{$i}_url", 'cyberried_home_hero', "Slide {$i}: Custom Link URL (Optional)", '', 'url' );
 	}
 
+	// 1A. Trust Highlights Bar (Directly Below Hero Slider).
+	$wp_customize->add_section(
+		'cyberried_home_trust',
+		array(
+			'title'       => __( '1A. Trust Highlights Bar (3 Badges)', 'motta-child' ),
+			'description' => __( 'Shown directly below the Hero Slider.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
+		)
+	);
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_enabled', 'cyberried_home_trust', 'Enable Trust Highlights Bar', true, 'checkbox' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_1_line1', 'cyberried_home_trust', 'Badge 1: Line 1', '7 Days Return' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_1_line2', 'cyberried_home_trust', 'Badge 1: Line 2', 'and Exchange' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_2_line1', 'cyberried_home_trust', 'Badge 2: Line 1', 'Free and Fast' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_2_line2', 'cyberried_home_trust', 'Badge 2: Line 2', 'Shipping' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_3_line1', 'cyberried_home_trust', 'Badge 3: Line 1', '24/7 Customer' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trust_3_line2', 'cyberried_home_trust', 'Badge 3: Line 2', 'Care' );
+
 	// 1B. Deal of the Week Section.
 	$wp_customize->add_section(
 		'cyberried_home_dotw',

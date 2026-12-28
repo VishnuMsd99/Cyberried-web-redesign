@@ -278,9 +278,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	gap: 10px;
 }
 
-/* 1. HERO SLIDER (Per-Slide Stadium Matchday Atmospheres + Edge-Overlapping 48px Arrows) */
+/* 1. FULL-SCREEN HERO SLIDER (Edge-to-Edge Stadium Matchday Atmospheres + Below-Banner Dots) */
 .cr-hero {
-	padding: 14px 0 8px;
+	padding: 0;
 }
 
 .cr-hero__stage {
@@ -290,10 +290,10 @@ body.cyberried-custom-home .site-header input[type="search"] {
 .cr-hero__viewport {
 	position: relative;
 	overflow: hidden;
-	border-radius: 18px;
+	border-radius: 0;
 	background-color: #0b1222;
-	box-shadow: var(--cr-shadow-lg);
-	border: 1px solid rgba(15, 23, 42, 0.14);
+	box-shadow: none;
+	border: 0;
 }
 
 .cr-hero__track {
@@ -306,7 +306,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	position: relative;
 	flex: 0 0 100%;
 	width: 100%;
-	min-height: 375px;
+	min-height: clamp(460px, calc(100vh - 150px), 620px);
+	display: flex;
+	align-items: center;
 	--hero-accent: #38bdf8;
 	--hero-btn-hover-ink: #0b1222;
 	--hero-glow: rgba(56, 189, 248, 0.32);
@@ -360,11 +362,6 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 .cr-hero__slide--split {
-	display: grid;
-	grid-template-columns: 1.12fr 0.88fr;
-	align-items: center;
-	gap: 28px;
-	padding: 34px 68px 54px;
 	color: #ffffff;
 }
 
@@ -374,10 +371,29 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 .cr-hero__slide--banner {
+	align-items: flex-end;
+	color: #ffffff;
+}
+
+.cr-hero__inner {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	max-width: 1520px;
+	margin: 0 auto;
+	padding: 52px 84px;
+}
+
+.cr-hero__slide--split .cr-hero__inner {
+	display: grid;
+	grid-template-columns: 1.12fr 0.88fr;
+	align-items: center;
+	gap: 36px;
+}
+
+.cr-hero__slide--banner .cr-hero__inner {
 	display: flex;
 	align-items: flex-end;
-	padding: 36px 68px 58px;
-	color: #ffffff;
 }
 
 .cr-hero__bg {
@@ -500,7 +516,7 @@ body.cyberried-custom-home .site-header input[type="search"] {
 
 .cr-hero__frame {
 	width: 100%;
-	max-width: 300px;
+	max-width: 340px;
 	aspect-ratio: 1 / 1;
 	padding: 8px;
 	border-radius: 20px;
@@ -534,62 +550,56 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	display: block;
 }
 
-/* Mockup-style Bottom-Center Horizontal Dash Pagination */
+/* Reference-aligned Centered Pagination Dots Below Full-Screen Hero */
 .cr-hero__dots {
-	position: absolute;
-	left: 50%;
-	bottom: 16px;
-	transform: translateX(-50%);
-	z-index: 3;
 	display: flex;
 	align-items: center;
+	justify-content: center;
 	gap: 8px;
-	padding: 6px 12px;
-	border-radius: 999px;
-	background-color: rgba(10, 15, 28, 0.56);
-	border: 1px solid rgba(255, 255, 255, 0.18);
-	backdrop-filter: blur(8px);
+	padding: 14px 16px 12px;
+	background-color: var(--cr-surface);
 }
 
 #cr-home button.cr-hero__dot {
-	width: 20px;
+	width: 8px;
 	min-width: 0;
-	height: 4px;
-	min-height: 4px;
+	height: 8px;
+	min-height: 8px;
 	padding: 0;
 	border: 0;
-	border-radius: 999px;
-	background-color: rgba(255, 255, 255, 0.38);
+	border-radius: 50%;
+	background-color: #cbd5e1;
 	box-shadow: none;
 	cursor: pointer;
-	transition: width 0.25s ease, background-color 0.25s ease;
+	transition: background-color 0.22s ease, transform 0.22s ease;
 }
 
 #cr-home button.cr-hero__dot.is-active {
-	width: 34px;
-	background-color: #ffffff;
+	background-color: var(--cr-sky-dark);
+	transform: scale(1.15);
 }
 
-/* Mockup-style 48x48px White Circular Arrows Overlapping Left & Right Edges */
+/* Clean Inset Edge Chevrons Inside Full-Screen Hero */
 #cr-home button.cr-hero__edge-arrow {
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
 	z-index: 5;
-	width: 48px;
-	min-width: 48px;
-	height: 48px;
+	width: 44px;
+	min-width: 44px;
+	height: 44px;
 	padding: 0;
 	border-radius: 50%;
-	border: 1px solid rgba(17, 24, 39, 0.1);
-	background-color: #ffffff;
-	color: #14171c;
-	box-shadow: 0 10px 26px rgba(17, 24, 39, 0.16);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	background-color: rgba(11, 18, 34, 0.42);
+	color: #ffffff;
+	backdrop-filter: blur(8px);
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+	transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 #cr-home button.cr-hero__edge-arrow svg {
@@ -599,19 +609,63 @@ body.cyberried-custom-home .site-header input[type="search"] {
 }
 
 #cr-home button.cr-hero__edge-arrow--prev {
-	left: -22px;
+	left: 20px;
 }
 
 #cr-home button.cr-hero__edge-arrow--next {
-	right: -22px;
+	right: 20px;
 }
 
 #cr-home button.cr-hero__edge-arrow:hover {
-	background-color: var(--cr-ink);
-	border-color: var(--cr-ink);
-	color: #ffffff;
-	box-shadow: 0 14px 30px rgba(17, 24, 39, 0.22);
-	transform: translateY(-50%) scale(1.04);
+	background-color: #ffffff;
+	border-color: #ffffff;
+	color: #14171c;
+	transform: translateY(-50%) scale(1.06);
+}
+
+/* 1A. TRUST HIGHLIGHTS BAR (Directly Below Full-Screen Hero) */
+.cr-trust {
+	background-color: #ebf5ff;
+	border-top: 1px solid rgba(7, 91, 213, 0.08);
+	border-bottom: 1px solid rgba(7, 91, 213, 0.1);
+	padding: 18px 0;
+}
+
+.cr-trust__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: center;
+	gap: 20px;
+}
+
+.cr-trust__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	color: var(--cr-ink);
+}
+
+.cr-trust__icon {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--cr-ink);
+	transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cr-trust__item:hover .cr-trust__icon {
+	color: #075bd5;
+	transform: scale(1.06);
+}
+
+.cr-trust__text {
+	font-size: clamp(0.82rem, 1.05vw, 0.96rem);
+	font-weight: 600;
+	line-height: 1.32;
+	letter-spacing: -0.01em;
+	color: var(--cr-ink);
 }
 
 /* SHARED CAROUSEL TRACKS */
@@ -1534,15 +1588,36 @@ body.cyberried-custom-home .site-header input[type="search"] {
 		padding: 38px 0;
 	}
 	.cr-hero__slide {
-		min-height: 410px;
+		min-height: 440px;
 	}
-	.cr-hero__slide--split {
+	.cr-hero__inner {
+		padding: 28px 20px 36px;
+	}
+	.cr-hero__slide--split .cr-hero__inner {
 		grid-template-columns: 1fr;
-		padding: 26px 22px 58px;
 		gap: 18px;
 	}
-	.cr-hero__slide--banner {
-		padding: 28px 22px 60px;
+	.cr-hero__slide--banner .cr-hero__inner {
+		padding: 28px 20px 36px;
+	}
+	.cr-trust {
+		padding: 14px 0;
+	}
+	.cr-trust__grid {
+		gap: 8px;
+	}
+	.cr-trust__item {
+		flex-direction: column;
+		text-align: center;
+		gap: 6px;
+	}
+	.cr-trust__icon svg {
+		width: 26px;
+		height: 26px;
+	}
+	.cr-trust__text {
+		font-size: 0.7rem;
+		line-height: 1.22;
 	}
 	.cr-hero__scrim,
 	.cr-hero__slide--vibe-gold .cr-hero__scrim {

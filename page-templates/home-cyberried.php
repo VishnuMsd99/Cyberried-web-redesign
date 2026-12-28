@@ -28,46 +28,46 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 <main id="cr-home" class="cr-home" aria-label="<?php esc_attr_e( 'Storefront Homepage', 'motta-child' ); ?>">
 
-	<!-- 1. HERO SLIDER (With edge-overlapping 48px circular arrows + dash bars) -->
+	<!-- 1. FULL-SCREEN HERO SLIDER (Edge-to-Edge Stadium Backdrop + Below-Banner Dots) -->
 	<section class="cr-hero" aria-label="<?php esc_attr_e( 'Featured Collections', 'motta-child' ); ?>">
-		<div class="cr-container">
-			<div class="cr-hero__stage" data-cr-hero>
-				<div class="cr-hero__viewport">
-					<div class="cr-hero__track" data-cr-hero-track>
-						<?php foreach ( $hero_slides as $index => $slide ) : ?>
-							<?php
-							$is_first    = ( 0 === $index );
-							$is_banner   = ( 'banner' === $slide['layout'] && ! empty( $slide['image'] ) );
-							$vibe        = ! empty( $slide['vibe'] ) ? sanitize_key( $slide['vibe'] ) : 'cobalt';
-							$has_bg      = $is_banner || ( 'light' !== $vibe && ! empty( $slide['bg_image'] ) );
-							$heading_tag = $is_first ? 'h1' : 'h2';
-							$slide_class = 'cr-hero__slide'
-								. ( $is_first ? ' is-active' : '' )
-								. ( $is_banner ? ' cr-hero__slide--banner' : ' cr-hero__slide--split' )
-								. ' cr-hero__slide--vibe-' . $vibe
-								. ( $has_bg ? ' cr-hero__slide--stadium' : '' );
-							?>
-							<article class="<?php echo esc_attr( $slide_class ); ?>" data-cr-hero-slide="<?php echo esc_attr( $index ); ?>">
-								<?php if ( $has_bg ) : ?>
-									<div class="cr-hero__bg">
-										<picture>
-											<?php if ( $is_banner && ! empty( $slide['mobile_image'] ) ) : ?>
-												<source media="(max-width: 767px)" srcset="<?php echo esc_url( $slide['mobile_image'] ); ?>">
-											<?php endif; ?>
-											<img
-												src="<?php echo esc_url( $is_banner ? $slide['image'] : $slide['bg_image'] ); ?>"
-												alt="<?php echo esc_attr( $is_banner ? $slide['title'] : '' ); ?>"
-												width="1280"
-												height="720"
-												loading="<?php echo $is_first ? 'eager' : 'lazy'; ?>"
-												decoding="<?php echo $is_first ? 'sync' : 'async'; ?>"
-												<?php echo $is_first ? 'fetchpriority="high"' : ''; ?>
-											>
-										</picture>
-									</div>
-									<div class="cr-hero__scrim" aria-hidden="true"></div>
-								<?php endif; ?>
+		<div class="cr-hero__stage" data-cr-hero>
+			<div class="cr-hero__viewport">
+				<div class="cr-hero__track" data-cr-hero-track>
+					<?php foreach ( $hero_slides as $index => $slide ) : ?>
+						<?php
+						$is_first    = ( 0 === $index );
+						$is_banner   = ( 'banner' === $slide['layout'] && ! empty( $slide['image'] ) );
+						$vibe        = ! empty( $slide['vibe'] ) ? sanitize_key( $slide['vibe'] ) : 'cobalt';
+						$has_bg      = $is_banner || ( 'light' !== $vibe && ! empty( $slide['bg_image'] ) );
+						$heading_tag = $is_first ? 'h1' : 'h2';
+						$slide_class = 'cr-hero__slide'
+							. ( $is_first ? ' is-active' : '' )
+							. ( $is_banner ? ' cr-hero__slide--banner' : ' cr-hero__slide--split' )
+							. ' cr-hero__slide--vibe-' . $vibe
+							. ( $has_bg ? ' cr-hero__slide--stadium' : '' );
+						?>
+						<article class="<?php echo esc_attr( $slide_class ); ?>" data-cr-hero-slide="<?php echo esc_attr( $index ); ?>">
+							<?php if ( $has_bg ) : ?>
+								<div class="cr-hero__bg">
+									<picture>
+										<?php if ( $is_banner && ! empty( $slide['mobile_image'] ) ) : ?>
+											<source media="(max-width: 767px)" srcset="<?php echo esc_url( $slide['mobile_image'] ); ?>">
+										<?php endif; ?>
+										<img
+											src="<?php echo esc_url( $is_banner ? $slide['image'] : $slide['bg_image'] ); ?>"
+											alt="<?php echo esc_attr( $is_banner ? $slide['title'] : '' ); ?>"
+											width="1280"
+											height="720"
+											loading="<?php echo $is_first ? 'eager' : 'lazy'; ?>"
+											decoding="<?php echo $is_first ? 'sync' : 'async'; ?>"
+											<?php echo $is_first ? 'fetchpriority="high"' : ''; ?>
+										>
+									</picture>
+								</div>
+								<div class="cr-hero__scrim" aria-hidden="true"></div>
+							<?php endif; ?>
 
+							<div class="cr-hero__inner">
 								<div class="cr-hero__content">
 									<?php if ( ! empty( $slide['badge'] ) ) : ?>
 										<span class="cr-hero__badge"><?php echo esc_html( $slide['badge'] ); ?></span>
@@ -121,36 +121,96 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 										<?php endif; ?>
 									</div>
 								<?php endif; ?>
-							</article>
-						<?php endforeach; ?>
-					</div>
-
-					<?php if ( count( $hero_slides ) > 1 ) : ?>
-						<div class="cr-hero__dots" role="tablist" aria-label="<?php esc_attr_e( 'Slide pagination', 'motta-child' ); ?>">
-							<?php foreach ( $hero_slides as $index => $slide ) : ?>
-								<button
-									type="button"
-									class="cr-hero__dot<?php echo 0 === $index ? ' is-active' : ''; ?>"
-									data-cr-hero-dot="<?php echo esc_attr( $index ); ?>"
-									aria-label="<?php printf( esc_attr__( 'Go to slide %d', 'motta-child' ), $index + 1 ); ?>"
-									aria-selected="<?php echo 0 === $index ? 'true' : 'false'; ?>"
-								></button>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
+							</div>
+						</article>
+					<?php endforeach; ?>
 				</div>
 
 				<?php if ( count( $hero_slides ) > 1 ) : ?>
 					<button type="button" class="cr-hero__edge-arrow cr-hero__edge-arrow--prev" data-cr-hero-prev aria-label="<?php esc_attr_e( 'Previous slide', 'motta-child' ); ?>">
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
 					</button>
 					<button type="button" class="cr-hero__edge-arrow cr-hero__edge-arrow--next" data-cr-hero-next aria-label="<?php esc_attr_e( 'Next slide', 'motta-child' ); ?>">
-						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
 					</button>
 				<?php endif; ?>
 			</div>
+
+			<?php if ( count( $hero_slides ) > 1 ) : ?>
+				<div class="cr-hero__dots" role="tablist" aria-label="<?php esc_attr_e( 'Slide pagination', 'motta-child' ); ?>">
+					<?php foreach ( $hero_slides as $index => $slide ) : ?>
+						<button
+							type="button"
+							class="cr-hero__dot<?php echo 0 === $index ? ' is-active' : ''; ?>"
+							data-cr-hero-dot="<?php echo esc_attr( $index ); ?>"
+							aria-label="<?php printf( esc_attr__( 'Go to slide %d', 'motta-child' ), $index + 1 ); ?>"
+							aria-selected="<?php echo 0 === $index ? 'true' : 'false'; ?>"
+						></button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 	</section>
+
+	<!-- 1A. TRUST HIGHLIGHTS BAR -->
+	<?php if ( get_theme_mod( 'cr_trust_enabled', true ) ) : ?>
+		<section class="cr-trust" aria-label="<?php esc_attr_e( 'Store Guarantees', 'motta-child' ); ?>">
+			<div class="cr-container">
+				<div class="cr-trust__grid">
+					<div class="cr-trust__item">
+						<span class="cr-trust__icon" aria-hidden="true">
+							<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+								<path d="M3 3v5h5"/>
+								<path d="M12 7.5 16 9.8v4.4L12 16.5l-4-2.3V9.8l4-2.3Z"/>
+								<path d="m8 9.8 4 2.3 4-2.3"/>
+								<path d="M12 12.1v4.4"/>
+							</svg>
+						</span>
+						<span class="cr-trust__text">
+							<?php echo esc_html( get_theme_mod( 'cr_trust_1_line1', '7 Days Return' ) ); ?>
+							<br>
+							<?php echo esc_html( get_theme_mod( 'cr_trust_1_line2', 'and Exchange' ) ); ?>
+						</span>
+					</div>
+
+					<div class="cr-trust__item">
+						<span class="cr-trust__icon" aria-hidden="true">
+							<svg width="36" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M3 7h11v9H3z"/>
+								<path d="M14 10h4.2l2.8 3.2V16h-7"/>
+								<circle cx="7.5" cy="17.5" r="1.8"/>
+								<circle cx="17.5" cy="17.5" r="1.8"/>
+								<path d="M1 10h4M2 13h3"/>
+							</svg>
+						</span>
+						<span class="cr-trust__text">
+							<?php echo esc_html( get_theme_mod( 'cr_trust_2_line1', 'Free and Fast' ) ); ?>
+							<br>
+							<?php echo esc_html( get_theme_mod( 'cr_trust_2_line2', 'Shipping' ) ); ?>
+						</span>
+					</div>
+
+					<div class="cr-trust__item">
+						<span class="cr-trust__icon" aria-hidden="true">
+							<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+								<rect x="2.5" y="12" width="3.5" height="5.5" rx="1.5"/>
+								<rect x="18" y="12" width="3.5" height="5.5" rx="1.5"/>
+								<path d="M18 17.5a3.5 3.5 0 0 1-3.5 3.5H12"/>
+								<circle cx="11.5" cy="21" r="0.8" fill="currentColor" stroke="none"/>
+							</svg>
+						</span>
+						<span class="cr-trust__text">
+							<?php echo esc_html( get_theme_mod( 'cr_trust_3_line1', '24/7 Customer' ) ); ?>
+							<br>
+							<?php echo esc_html( get_theme_mod( 'cr_trust_3_line2', 'Care' ) ); ?>
+						</span>
+					</div>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<!-- 1B. DEAL OF THE WEEK (2-Column Auto-Fetch Spotlight) -->
 	<?php if ( ! empty( $dotw_items ) ) : ?>
