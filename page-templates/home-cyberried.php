@@ -551,14 +551,14 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		</section>
 	<?php endif; ?>
 
-	<!-- 5. FEATURED / TRENDING ITEMS -->
+	<!-- 5. LATEST UPLOADED JERSEYS -->
 	<?php if ( ! empty( $trending ) ) : ?>
 		<section class="cr-section cr-section--band cr-trending">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_trending_title', 'Trending & featured kits' ) ); ?></h2>
-						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_trending_subtitle', 'Most-picked jerseys right now on Cyberried Store' ) ); ?></p>
+						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_trending_title', 'Latest jersey drops' ) ); ?></h2>
+						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_trending_subtitle', 'Freshly uploaded kits just added to Cyberried Store' ) ); ?></p>
 					</div>
 					<a class="cr-btn cr-btn--pill-outline" href="<?php echo esc_url( $shop_url ); ?>">
 						<?php esc_html_e( 'View all', 'motta-child' ); ?>
@@ -566,7 +566,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 				</div>
 
 				<div class="cr-products-grid">
-					<?php foreach ( $trending as $product ) : ?>
+					<?php foreach ( $trending as $prod_index => $product ) : ?>
 						<?php
 						$prod_id    = $product->get_id();
 						$prod_url   = $product->get_permalink();
@@ -574,6 +574,8 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 						$img_id     = $product->get_image_id();
 						$img_url    = $img_id ? wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' ) : wc_placeholder_img_src( 'woocommerce_thumbnail' );
 						$is_simple  = $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock();
+						$created    = $product->get_date_created();
+						$is_recent  = $created && ( ( time() - $created->getTimestamp() ) <= 30 * DAY_IN_SECONDS );
 
 						$discount_label = '';
 						if ( $product->is_on_sale() ) {
@@ -584,7 +586,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 							} else {
 								$discount_label = __( 'SALE', 'motta-child' );
 							}
-						} elseif ( $product->is_featured() ) {
+						} elseif ( $is_recent || $prod_index < 4 ) {
 							$discount_label = __( 'NEW', 'motta-child' );
 						}
 						?>

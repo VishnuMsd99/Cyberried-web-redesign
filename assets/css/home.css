@@ -1303,7 +1303,17 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	color: #d97706;
 }
 
-/* 4. OFFERS SLIDER (Compact Visual Card: Small Photo + Text Portion) */
+/* 4. OFFERS SLIDER (Full-Width Viewport + Compact Visual Card: Small Photo + Text Portion) */
+.cr-offers .cr-container {
+	max-width: 100%;
+}
+
+@media (min-width: 1400px) {
+	.cr-track--offers {
+		grid-auto-columns: calc((100% - 48px) / 4);
+	}
+}
+
 .cr-offer-card {
 	scroll-snap-align: start;
 	display: grid;

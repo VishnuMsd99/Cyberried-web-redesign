@@ -899,7 +899,7 @@ function cyberried_get_home_offers() {
 }
 
 /**
- * Fetch Featured products first, topped up with Trending (popular) in-stock products.
+ * Fetch the latest uploaded in-stock products ordered strictly by newest publish date.
  *
  * @param int $limit Total number of products to return.
  * @return WC_Product[]
@@ -909,41 +909,15 @@ function cyberried_get_home_trending_products( $limit = 8 ) {
 		return array();
 	}
 
-	$featured = wc_get_products(
+	return wc_get_products(
 		array(
 			'status'       => 'publish',
-			'limit'        => $limit,
-			'featured'     => true,
+			'limit'        => absint( $limit ),
 			'stock_status' => 'instock',
 			'orderby'      => 'date',
 			'order'        => 'DESC',
 		)
 	);
-
-	$products = array();
-	$seen_ids = array();
-	foreach ( $featured as $product ) {
-		$products[] = $product;
-		$seen_ids[] = $product->get_id();
-	}
-
-	$remaining = $limit - count( $products );
-	if ( $remaining > 0 ) {
-		$popular = wc_get_products(
-			array(
-				'status'       => 'publish',
-				'limit'        => $remaining,
-				'stock_status' => 'instock',
-				'orderby'      => 'popularity',
-				'exclude'      => $seen_ids,
-			)
-		);
-		foreach ( $popular as $product ) {
-			$products[] = $product;
-		}
-	}
-
-	return $products;
 }
 
 /**

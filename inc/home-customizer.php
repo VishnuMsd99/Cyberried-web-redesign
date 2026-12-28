@@ -457,16 +457,16 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_url", 'cyberried_home_offers', "Offer {$i}: Link Path or URL", $defaults['url'] );
 	}
 
-	// 5. Featured / Trending Products Section.
+	// 5. Latest Uploaded Jerseys Section.
 	$wp_customize->add_section(
 		'cyberried_home_trending',
 		array(
-			'title' => __( '5. Featured / Trending Items', 'motta-child' ),
+			'title' => __( '5. Latest Jerseys / New Arrivals', 'motta-child' ),
 			'panel' => 'cyberried_home_panel',
 		)
 	);
-	cyberried_add_customizer_field( $wp_customize, 'cr_trending_title', 'cyberried_home_trending', 'Section Heading', 'Trending & featured kits' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_trending_subtitle', 'cyberried_home_trending', 'Section Subtitle', 'Most-picked jerseys right now on Cyberried Store' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trending_title', 'cyberried_home_trending', 'Section Heading', 'Latest jersey drops' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_trending_subtitle', 'cyberried_home_trending', 'Section Subtitle', 'Freshly uploaded kits just added to Cyberried Store' );
 
 	// 6. Instagram Community Section.
 	$wp_customize->add_section(
