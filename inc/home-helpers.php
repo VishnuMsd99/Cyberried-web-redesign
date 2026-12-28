@@ -785,7 +785,7 @@ function cyberried_get_home_reviews_bundle() {
 }
 
 /**
- * Build Offers Slider cards from Customizer settings.
+ * Build Offers Slider cards from Customizer settings with compact thumbnail visuals.
  *
  * @return array
  */
@@ -794,10 +794,11 @@ function cyberried_get_home_offers() {
 		1 => array(
 			'badge' => 'Clearance deal',
 			'title' => 'Clearance sale jerseys',
-			'desc'  => 'Limited-stock retro and club kits at reduced drop prices.',
+			'desc'  => 'Limited-stock retro & club kits at reduced drop prices.',
 			'code'  => '',
 			'cta'   => 'Shop clearance',
 			'url'   => '/product-category/clearance-sale/',
+			'slug'  => 'clearance-sale',
 		),
 		2 => array(
 			'badge' => 'Season drop',
@@ -806,6 +807,7 @@ function cyberried_get_home_offers() {
 			'code'  => '',
 			'cta'   => 'View new drops',
 			'url'   => '/product-category/season-jerseys/',
+			'slug'  => 'season-jerseys',
 		),
 		3 => array(
 			'badge' => 'Retro archive',
@@ -814,32 +816,82 @@ function cyberried_get_home_offers() {
 			'code'  => '',
 			'cta'   => 'Browse retro',
 			'url'   => '/product-category/retro-jersey/',
+			'slug'  => 'retro-jersey',
 		),
 		4 => array(
-			'badge' => 'Special edition',
-			'title' => 'World Cup & cricket kits',
-			'desc'  => 'International tournament jerseys and IPL fan editions.',
+			'badge' => 'Matchday cricket',
+			'title' => 'IPL & cricket editions',
+			'desc'  => 'Match-ready cricket & Indian team fan editions.',
 			'code'  => '',
-			'cta'   => 'Explore editions',
-			'url'   => '/product-category/special-edition/',
+			'cta'   => 'Explore cricket',
+			'url'   => '/product-category/cricket-jersey/',
+			'slug'  => 'cricket-jersey',
+		),
+		5 => array(
+			'badge' => 'Combo saver',
+			'title' => 'Jersey combo packs',
+			'desc'  => 'Bundle kits together and save more on squad orders.',
+			'code'  => '',
+			'cta'   => 'View combos',
+			'url'   => '/product-category/combo-offer/',
+			'slug'  => 'combo-offer',
+		),
+		6 => array(
+			'badge' => 'Limited offer',
+			'title' => '',
+			'desc'  => '',
+			'code'  => '',
+			'cta'   => 'Shop offer',
+			'url'   => '/shop/',
+			'slug'  => 'jersey',
 		),
 	);
 
 	$offers = array();
 	foreach ( $defaults as $i => $def ) {
+		$title  = trim( (string) get_theme_mod( "cr_offer_{$i}_title", $def['title'] ) );
+		$img_id = absint( get_theme_mod( "cr_offer_{$i}_image", 0 ) );
+
+		if ( $i >= 6 && '' === $title && 0 === $img_id ) {
+			continue;
+		}
+
 		$raw_url = trim( (string) get_theme_mod( "cr_offer_{$i}_url", $def['url'] ) );
 		if ( ! $raw_url ) {
 			$raw_url = '/shop/';
 		}
+
+		// Fix stale default #4 URL if user still has previous '/product-category/special-edition/' saved/empty.
+		if ( 4 === $i && '/product-category/special-edition/' === $raw_url ) {
+			$raw_url = '/product-category/cricket-jersey/';
+		}
+
 		$resolved_url = ( 0 === strpos( $raw_url, 'http' ) ) ? $raw_url : home_url( $raw_url );
+
+		// Resolve compact card photo: Customizer upload -> linked category product photo -> fallback slug.
+		$img_url = $img_id ? wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' ) : '';
+		if ( ! $img_url ) {
+			$cat_slug = $def['slug'];
+			if ( preg_match( '#/product-category/([^/?\#]+)#', $raw_url, $m ) ) {
+				$cat_slug = sanitize_title( $m[1] );
+			}
+			$term = $cat_slug ? get_term_by( 'slug', $cat_slug, 'product_cat' ) : false;
+			if ( ( ! $term || is_wp_error( $term ) ) && $def['slug'] ) {
+				$term = get_term_by( 'slug', $def['slug'], 'product_cat' );
+			}
+			if ( $term && ! is_wp_error( $term ) ) {
+				$img_url = cyberried_get_category_image_url( $term, 'woocommerce_thumbnail' );
+			}
+		}
 
 		$offers[] = array(
 			'badge' => get_theme_mod( "cr_offer_{$i}_badge", $def['badge'] ),
-			'title' => get_theme_mod( "cr_offer_{$i}_title", $def['title'] ),
+			'title' => $title ? $title : __( 'Store Offer', 'motta-child' ),
 			'desc'  => get_theme_mod( "cr_offer_{$i}_desc", $def['desc'] ),
 			'code'  => trim( (string) get_theme_mod( "cr_offer_{$i}_code", $def['code'] ) ),
 			'cta'   => get_theme_mod( "cr_offer_{$i}_cta", $def['cta'] ),
 			'url'   => $resolved_url,
+			'image' => $img_url,
 		);
 	}
 

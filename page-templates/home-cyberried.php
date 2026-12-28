@@ -422,24 +422,42 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 				<div class="cr-track cr-track--offers" data-cr-track="offers">
 					<?php foreach ( $offers as $offer ) : ?>
-						<article class="cr-offer-card">
-							<div class="cr-offer-card__body">
-								<?php if ( ! empty( $offer['badge'] ) ) : ?>
-									<span class="cr-offer-card__tag"><?php echo esc_html( $offer['badge'] ); ?></span>
-								<?php endif; ?>
-								<h3 class="cr-offer-card__title"><?php echo esc_html( $offer['title'] ); ?></h3>
-								<p class="cr-offer-card__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
-							</div>
-							<div class="cr-offer-card__foot">
-								<?php if ( ! empty( $offer['code'] ) ) : ?>
-									<button type="button" class="cr-coupon-btn" data-cr-copy="<?php echo esc_attr( $offer['code'] ); ?>">
-										<span><?php echo esc_html( $offer['code'] ); ?></span>
-										<small data-cr-copy-label><?php esc_html_e( 'Copy', 'motta-child' ); ?></small>
-									</button>
-								<?php endif; ?>
-								<a class="cr-link-text" href="<?php echo esc_url( $offer['url'] ); ?>">
-									<?php echo esc_html( $offer['cta'] ); ?>
+						<article class="cr-offer-card<?php echo empty( $offer['image'] ) ? ' cr-offer-card--no-media' : ''; ?>">
+							<?php if ( ! empty( $offer['image'] ) ) : ?>
+								<a class="cr-offer-card__media" href="<?php echo esc_url( $offer['url'] ); ?>" tabindex="-1" aria-hidden="true">
+									<img
+										src="<?php echo esc_url( $offer['image'] ); ?>"
+										alt="<?php echo esc_attr( $offer['title'] ); ?>"
+										width="220"
+										height="260"
+										loading="lazy"
+										decoding="async"
+									>
 								</a>
+							<?php endif; ?>
+							<div class="cr-offer-card__main">
+								<div class="cr-offer-card__body">
+									<?php if ( ! empty( $offer['badge'] ) ) : ?>
+										<span class="cr-offer-card__tag"><?php echo esc_html( $offer['badge'] ); ?></span>
+									<?php endif; ?>
+									<h3 class="cr-offer-card__title">
+										<a href="<?php echo esc_url( $offer['url'] ); ?>"><?php echo esc_html( $offer['title'] ); ?></a>
+									</h3>
+									<?php if ( ! empty( $offer['desc'] ) ) : ?>
+										<p class="cr-offer-card__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
+									<?php endif; ?>
+								</div>
+								<div class="cr-offer-card__foot">
+									<?php if ( ! empty( $offer['code'] ) ) : ?>
+										<button type="button" class="cr-coupon-btn" data-cr-copy="<?php echo esc_attr( $offer['code'] ); ?>">
+											<span><?php echo esc_html( $offer['code'] ); ?></span>
+											<small data-cr-copy-label><?php esc_html_e( 'Copy', 'motta-child' ); ?></small>
+										</button>
+									<?php endif; ?>
+									<a class="cr-link-text" href="<?php echo esc_url( $offer['url'] ); ?>">
+										<?php echo esc_html( $offer['cta'] ); ?>
+									</a>
+								</div>
 							</div>
 						</article>
 					<?php endforeach; ?>

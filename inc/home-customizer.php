@@ -320,12 +320,13 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_tag", 'cyberried_home_reviews', "Manual Review {$i}: Product / City Tag", '' );
 	}
 
-	// 4. Offers Slider Section.
+	// 4. Offers Slider Section (Compact Visual Cards with Image + Text).
 	$wp_customize->add_section(
 		'cyberried_home_offers',
 		array(
-			'title' => __( '4. Offers Slider', 'motta-child' ),
-			'panel' => 'cyberried_home_panel',
+			'title'       => __( '4. Offers Slider', 'motta-child' ),
+			'description' => __( 'Offers 1-5 appear by default. Leave Image empty to auto-pull from the offer category. Offer 6 activates when you enter a Title or Image.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
 		)
 	);
 	cyberried_add_customizer_field( $wp_customize, 'cr_offers_title', 'cyberried_home_offers', 'Section Heading', 'Current store offers' );
@@ -334,7 +335,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		1 => array(
 			'badge' => 'Clearance deal',
 			'title' => 'Clearance sale jerseys',
-			'desc'  => 'Limited-stock retro and club kits at reduced drop prices.',
+			'desc'  => 'Limited-stock retro & club kits at reduced drop prices.',
 			'code'  => '',
 			'cta'   => 'Shop clearance',
 			'url'   => '/product-category/clearance-sale/',
@@ -356,16 +357,33 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'url'   => '/product-category/retro-jersey/',
 		),
 		4 => array(
-			'badge' => 'Special edition',
-			'title' => 'World Cup & cricket kits',
-			'desc'  => 'International tournament jerseys and IPL fan editions.',
+			'badge' => 'Matchday cricket',
+			'title' => 'IPL & cricket editions',
+			'desc'  => 'Match-ready cricket & Indian team fan editions.',
 			'code'  => '',
-			'cta'   => 'Explore editions',
-			'url'   => '/product-category/special-edition/',
+			'cta'   => 'Explore cricket',
+			'url'   => '/product-category/cricket-jersey/',
+		),
+		5 => array(
+			'badge' => 'Combo saver',
+			'title' => 'Jersey combo packs',
+			'desc'  => 'Bundle kits together and save more on squad orders.',
+			'code'  => '',
+			'cta'   => 'View combos',
+			'url'   => '/product-category/combo-offer/',
+		),
+		6 => array(
+			'badge' => 'Limited offer',
+			'title' => '',
+			'desc'  => '',
+			'code'  => '',
+			'cta'   => 'Shop offer',
+			'url'   => '/shop/',
 		),
 	);
 
 	foreach ( $offer_defaults as $i => $defaults ) {
+		cyberried_add_customizer_image( $wp_customize, "cr_offer_{$i}_image", 'cyberried_home_offers', "Offer {$i}: Small Card Photo (Optional Override)" );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_badge", 'cyberried_home_offers', "Offer {$i}: Label", $defaults['badge'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_title", 'cyberried_home_offers', "Offer {$i}: Title", $defaults['title'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_desc", 'cyberried_home_offers', "Offer {$i}: Description", $defaults['desc'] );
