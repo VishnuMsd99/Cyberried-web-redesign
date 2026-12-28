@@ -90,6 +90,37 @@ function cyberried_add_customizer_image( $wp_customize, $id, $section, $label ) 
 }
 
 /**
+ * Helper to register a WordPress color picker setting + control.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
+ * @param string               $id           Setting ID.
+ * @param string               $section      Section ID.
+ * @param string               $label        Control label.
+ * @param string               $default      Default hex color.
+ */
+function cyberried_add_customizer_color( $wp_customize, $id, $section, $label, $default = '#075bd5' ) {
+	$wp_customize->add_setting(
+		$id,
+		array(
+			'default'           => $default,
+			'sanitize_callback' => 'sanitize_hex_color',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			$id,
+			array(
+				'label'   => $label,
+				'section' => $section,
+			)
+		)
+	);
+}
+
+/**
  * Register the Cyberried Home Redesign panel & sections in Customizer.
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
@@ -233,6 +264,23 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		)
 	);
 	cyberried_add_customizer_field( $wp_customize, 'cr_trust_enabled', 'cyberried_home_trust', 'Enable Trust Highlights Bar', true, 'checkbox' );
+	cyberried_add_customizer_field(
+		$wp_customize,
+		'cr_trust_style',
+		'cyberried_home_trust',
+		'Bar Theme Style',
+		'cobalt',
+		'select',
+		array(
+			'cobalt'   => __( 'Cyberried Brand Blue (Default)', 'motta-child' ),
+			'midnight' => __( 'Matchday Midnight Navy (Matches Top Bar)', 'motta-child' ),
+			'ice'      => __( 'Soft Ice Blue (Light)', 'motta-child' ),
+			'custom'   => __( 'Custom Colors (Use pickers below)', 'motta-child' ),
+		)
+	);
+	cyberried_add_customizer_color( $wp_customize, 'cr_trust_bg_color', 'cyberried_home_trust', 'Custom Background Color', '#075bd5' );
+	cyberried_add_customizer_color( $wp_customize, 'cr_trust_text_color', 'cyberried_home_trust', 'Custom Text Color', '#ffffff' );
+	cyberried_add_customizer_color( $wp_customize, 'cr_trust_icon_color', 'cyberried_home_trust', 'Custom Icon Color', '#7dd3fc' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_trust_1_line1', 'cyberried_home_trust', 'Badge 1: Line 1', '7 Days Return' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_trust_1_line2', 'cyberried_home_trust', 'Badge 1: Line 2', 'and Exchange' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_trust_2_line1', 'cyberried_home_trust', 'Badge 2: Line 1', 'Free and Fast' );

@@ -154,7 +154,32 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 1A. TRUST HIGHLIGHTS BAR -->
 	<?php if ( get_theme_mod( 'cr_trust_enabled', true ) ) : ?>
-		<section class="cr-trust" aria-label="<?php esc_attr_e( 'Store Guarantees', 'motta-child' ); ?>">
+		<?php
+		$trust_style = sanitize_key( get_theme_mod( 'cr_trust_style', 'cobalt' ) );
+		if ( ! in_array( $trust_style, array( 'cobalt', 'midnight', 'ice', 'custom' ), true ) ) {
+			$trust_style = 'cobalt';
+		}
+		$trust_inline = '';
+		if ( 'custom' === $trust_style ) {
+			$bg_hex   = sanitize_hex_color( get_theme_mod( 'cr_trust_bg_color', '#075bd5' ) );
+			$ink_hex  = sanitize_hex_color( get_theme_mod( 'cr_trust_text_color', '#ffffff' ) );
+			$icon_hex = sanitize_hex_color( get_theme_mod( 'cr_trust_icon_color', '#7dd3fc' ) );
+			$bg_hex   = $bg_hex ? $bg_hex : '#075bd5';
+			$ink_hex  = $ink_hex ? $ink_hex : '#ffffff';
+			$icon_hex = $icon_hex ? $icon_hex : '#7dd3fc';
+			$trust_inline = sprintf(
+				'--trust-bg: %1$s; --trust-ink: %2$s; --trust-icon: %3$s;',
+				$bg_hex,
+				$ink_hex,
+				$icon_hex
+			);
+		}
+		?>
+		<section
+			class="cr-trust cr-trust--<?php echo esc_attr( $trust_style ); ?>"
+			<?php echo $trust_inline ? 'style="' . esc_attr( $trust_inline ) . '"' : ''; ?>
+			aria-label="<?php esc_attr_e( 'Store Guarantees', 'motta-child' ); ?>"
+		>
 			<div class="cr-container">
 				<div class="cr-trust__grid">
 					<div class="cr-trust__item">
