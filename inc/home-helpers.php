@@ -479,8 +479,9 @@ function cyberried_format_cat_icon_label( $label ) {
 }
 
 /**
- * Style section headings in Cyberried Store's signature two-tone style:
- * bold charcoal lead words + blue script-accent final word matching the header logo.
+ * Style section headings in Cyberried Store's two-tone look:
+ * same crisp Poppins font throughout, with the final word of multi-word headings colored blue.
+ * Single-word headings (e.g. "Categories") stay clean charcoal Poppins.
  *
  * @param string $heading Raw section heading text.
  * @return string Safe HTML.
@@ -495,7 +496,7 @@ function cyberried_format_accent_heading( $heading ) {
 		return esc_html( $m[1] ) . '<span class="cr-heading-accent">' . esc_html( $m[2] ) . '</span>' . esc_html( $m[3] );
 	}
 
-	return '<span class="cr-heading-accent">' . esc_html( $clean ) . '</span>';
+	return esc_html( $clean );
 }
 
 /**
