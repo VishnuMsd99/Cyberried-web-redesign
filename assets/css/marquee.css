@@ -62,6 +62,17 @@ a.cr-marquee__item:hover {
 	}
 }
 
+@media (max-width: 640px) {
+	.cr-marquee__item {
+		padding: 5px 14px;
+		font-size: 0.66rem;
+		letter-spacing: 0.05em;
+	}
+	.cr-marquee__sep {
+		font-size: 0.7rem;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.cr-marquee__track {
 		animation: none;
