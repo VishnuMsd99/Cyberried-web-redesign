@@ -2529,80 +2529,119 @@ body.cyberried-custom-home .site-header input[type="search"] {
 		right: 10px;
 	}
 	.cr-dotw {
-		padding: 12px 0 4px;
+		padding: 14px 0 6px;
 	}
 	.cr-dotw__card {
-		padding: 14px 12px;
-		border-radius: 16px;
+		padding: 16px 14px;
+		border-radius: 18px;
+	}
+	.cr-dotw__head {
+		margin-bottom: 14px;
+	}
+	.cr-dotw__heading-wrap {
+		width: 100%;
+		justify-content: space-between;
+		flex-wrap: nowrap;
+		gap: 8px;
+	}
+	.cr-dotw__title {
+		font-size: clamp(1.08rem, 4.6vw, 1.3rem);
+		padding-bottom: 6px;
+	}
+	.cr-dotw__live-pill {
+		font-size: 0.62rem;
+		padding: 4px 9px;
+		white-space: nowrap;
+		flex-shrink: 0;
 	}
 	.cr-dotw__grid.is-active {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 12px;
+		gap: 14px;
 	}
 	.cr-dotw__info {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 10px;
+		gap: 12px;
 	}
 	.cr-dotw__stage {
-		max-width: 174px;
+		max-width: 186px;
+	}
+	.cr-dotw__meta {
+		text-align: center;
 	}
 	.cr-dotw__product-title {
-		font-size: 1.05rem;
-		margin-bottom: 4px;
+		font-size: 1.08rem;
+		line-height: 1.3;
+		margin-bottom: 6px;
 	}
 	.cr-dotw__excerpt {
-		font-size: 0.79rem;
+		font-size: 0.8rem;
+		line-height: 1.45;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
-		margin-bottom: 6px;
+		margin: 0 auto 10px;
+		max-width: 36ch;
+	}
+	.cr-dotw__price-row {
+		justify-content: center;
+		gap: 8px;
 	}
 	.cr-dotw__deal-box {
-		padding: 12px;
-		border-radius: 12px;
-		gap: 10px;
+		align-items: center;
+		padding: 14px 12px;
+		border-radius: 14px;
+		gap: 12px;
 		width: 100%;
 	}
 	.cr-dotw__timer-wrap {
 		width: 100%;
-		gap: 6px;
+		align-items: center;
+		gap: 7px;
+	}
+	.cr-dotw__timer-label {
+		justify-content: center;
 	}
 	.cr-dotw__timer {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		width: 100%;
-		gap: 6px;
+		gap: 7px;
 	}
 	.cr-dotw__time-box {
 		min-width: 0;
-		padding: 7px 4px;
+		padding: 8px 4px;
 	}
 	.cr-dotw__actions {
-		gap: 10px;
+		flex-direction: column;
+		align-items: center;
+		gap: 9px;
+		width: 100%;
 	}
 	.cr-dotw__actions .cr-btn--hero {
-		flex: 1 1 auto;
+		width: 100%;
+		justify-content: center;
 	}
 	.cr-dotw__switcher {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 8px;
 		overflow: visible;
-		margin-top: 12px;
-		padding-top: 10px;
+		margin-top: 14px;
+		padding-top: 12px;
 	}
 	#cr-home button.cr-dotw__thumb-btn {
 		width: 100%;
 		max-width: 100%;
 		min-width: 0;
+		min-height: 42px;
 		padding: 6px 8px;
-		gap: 6px;
-		font-size: 0.73rem;
+		gap: 7px;
+		font-size: 0.74rem;
 	}
 	#cr-home button.cr-dotw__thumb-btn img {
-		width: 28px;
-		height: 28px;
+		width: 30px;
+		height: 30px;
 		flex-shrink: 0;
 	}
 	.cr-track {
