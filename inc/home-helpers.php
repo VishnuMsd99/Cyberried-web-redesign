@@ -769,8 +769,20 @@ function cyberried_get_home_reviews_bundle() {
 		);
 	}
 
+	// Exclude empty/whitespace-only or dot-only review quotes so mobile cards have zero dead space.
+	$clean_combined = array();
+	foreach ( array_merge( $google_reviews, $store_reviews ) as $rev ) {
+		$quote = isset( $rev['text'] ) ? trim( (string) preg_replace( '/\s+/', ' ', (string) $rev['text'] ) ) : '';
+		$alpha = trim( (string) preg_replace( '/[^\p{L}\p{N}]+/u', '', $quote ) );
+		if ( mb_strlen( $alpha ) < 4 ) {
+			continue;
+		}
+		$rev['text']      = wp_trim_words( $quote, 22, '...' );
+		$clean_combined[] = $rev;
+	}
+
 	// Rotate Google + Store reviews cleanly by hourly window so sets cycle over time.
-	$combined_pool = array_merge( $google_reviews, $store_reviews );
+	$combined_pool = $clean_combined;
 	$count_pool    = count( $combined_pool );
 	if ( $count_pool > 6 ) {
 		$hour_bucket = (int) floor( time() / HOUR_IN_SECONDS );

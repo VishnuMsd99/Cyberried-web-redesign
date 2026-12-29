@@ -349,12 +349,15 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 									<div class="cr-dotw__deal-box">
 										<?php if ( $show_countdown && ! empty( $deal['end_ts'] ) ) : ?>
 											<div class="cr-dotw__timer-wrap">
-												<span class="cr-dotw__timer-label"><?php esc_html_e( 'Offer ends in', 'motta-child' ); ?></span>
+												<span class="cr-dotw__timer-label">
+													<span class="cr-dotw__timer-dot" aria-hidden="true"></span>
+													<?php esc_html_e( 'Offer ends in', 'motta-child' ); ?>
+												</span>
 												<div class="cr-dotw__timer" data-cr-countdown="<?php echo esc_attr( $deal['end_ts'] ); ?>">
 													<div class="cr-dotw__time-box"><strong data-cd="d">00</strong><span><?php esc_html_e( 'Days', 'motta-child' ); ?></span></div>
 													<div class="cr-dotw__time-box"><strong data-cd="h">00</strong><span><?php esc_html_e( 'Hrs', 'motta-child' ); ?></span></div>
 													<div class="cr-dotw__time-box"><strong data-cd="m">00</strong><span><?php esc_html_e( 'Min', 'motta-child' ); ?></span></div>
-													<div class="cr-dotw__time-box"><strong data-cd="s">00</strong><span><?php esc_html_e( 'Sec', 'motta-child' ); ?></span></div>
+													<div class="cr-dotw__time-box cr-dotw__time-box--sec"><strong data-cd="s">00</strong><span><?php esc_html_e( 'Sec', 'motta-child' ); ?></span></div>
 												</div>
 											</div>
 										<?php endif; ?>
@@ -396,7 +399,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 									aria-selected="<?php echo 0 === $d_idx ? 'true' : 'false'; ?>"
 								>
 									<img src="<?php echo esc_url( $deal['thumb'] ); ?>" alt="" width="44" height="44" loading="lazy">
-									<span><?php echo esc_html( wp_trim_words( $deal['name'], 4, '...' ) ); ?></span>
+									<span><?php echo esc_html( wp_trim_words( $deal['name'], 3, '...' ) ); ?></span>
 								</button>
 							<?php endforeach; ?>
 						</div>
@@ -417,55 +420,56 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 3. CUSTOMER REVIEWS (Google Places API + Store Reviews) -->
 	<?php if ( ! empty( $reviews ) ) : ?>
-		<section class="cr-section cr-section--band cr-reviews">
+		<section class="cr-section cr-section--band cr-reviews cr-reveal">
 			<div class="cr-container">
-				<div class="cr-section__head">
-					<div>
+				<div class="cr-section__head cr-section__head--reviews">
+					<div class="cr-section__head-row">
 						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_reviews_title', 'What fans are saying.' ) ); ?></h2>
-						<?php if ( ! empty( $google_meta['rating'] ) && ! empty( $google_meta['total'] ) ) : ?>
-							<div class="cr-google-summary">
-								<span class="cr-google-summary__badge">
-									<svg class="cr-google-g" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
-									<strong><?php echo esc_html( number_format( (float) $google_meta['rating'], 1 ) ); ?> &#9733;</strong>
-									<span>
-										<?php
-										printf(
-											/* translators: %s: total Google review count */
-											esc_html__( '(%s Google reviews)', 'motta-child' ),
-											esc_html( number_format_i18n( (int) $google_meta['total'] ) )
-										);
-										?>
-									</span>
+						<div class="cr-slider-nav">
+							<button type="button" class="cr-icon-btn" data-cr-scroll-prev="reviews" aria-label="<?php esc_attr_e( 'Previous reviews', 'motta-child' ); ?>">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+							</button>
+							<button type="button" class="cr-icon-btn" data-cr-scroll-next="reviews" aria-label="<?php esc_attr_e( 'Next reviews', 'motta-child' ); ?>">
+								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+							</button>
+						</div>
+					</div>
+					<?php if ( ! empty( $google_meta['rating'] ) && ! empty( $google_meta['total'] ) ) : ?>
+						<div class="cr-google-summary">
+							<span class="cr-google-summary__badge">
+								<svg class="cr-google-g" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+								<strong><?php echo esc_html( number_format( (float) $google_meta['rating'], 1 ) ); ?> &#9733;</strong>
+								<span>
+									<?php
+									printf(
+										/* translators: %s: total Google review count */
+										esc_html__( '(%s Google reviews)', 'motta-child' ),
+										esc_html( number_format_i18n( (int) $google_meta['total'] ) )
+									);
+									?>
 								</span>
-								<?php if ( ! empty( $google_meta['maps_url'] ) ) : ?>
-									<a class="cr-link-text" href="<?php echo esc_url( $google_meta['maps_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-										<?php esc_html_e( 'See all on Google Maps', 'motta-child' ); ?>
-									</a>
-								<?php endif; ?>
-							</div>
-						<?php else : ?>
-							<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Over 10,000+ orders shipped · 4.8★ average rating' ) ); ?></p>
-						<?php endif; ?>
-					</div>
-					<div class="cr-slider-nav">
-						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="reviews" aria-label="<?php esc_attr_e( 'Previous reviews', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-						</button>
-						<button type="button" class="cr-icon-btn" data-cr-scroll-next="reviews" aria-label="<?php esc_attr_e( 'Next reviews', 'motta-child' ); ?>">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-						</button>
-					</div>
+							</span>
+							<?php if ( ! empty( $google_meta['maps_url'] ) ) : ?>
+								<a class="cr-link-text" href="<?php echo esc_url( $google_meta['maps_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+									<?php esc_html_e( 'See all on Google Maps', 'motta-child' ); ?>
+								</a>
+							<?php endif; ?>
+						</div>
+					<?php else : ?>
+						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_reviews_subtitle', 'Over 10,000+ orders shipped · 4.8★ average rating' ) ); ?></p>
+					<?php endif; ?>
 				</div>
 
 				<div class="cr-track cr-track--reviews" data-cr-track="reviews">
 					<?php foreach ( $reviews as $idx => $review ) : ?>
 						<?php
-						$parts     = preg_split( '/\s+/', trim( $review['author'] ) );
-						$initials  = strtoupper( mb_substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? mb_substr( $parts[1], 0, 1 ) : '' ) );
-						$bg_color  = $avatar_palette[ $idx % count( $avatar_palette ) ];
-						$is_google = ( isset( $review['source'] ) && 'google' === $review['source'] );
+						$parts       = preg_split( '/\s+/', trim( $review['author'] ) );
+						$initials    = strtoupper( mb_substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? mb_substr( $parts[1], 0, 1 ) : '' ) );
+						$bg_color    = $avatar_palette[ $idx % count( $avatar_palette ) ];
+						$is_google   = ( isset( $review['source'] ) && 'google' === $review['source'] );
+						$quote_text  = isset( $review['text'] ) ? trim( (string) $review['text'] ) : '';
 						?>
-						<article class="cr-review-card">
+						<article class="cr-review-card<?php echo '' === $quote_text ? ' cr-review-card--compact' : ''; ?>">
 							<div class="cr-review-card__inner">
 								<div class="cr-review-card__top">
 									<div class="cr-stars" aria-label="<?php printf( esc_attr__( '%d out of 5 stars', 'motta-child' ), (int) $review['rating'] ); ?>">
@@ -482,7 +486,9 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 										<?php endif; ?>
 									</span>
 								</div>
-								<p class="cr-review-card__quote">&ldquo;<?php echo esc_html( $review['text'] ); ?>&rdquo;</p>
+								<?php if ( '' !== $quote_text ) : ?>
+									<p class="cr-review-card__quote">&ldquo;<?php echo esc_html( $quote_text ); ?>&rdquo;</p>
+								<?php endif; ?>
 							</div>
 							<div class="cr-review-card__foot">
 								<span class="cr-avatar" style="background-color: <?php echo esc_attr( $bg_color ); ?>;" aria-hidden="true">
@@ -520,7 +526,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 4. OFFERS SLIDER -->
 	<?php if ( ! empty( $offers ) ) : ?>
-		<section class="cr-section cr-offers">
+		<section class="cr-section cr-offers cr-reveal">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
@@ -570,8 +576,8 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 											<small data-cr-copy-label><?php esc_html_e( 'Copy', 'motta-child' ); ?></small>
 										</button>
 									<?php endif; ?>
-									<a class="cr-link-text" href="<?php echo esc_url( $offer['url'] ); ?>">
-										<?php echo esc_html( $offer['cta'] ); ?>
+									<a class="cr-link-text cr-offer-card__cta" href="<?php echo esc_url( $offer['url'] ); ?>">
+										<?php echo esc_html( $offer['cta'] ); ?> &rarr;
 									</a>
 								</div>
 							</div>
@@ -609,7 +615,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		$primary_href  = cyberried_get_custom_whatsapp_url( $init_wa_msg );
 		?>
 		<!-- 4B. CUSTOM TEAM JERSEY STUDIO (MIN. 5 PIECES) -->
-		<section id="cr-custom-studio" class="cr-section cr-section--band cr-custom-kit" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">
+		<section id="cr-custom-studio" class="cr-section cr-section--band cr-custom-kit cr-reveal" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">
 			<div class="cr-container">
 				<div class="cr-custom-kit__card" data-cr-custom-kit data-default-name="<?php echo esc_attr( $def_kit_name ); ?>" data-default-number="<?php echo esc_attr( $def_kit_num ); ?>">
 					<div class="cr-custom-kit__content">
@@ -771,7 +777,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 5. LATEST UPLOADED JERSEYS -->
 	<?php if ( ! empty( $trending ) ) : ?>
-		<section class="cr-section cr-trending">
+		<section class="cr-section cr-trending cr-reveal">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
@@ -859,7 +865,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 6. INSTAGRAM COMMUNITY SECTION (BOTTOM) -->
 	<?php if ( ! empty( $ig_items ) ) : ?>
-		<section class="cr-section cr-section--band cr-instagram">
+		<section class="cr-section cr-section--band cr-instagram cr-reveal">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>

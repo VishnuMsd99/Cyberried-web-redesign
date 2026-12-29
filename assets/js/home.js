@@ -110,8 +110,10 @@
 
 		function scrollTrackStep(track, direction, isAuto) {
 			const firstItem = track.firstElementChild;
-			const cardStep = firstItem ? Math.round(firstItem.getBoundingClientRect().width + 16) : 320;
-			const step = isAuto ? cardStep : Math.max(cardStep, Math.round(track.clientWidth * 0.75));
+			const styles = window.getComputedStyle(track);
+			const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+			const cardStep = firstItem ? Math.round(firstItem.getBoundingClientRect().width + gap) : 320;
+			const step = (isAuto || track.clientWidth <= 760) ? cardStep : Math.max(cardStep, Math.round(track.clientWidth * 0.75));
 			const maxScroll = track.scrollWidth - track.clientWidth;
 
 			if (maxScroll <= 4) return;
@@ -413,11 +415,47 @@
 		}
 	}
 
+	function initScrollReveals() {
+		const homeRoot = document.getElementById('cr-home');
+		const els = Array.from(document.querySelectorAll('.cr-reveal'));
+		if (!homeRoot || !els.length) return;
+
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+			els.forEach(function (el) {
+				el.classList.add('is-visible');
+			});
+			return;
+		}
+
+		homeRoot.classList.add('has-reveal-js');
+		const observer = new IntersectionObserver(
+			function (entries) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-visible');
+						observer.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+		);
+
+		els.forEach(function (el) {
+			const rect = el.getBoundingClientRect();
+			if (rect.top < window.innerHeight * 0.92) {
+				el.classList.add('is-visible');
+			} else {
+				observer.observe(el);
+			}
+		});
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initHeroSlider();
 		initDealOfTheWeek();
 		initCustomKitStudio();
 		initTrackScrollers();
 		initCouponCopy();
+		initScrollReveals();
 	});
 })();
