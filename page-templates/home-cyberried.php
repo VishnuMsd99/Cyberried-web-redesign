@@ -551,9 +551,196 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		</section>
 	<?php endif; ?>
 
+	<?php if ( get_theme_mod( 'cr_custom_enabled', true ) ) : ?>
+		<?php
+		$custom_kicker   = trim( (string) get_theme_mod( 'cr_custom_kicker', 'Customization Available' ) );
+		$custom_min      = trim( (string) get_theme_mod( 'cr_custom_min_badge', 'Minimum 5 Pieces' ) );
+		$custom_title    = trim( (string) get_theme_mod( 'cr_custom_title', 'Custom team jerseys built for your squad.' ) );
+		$custom_subtitle = trim( (string) get_theme_mod( 'cr_custom_subtitle', 'Add custom player names, back numbers, club crests, and sponsor prints on breathable match-grade fabric — ideal for turf tournaments, colleges, and clubs.' ) );
+		$def_kit_name    = strtoupper( substr( preg_replace( '/[^A-Za-z0-9 ]/', '', (string) get_theme_mod( 'cr_custom_default_name', 'CYBERRIED' ) ), 0, 12 ) );
+		$def_kit_num     = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'cr_custom_default_number', '10' ) );
+		$def_kit_name    = '' !== $def_kit_name ? $def_kit_name : 'CYBERRIED';
+		$def_kit_num     = '' !== $def_kit_num ? substr( $def_kit_num, 0, 2 ) : '10';
+
+		$wa_digits     = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'cr_custom_whatsapp', '' ) );
+		$raw_cta_url   = trim( (string) get_theme_mod( 'cr_custom_cta_url', '/shop/' ) );
+		$fallback_url  = ( 0 === strpos( $raw_cta_url, 'http' ) ) ? $raw_cta_url : home_url( $raw_cta_url ? $raw_cta_url : '/shop/' );
+		$custom_cta    = trim( (string) get_theme_mod( 'cr_custom_cta_label', 'Order Custom Kits (5+ Pcs)' ) );
+		$raw_sec_url   = trim( (string) get_theme_mod( 'cr_custom_secondary_url', '/product-category/season-jerseys/' ) );
+		$sec_url       = ( 0 === strpos( $raw_sec_url, 'http' ) ) ? $raw_sec_url : home_url( $raw_sec_url ? $raw_sec_url : '/shop/' );
+		$sec_label     = trim( (string) get_theme_mod( 'cr_custom_secondary_label', 'Browse team kits' ) );
+
+		$init_wa_msg   = sprintf(
+			'Hi Cyberried Store, I want to enquire about Custom Team Jerseys (Min 5 pieces). Preview: %s #%s (Cobalt Blue)',
+			$def_kit_name,
+			$def_kit_num
+		);
+		$primary_href  = $wa_digits ? 'https://wa.me/' . $wa_digits . '?text=' . rawurlencode( $init_wa_msg ) : $fallback_url;
+		?>
+		<!-- 4B. CUSTOM TEAM JERSEY STUDIO (MIN. 5 PIECES) -->
+		<section class="cr-section cr-section--band cr-custom-kit" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">
+			<div class="cr-container">
+				<div class="cr-custom-kit__card" data-cr-custom-kit data-default-name="<?php echo esc_attr( $def_kit_name ); ?>" data-default-number="<?php echo esc_attr( $def_kit_num ); ?>">
+					<div class="cr-custom-kit__content">
+						<div class="cr-custom-kit__badges">
+							<?php if ( $custom_kicker ) : ?>
+								<span class="cr-custom-kit__kicker">
+									<span class="cr-custom-kit__pulse-dot" aria-hidden="true"></span>
+									<?php echo esc_html( $custom_kicker ); ?>
+								</span>
+							<?php endif; ?>
+							<?php if ( $custom_min ) : ?>
+								<span class="cr-custom-kit__min-pill">
+									<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+									<?php echo esc_html( $custom_min ); ?>
+								</span>
+							<?php endif; ?>
+						</div>
+
+						<h2 class="cr-custom-kit__title"><?php echo esc_html( $custom_title ); ?></h2>
+						<p class="cr-custom-kit__subtitle"><?php echo esc_html( $custom_subtitle ); ?></p>
+
+						<!-- Animated 5-Piece Minimum Meter -->
+						<div class="cr-min-meter" aria-label="<?php esc_attr_e( 'Minimum order 5 jerseys visual meter', 'motta-child' ); ?>">
+							<div class="cr-min-meter__icons" aria-hidden="true">
+								<?php for ( $k = 1; $k <= 5; $k++ ) : ?>
+									<span class="cr-min-meter__slot" style="--slot-idx: <?php echo esc_attr( $k ); ?>;">
+										<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l5 3-2 5-2-1v11H7V10l-2 1-2-5 5-3a4 4 0 0 0 8 0z"/></svg>
+										<em><?php echo 5 === $k ? '5+' : esc_html( (string) $k ); ?></em>
+									</span>
+								<?php endfor; ?>
+							</div>
+							<div class="cr-min-meter__meta">
+								<strong><?php esc_html_e( 'Min. 5 Jerseys per squad order', 'motta-child' ); ?></strong>
+								<span><?php esc_html_e( 'Mix sizes freely (S, M, L, XL, XXL, 3XL)', 'motta-child' ); ?></span>
+							</div>
+						</div>
+
+						<div class="cr-custom-kit__features">
+							<div class="cr-custom-feat">
+								<span class="cr-custom-feat__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+								</span>
+								<div>
+									<strong><?php esc_html_e( 'Name & Number Print', 'motta-child' ); ?></strong>
+									<span><?php esc_html_e( 'Crisp player name & back kit number', 'motta-child' ); ?></span>
+								</div>
+							</div>
+							<div class="cr-custom-feat">
+								<span class="cr-custom-feat__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 9.3-7 10-3.5-.7-7-5-7-10V6l7-4z"/></svg>
+								</span>
+								<div>
+									<strong><?php esc_html_e( 'Team Crest & Sponsor', 'motta-child' ); ?></strong>
+									<span><?php esc_html_e( 'Your club badge & chest/sleeve print', 'motta-child' ); ?></span>
+								</div>
+							</div>
+							<div class="cr-custom-feat">
+								<span class="cr-custom-feat__icon" aria-hidden="true">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+								</span>
+								<div>
+									<strong><?php esc_html_e( 'Squad Bulk Rates', 'motta-child' ); ?></strong>
+									<span><?php esc_html_e( 'Special pricing from 5 pieces upward', 'motta-child' ); ?></span>
+								</div>
+							</div>
+						</div>
+
+						<div class="cr-custom-kit__actions">
+							<a
+								class="cr-btn cr-btn--primary cr-custom-kit__cta"
+								href="<?php echo esc_url( $primary_href ); ?>"
+								data-cr-custom-cta
+								data-wa-number="<?php echo esc_attr( $wa_digits ); ?>"
+								data-fallback-url="<?php echo esc_url( $fallback_url ); ?>"
+								<?php echo $wa_digits ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
+							>
+								<?php echo esc_html( $custom_cta ? $custom_cta : __( 'Order Custom Kits (5+ Pcs)', 'motta-child' ) ); ?>
+							</a>
+							<?php if ( $sec_label ) : ?>
+								<a class="cr-btn cr-btn--pill-outline" href="<?php echo esc_url( $sec_url ); ?>">
+									<?php echo esc_html( $sec_label ); ?>
+								</a>
+							<?php endif; ?>
+						</div>
+					</div>
+
+					<!-- Interactive Animated Jersey Preview Studio -->
+					<div class="cr-custom-kit__studio" style="--kit-main: #075bd5; --kit-trim: #7dd3fc; --kit-ink: #ffffff;">
+						<div class="cr-custom-kit__stage">
+							<div class="cr-kit-float cr-kit-float--tl">
+								<span class="cr-kit-float__dot" aria-hidden="true"></span>
+								<?php esc_html_e( '5+ PCS MIN', 'motta-child' ); ?>
+							</div>
+							<div class="cr-kit-float cr-kit-float--tr">
+								<?php esc_html_e( 'LIVE PREVIEW', 'motta-child' ); ?>
+							</div>
+
+							<div class="cr-kit-svg-wrap" data-cr-kit-wrap>
+								<span class="cr-kit-svg__halo" aria-hidden="true"></span>
+								<svg class="cr-kit-svg" viewBox="0 0 320 330" role="img" aria-label="<?php esc_attr_e( 'Interactive custom jersey back preview', 'motta-child' ); ?>">
+									<defs>
+										<linearGradient id="crJerseyShade" x1="0%" y1="0%" x2="100%" y2="100%">
+											<stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+											<stop offset="48%" stop-color="#ffffff" stop-opacity="0"/>
+											<stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+										</linearGradient>
+										<pattern id="crMeshPattern" width="8" height="8" patternUnits="userSpaceOnUse">
+											<circle cx="2" cy="2" r="0.9" fill="#ffffff" fill-opacity="0.09"/>
+										</pattern>
+									</defs>
+									<!-- Jersey Silhouette (Back View) -->
+									<path class="cr-kit-svg__body" d="M118 28 C134 42 186 42 202 28 L252 44 L298 112 L254 146 L234 114 L234 294 C234 304 226 310 216 310 L104 310 C94 310 86 304 86 294 L86 114 L66 146 L22 112 L68 44 Z"/>
+									<!-- Fabric Gradient + Mesh -->
+									<path d="M118 28 C134 42 186 42 202 28 L252 44 L298 112 L254 146 L234 114 L234 294 C234 304 226 310 216 310 L104 310 C94 310 86 304 86 294 L86 114 L66 146 L22 112 L68 44 Z" fill="url(#crJerseyShade)"/>
+									<path d="M118 28 C134 42 186 42 202 28 L252 44 L298 112 L254 146 L234 114 L234 294 C234 304 226 310 216 310 L104 310 C94 310 86 304 86 294 L86 114 L66 146 L22 112 L68 44 Z" fill="url(#crMeshPattern)"/>
+									<!-- Collar & Shoulder Raglan Accents -->
+									<path class="cr-kit-svg__trim-stroke" d="M116 28 C134 47 186 47 204 28" fill="none" stroke-width="9" stroke-linecap="round"/>
+									<path class="cr-kit-svg__trim-stroke" d="M24 109 L64 142" fill="none" stroke-width="8" stroke-linecap="round"/>
+									<path class="cr-kit-svg__trim-stroke" d="M296 109 L256 142" fill="none" stroke-width="8" stroke-linecap="round"/>
+									<line class="cr-kit-svg__trim-stroke" x1="88" y1="298" x2="232" y2="298" stroke-width="4" stroke-opacity="0.75"/>
+									<!-- Neck Tag -->
+									<rect class="cr-kit-svg__trim-fill" x="134" y="54" width="52" height="14" rx="7" fill-opacity="0.22"/>
+									<text class="cr-kit-svg__tag" x="160" y="64" text-anchor="middle">CUSTOM FIT</text>
+									<!-- Dynamic Player Name -->
+									<text class="cr-kit-svg__name" x="160" y="114" text-anchor="middle" data-cr-kit-name><?php echo esc_html( $def_kit_name ); ?></text>
+									<!-- Dynamic Kit Number -->
+									<text class="cr-kit-svg__number" x="160" y="232" text-anchor="middle" data-cr-kit-number><?php echo esc_html( $def_kit_num ); ?></text>
+									<!-- Lower Club Stripe -->
+									<text class="cr-kit-svg__footer" x="160" y="278" text-anchor="middle">CYBERRIED SQUAD</text>
+								</svg>
+								<span class="cr-kit-svg__sheen" aria-hidden="true"></span>
+							</div>
+						</div>
+
+						<!-- Interactive Controls: Color Swatches + Live Name / Number -->
+						<div class="cr-custom-kit__controls">
+							<div class="cr-kit-swatches" role="group" aria-label="<?php esc_attr_e( 'Jersey preview colors', 'motta-child' ); ?>">
+								<button type="button" class="cr-kit-swatch is-active" data-cr-swatch data-color-name="Cobalt Blue" data-main="#075bd5" data-trim="#7dd3fc" data-ink="#ffffff" aria-label="Cobalt Blue" aria-pressed="true" style="--sw:#075bd5;"></button>
+								<button type="button" class="cr-kit-swatch" data-cr-swatch data-color-name="Crimson Red" data-main="#dc2626" data-trim="#fde047" data-ink="#ffffff" aria-label="Crimson Red" aria-pressed="false" style="--sw:#dc2626;"></button>
+								<button type="button" class="cr-kit-swatch" data-cr-swatch data-color-name="Emerald Green" data-main="#059669" data-trim="#a7f3d0" data-ink="#ffffff" aria-label="Emerald Green" aria-pressed="false" style="--sw:#059669;"></button>
+								<button type="button" class="cr-kit-swatch" data-cr-swatch data-color-name="Midnight Gold" data-main="#14171c" data-trim="#fbbf24" data-ink="#f8fafc" aria-label="Midnight Gold" aria-pressed="false" style="--sw:#14171c;"></button>
+							</div>
+							<div class="cr-kit-inputs">
+								<label class="cr-kit-input-group">
+									<span><?php esc_html_e( 'Name', 'motta-child' ); ?></span>
+									<input type="text" maxlength="12" value="<?php echo esc_attr( $def_kit_name ); ?>" placeholder="YOUR NAME" data-cr-name-input aria-label="<?php esc_attr_e( 'Preview player name', 'motta-child' ); ?>">
+								</label>
+								<label class="cr-kit-input-group cr-kit-input-group--num">
+									<span><?php esc_html_e( 'No.', 'motta-child' ); ?></span>
+									<input type="text" inputmode="numeric" maxlength="2" value="<?php echo esc_attr( $def_kit_num ); ?>" placeholder="10" data-cr-num-input aria-label="<?php esc_attr_e( 'Preview jersey number', 'motta-child' ); ?>">
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
 	<!-- 5. LATEST UPLOADED JERSEYS -->
 	<?php if ( ! empty( $trending ) ) : ?>
-		<section class="cr-section cr-section--band cr-trending">
+		<section class="cr-section cr-trending">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
@@ -641,7 +828,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 	<!-- 6. INSTAGRAM COMMUNITY SECTION (BOTTOM) -->
 	<?php if ( ! empty( $ig_items ) ) : ?>
-		<section class="cr-section cr-instagram">
+		<section class="cr-section cr-section--band cr-instagram">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>

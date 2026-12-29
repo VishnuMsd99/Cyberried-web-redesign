@@ -281,9 +281,142 @@
 		window.setInterval(updateTimers, 1000);
 	}
 
+	function initCustomKitStudio() {
+		const root = document.querySelector('[data-cr-custom-kit]');
+		if (!root) return;
+
+		const studio = root.querySelector('.cr-custom-kit__studio');
+		const wrap = root.querySelector('[data-cr-kit-wrap]');
+		const nameEl = root.querySelector('[data-cr-kit-name]');
+		const numEl = root.querySelector('[data-cr-kit-number]');
+		const nameInput = root.querySelector('[data-cr-name-input]');
+		const numInput = root.querySelector('[data-cr-num-input]');
+		const swatches = Array.from(root.querySelectorAll('[data-cr-swatch]'));
+		const cta = root.querySelector('[data-cr-custom-cta]');
+		if (!studio || !nameEl || !numEl) return;
+
+		const defName = root.getAttribute('data-default-name') || 'CYBERRIED';
+		const defNum = root.getAttribute('data-default-number') || '10';
+		let activeColorName = swatches[0] ? (swatches[0].getAttribute('data-color-name') || 'Cobalt Blue') : 'Cobalt Blue';
+		let userInteracted = false;
+		let cycleTimer = null;
+		let presetIndex = 0;
+
+		const presets = [
+			{ name: defName, num: defNum, swatchIdx: 0 },
+			{ name: 'CAPTAIN', num: '07', swatchIdx: 1 },
+			{ name: 'STRIKER', num: '09', swatchIdx: 2 },
+			{ name: 'SQUAD', num: '23', swatchIdx: 3 }
+		];
+
+		function triggerPressAnimation() {
+			if (!wrap) return;
+			wrap.classList.remove('is-pressing');
+			void wrap.offsetWidth;
+			wrap.classList.add('is-pressing');
+			window.setTimeout(function () {
+				wrap.classList.remove('is-pressing');
+			}, 700);
+		}
+
+		function updateCtaLink() {
+			if (!cta) return;
+			const waNumber = cta.getAttribute('data-wa-number');
+			if (!waNumber) return;
+			const currentName = nameEl.textContent || defName;
+			const currentNum = numEl.textContent || defNum;
+			const msg = 'Hi Cyberried Store, I want to enquire about Custom Team Jerseys (Min 5 pieces). Preview: ' + currentName + ' #' + currentNum + ' (' + activeColorName + ')';
+			cta.href = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(msg);
+		}
+
+		function applySwatch(btn) {
+			if (!btn) return;
+			studio.style.setProperty('--kit-main', btn.getAttribute('data-main') || '#075bd5');
+			studio.style.setProperty('--kit-trim', btn.getAttribute('data-trim') || '#7dd3fc');
+			studio.style.setProperty('--kit-ink', btn.getAttribute('data-ink') || '#ffffff');
+			activeColorName = btn.getAttribute('data-color-name') || 'Custom';
+			swatches.forEach(function (s) {
+				const active = s === btn;
+				s.classList.toggle('is-active', active);
+				s.setAttribute('aria-pressed', active ? 'true' : 'false');
+			});
+			updateCtaLink();
+		}
+
+		function stopCycle() {
+			if (cycleTimer) {
+				window.clearInterval(cycleTimer);
+				cycleTimer = null;
+			}
+		}
+
+		swatches.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				userInteracted = true;
+				stopCycle();
+				applySwatch(btn);
+				triggerPressAnimation();
+			});
+		});
+
+		if (nameInput) {
+			nameInput.addEventListener('focus', function () {
+				userInteracted = true;
+				stopCycle();
+			});
+			nameInput.addEventListener('input', function () {
+				userInteracted = true;
+				stopCycle();
+				const cleaned = nameInput.value.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, 12);
+				nameEl.textContent = cleaned || defName;
+				if (cleaned.length > 9) {
+					nameEl.style.fontSize = '18px';
+				} else {
+					nameEl.style.fontSize = '23px';
+				}
+				updateCtaLink();
+			});
+		}
+
+		if (numInput) {
+			numInput.addEventListener('focus', function () {
+				userInteracted = true;
+				stopCycle();
+			});
+			numInput.addEventListener('input', function () {
+				userInteracted = true;
+				stopCycle();
+				const cleaned = numInput.value.replace(/[^0-9]/g, '').slice(0, 2);
+				numInput.value = cleaned;
+				numEl.textContent = cleaned || defNum;
+				updateCtaLink();
+			});
+		}
+
+		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			cycleTimer = window.setInterval(function () {
+				if (userInteracted) {
+					stopCycle();
+					return;
+				}
+				presetIndex = (presetIndex + 1) % presets.length;
+				const preset = presets[presetIndex];
+				nameEl.textContent = preset.name;
+				numEl.textContent = preset.num;
+				if (nameInput) nameInput.value = preset.name;
+				if (numInput) numInput.value = preset.num;
+				if (swatches[preset.swatchIdx]) {
+					applySwatch(swatches[preset.swatchIdx]);
+				}
+				triggerPressAnimation();
+			}, 3400);
+		}
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		initHeroSlider();
 		initDealOfTheWeek();
+		initCustomKitStudio();
 		initTrackScrollers();
 		initCouponCopy();
 	});

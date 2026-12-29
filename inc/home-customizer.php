@@ -457,6 +457,28 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_url", 'cyberried_home_offers', "Offer {$i}: Link Path or URL", $defaults['url'] );
 	}
 
+	// 4B. Custom Team Jerseys Studio (Minimum 5 Pieces).
+	$wp_customize->add_section(
+		'cyberried_home_custom_kit',
+		array(
+			'title'       => __( '4B. Custom Team Jerseys (Min 5 Pcs)', 'motta-child' ),
+			'description' => __( 'Interactive animated custom jersey studio below Offers. Enter your WhatsApp number (with country code, e.g. 919876543210) to pre-fill the visitor previewed Name, Number & Kit Color in WhatsApp enquiries.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
+		)
+	);
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_enabled', 'cyberried_home_custom_kit', 'Show Custom Jersey Studio Section', true, 'checkbox' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_kicker', 'cyberried_home_custom_kit', 'Availability Badge', 'Customization Available' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_min_badge', 'cyberried_home_custom_kit', 'Minimum Order Highlight', 'Minimum 5 Pieces' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_title', 'cyberried_home_custom_kit', 'Section Heading', 'Custom team jerseys built for your squad.' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_subtitle', 'cyberried_home_custom_kit', 'Section Subtitle', 'Add custom player names, back numbers, club crests, and sponsor prints on breathable match-grade fabric — ideal for turf tournaments, colleges, and clubs.', 'textarea' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_default_name', 'cyberried_home_custom_kit', 'Preview Default Name', 'CYBERRIED' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_default_number', 'cyberried_home_custom_kit', 'Preview Default Number', '10' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_whatsapp', 'cyberried_home_custom_kit', 'WhatsApp Number (Optional, e.g. 919876543210)', '' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_cta_label', 'cyberried_home_custom_kit', 'Primary Button Label', 'Order Custom Kits (5+ Pcs)' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_cta_url', 'cyberried_home_custom_kit', 'Fallback Button Path/URL (when WhatsApp empty)', '/shop/' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_secondary_label', 'cyberried_home_custom_kit', 'Secondary Button Label', 'Browse team kits' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_secondary_url', 'cyberried_home_custom_kit', 'Secondary Button Path/URL', '/product-category/season-jerseys/' );
+
 	// 5. Latest Uploaded Jerseys Section.
 	$wp_customize->add_section(
 		'cyberried_home_trending',
