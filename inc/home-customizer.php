@@ -167,6 +167,8 @@ function cyberried_register_home_customizer( $wp_customize ) {
 	);
 	cyberried_add_customizer_field( $wp_customize, 'cr_marquee_link', 'cyberried_home_marquee', 'Click Link URL (Optional)', '', 'url' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_marquee_speed', 'cyberried_home_marquee', 'Scroll Duration in Seconds (14-60, lower = faster)', 28, 'number' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_accent_font_enabled', 'cyberried_home_marquee', 'Use Cyberried Logo-Style Script Accent on Headings', true, 'checkbox' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_accent_font_url', 'cyberried_home_marquee', 'Custom Logo Script Font URL (.woff2 / .ttf - Optional)', '', 'url' );
 
 	// 1. Hero Slider Section (up to 5 slides).
 	$wp_customize->add_section(
@@ -385,12 +387,12 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_field( $wp_customize, "cr_review_{$i}_tag", 'cyberried_home_reviews', "Manual Review {$i}: Product / City Tag", '' );
 	}
 
-	// 4. Offers Slider Section (Compact Visual Cards with Image + Text).
+	// 4. Offers & Social Invites Slider Section (Mockup Banner Cards with Custom Colors & Right 3D Visuals).
 	$wp_customize->add_section(
 		'cyberried_home_offers',
 		array(
-			'title'       => __( '4. Offers Slider', 'motta-child' ),
-			'description' => __( 'Offers 1-5 appear by default. Leave Image empty to auto-pull from the offer category. Offer 6 activates when you enter a Title or Image.', 'motta-child' ),
+			'title'       => __( '4. Offers & Social Slider (WhatsApp / IG / YT)', 'motta-child' ),
+			'description' => __( 'Compact rounded banner cards matching the mockup: set background color, text color, button color, right-side PNG/WebP graphic, and WhatsApp Group / Instagram / YouTube / Offer links. Card 6 activates when you enter a Title or Image.', 'motta-child' ),
 			'panel'       => 'cyberried_home_panel',
 		)
 	);
@@ -398,63 +400,84 @@ function cyberried_register_home_customizer( $wp_customize ) {
 
 	$offer_defaults = array(
 		1 => array(
-			'badge' => 'Clearance deal',
-			'title' => 'Clearance sale jerseys',
-			'desc'  => 'Limited-stock retro & club kits at reduced drop prices.',
-			'code'  => '',
-			'cta'   => 'Shop clearance',
-			'url'   => '/product-category/clearance-sale/',
+			'badge'      => 'SPECIAL OFFER COUPON',
+			'title'      => 'SPECIAL',
+			'desc'       => 'Extra 10% Off For All Orders',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/shop/',
+			'bg_color'   => '#d7dbe0',
+			'text_color' => '#262862',
+			'btn_color'  => '#262862',
 		),
 		2 => array(
-			'badge' => 'Season drop',
-			'title' => '2025/26 new arrivals',
-			'desc'  => 'Freshly stocked embroidered and player-version jerseys.',
-			'code'  => '',
-			'cta'   => 'View new drops',
-			'url'   => '/product-category/season-jerseys/',
+			'badge'      => 'WHATSAPP VIP GROUP',
+			'title'      => 'JOIN SQUAD',
+			'desc'       => 'Daily jersey drops, restocks & exclusive deals',
+			'code'       => '',
+			'cta'        => 'Join Group',
+			'url'        => 'https://wa.me/919656992237?text=Hi%20Cyberried%20Store%2C%20please%20add%20me%20to%20your%20WhatsApp%20VIP%20Jersey%20Group',
+			'bg_color'   => '#dcfce7',
+			'text_color' => '#064e3b',
+			'btn_color'  => '#15803d',
 		),
 		3 => array(
-			'badge' => 'Retro archive',
-			'title' => 'Classic 90s & 2000s kits',
-			'desc'  => 'Timeless football nostalgia recreated with crisp crest detail.',
-			'code'  => '',
-			'cta'   => 'Browse retro',
-			'url'   => '/product-category/retro-jersey/',
+			'badge'      => 'FOLLOW ON INSTAGRAM',
+			'title'      => '@CYBERRIED',
+			'desc'       => 'Matchday reels, restocks & customer tags',
+			'code'       => '',
+			'cta'        => 'Follow Us',
+			'url'        => 'https://www.instagram.com/cyberried_store/',
+			'bg_color'   => '#fce7f3',
+			'text_color' => '#6b1140',
+			'btn_color'  => '#db2777',
 		),
 		4 => array(
-			'badge' => 'Matchday cricket',
-			'title' => 'IPL & cricket editions',
-			'desc'  => 'Match-ready cricket & Indian team fan editions.',
-			'code'  => '',
-			'cta'   => 'Explore cricket',
-			'url'   => '/product-category/cricket-jersey/',
+			'badge'      => 'WATCH ON YOUTUBE',
+			'title'      => 'CYBERRIED TV',
+			'desc'       => 'Kit unboxing, fabric closeups & reviews',
+			'code'       => '',
+			'cta'        => 'Subscribe',
+			'url'        => 'https://www.youtube.com/',
+			'bg_color'   => '#fee2e2',
+			'text_color' => '#7f1d1d',
+			'btn_color'  => '#dc2626',
 		),
 		5 => array(
-			'badge' => 'Combo saver',
-			'title' => 'Jersey combo packs',
-			'desc'  => 'Bundle kits together and save more on squad orders.',
-			'code'  => '',
-			'cta'   => 'View combos',
-			'url'   => '/product-category/combo-offer/',
+			'badge'      => 'CLEARANCE DEAL',
+			'title'      => 'COMBO PACKS',
+			'desc'       => 'Bundle retro & season kits at reduced prices',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/product-category/clearance-sale/',
+			'bg_color'   => '#e0f2fe',
+			'text_color' => '#0c4a6e',
+			'btn_color'  => '#075bd5',
 		),
 		6 => array(
-			'badge' => 'Limited offer',
-			'title' => '',
-			'desc'  => '',
-			'code'  => '',
-			'cta'   => 'Shop offer',
-			'url'   => '/shop/',
+			'badge'      => 'LIMITED OFFER',
+			'title'      => '',
+			'desc'       => '',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/shop/',
+			'bg_color'   => '#f3e8ff',
+			'text_color' => '#4c1d95',
+			'btn_color'  => '#7c3aed',
 		),
 	);
 
 	foreach ( $offer_defaults as $i => $defaults ) {
-		cyberried_add_customizer_image( $wp_customize, "cr_offer_{$i}_image", 'cyberried_home_offers', "Offer {$i}: Small Card Photo (Optional Override)" );
-		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_badge", 'cyberried_home_offers', "Offer {$i}: Label", $defaults['badge'] );
-		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_title", 'cyberried_home_offers', "Offer {$i}: Title", $defaults['title'] );
+		cyberried_add_customizer_image( $wp_customize, "cr_offer_{$i}_image", 'cyberried_home_offers', "Offer {$i}: Right-Side Image / PNG Icon (Optional Override)" );
+		cyberried_add_customizer_color( $wp_customize, "cr_offer_{$i}_bg_color", 'cyberried_home_offers', "Offer {$i}: Card Background Color", $defaults['bg_color'] );
+		cyberried_add_customizer_color( $wp_customize, "cr_offer_{$i}_text_color", 'cyberried_home_offers', "Offer {$i}: Text Color", $defaults['text_color'] );
+		cyberried_add_customizer_color( $wp_customize, "cr_offer_{$i}_btn_color", 'cyberried_home_offers', "Offer {$i}: Button Color", $defaults['btn_color'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_badge", 'cyberried_home_offers', "Offer {$i}: Top Small Text", $defaults['badge'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_title", 'cyberried_home_offers', "Offer {$i}: Bold Main Text", $defaults['title'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_desc", 'cyberried_home_offers', "Offer {$i}: Description", $defaults['desc'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_code", 'cyberried_home_offers', "Offer {$i}: Coupon Code (Optional)", $defaults['code'] );
 		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_cta", 'cyberried_home_offers', "Offer {$i}: Button Label", $defaults['cta'] );
-		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_url", 'cyberried_home_offers', "Offer {$i}: Link Path or URL", $defaults['url'] );
+		cyberried_add_customizer_field( $wp_customize, "cr_offer_{$i}_url", 'cyberried_home_offers', "Offer {$i}: Link URL (WhatsApp Invite / IG / YT / Shop)", $defaults['url'] );
 	}
 
 	// 4B. Custom Team Jerseys Studio (Minimum 5 Pieces).

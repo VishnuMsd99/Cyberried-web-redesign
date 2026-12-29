@@ -424,7 +424,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 			<div class="cr-container">
 				<div class="cr-section__head cr-section__head--reviews">
 					<div class="cr-section__head-row">
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_reviews_title', 'What fans are saying.' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo wp_kses_post( cyberried_format_accent_heading( get_theme_mod( 'cr_reviews_title', 'What fans are saying.' ) ) ); ?></h2>
 						<div class="cr-slider-nav">
 							<button type="button" class="cr-icon-btn" data-cr-scroll-prev="reviews" aria-label="<?php esc_attr_e( 'Previous reviews', 'motta-child' ); ?>">
 								<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
@@ -524,13 +524,13 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		</section>
 	<?php endif; ?>
 
-	<!-- 4. OFFERS SLIDER -->
+	<!-- 4. OFFERS & SOCIAL PROMO SLIDER (Mockup Banner Style) -->
 	<?php if ( ! empty( $offers ) ) : ?>
 		<section class="cr-section cr-offers cr-reveal">
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_offers_title', 'Current store offers' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo wp_kses_post( cyberried_format_accent_heading( get_theme_mod( 'cr_offers_title', 'Current store offers' ) ) ); ?></h2>
 					</div>
 					<div class="cr-slider-nav">
 						<button type="button" class="cr-icon-btn" data-cr-scroll-prev="offers" aria-label="<?php esc_attr_e( 'Previous offers', 'motta-child' ); ?>">
@@ -544,43 +544,92 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 
 				<div class="cr-track cr-track--offers" data-cr-track="offers">
 					<?php foreach ( $offers as $offer ) : ?>
-						<article class="cr-offer-card<?php echo empty( $offer['image'] ) ? ' cr-offer-card--no-media' : ''; ?>">
-							<?php if ( ! empty( $offer['image'] ) ) : ?>
-								<a class="cr-offer-card__media" href="<?php echo esc_url( $offer['url'] ); ?>" tabindex="-1" aria-hidden="true">
-									<img
-										src="<?php echo esc_url( $offer['image'] ); ?>"
-										alt="<?php echo esc_attr( $offer['title'] ); ?>"
-										width="220"
-										height="260"
-										loading="lazy"
-										decoding="async"
-									>
-								</a>
-							<?php endif; ?>
-							<div class="cr-offer-card__main">
-								<div class="cr-offer-card__body">
-									<?php if ( ! empty( $offer['badge'] ) ) : ?>
-										<span class="cr-offer-card__tag"><?php echo esc_html( $offer['badge'] ); ?></span>
-									<?php endif; ?>
-									<h3 class="cr-offer-card__title">
-										<a href="<?php echo esc_url( $offer['url'] ); ?>"><?php echo esc_html( $offer['title'] ); ?></a>
-									</h3>
-									<?php if ( ! empty( $offer['desc'] ) ) : ?>
-										<p class="cr-offer-card__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
-									<?php endif; ?>
-								</div>
-								<div class="cr-offer-card__foot">
+						<?php
+						$offer_style = sprintf(
+							'--offer-bg:%1$s; --offer-ink:%2$s; --offer-btn:%3$s;',
+							$offer['bg_color'],
+							$offer['text_color'],
+							$offer['btn_color']
+						);
+						$is_external_offer = ( 0 !== strpos( $offer['url'], home_url() ) );
+						?>
+						<article class="cr-offer-banner" style="<?php echo esc_attr( $offer_style ); ?>">
+							<div class="cr-offer-banner__content">
+								<?php if ( ! empty( $offer['badge'] ) ) : ?>
+									<span class="cr-offer-banner__badge"><?php echo esc_html( $offer['badge'] ); ?></span>
+								<?php endif; ?>
+								<h3 class="cr-offer-banner__title">
+									<a href="<?php echo esc_url( $offer['url'] ); ?>"<?php echo $is_external_offer ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+										<?php echo esc_html( $offer['title'] ); ?>
+									</a>
+								</h3>
+								<?php if ( ! empty( $offer['desc'] ) ) : ?>
+									<p class="cr-offer-banner__desc"><?php echo esc_html( $offer['desc'] ); ?></p>
+								<?php endif; ?>
+
+								<div class="cr-offer-banner__actions">
+									<a class="cr-offer-banner__btn" href="<?php echo esc_url( $offer['url'] ); ?>"<?php echo $is_external_offer ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+										<?php echo esc_html( $offer['cta'] ); ?>
+									</a>
 									<?php if ( ! empty( $offer['code'] ) ) : ?>
 										<button type="button" class="cr-coupon-btn" data-cr-copy="<?php echo esc_attr( $offer['code'] ); ?>">
 											<span><?php echo esc_html( $offer['code'] ); ?></span>
 											<small data-cr-copy-label><?php esc_html_e( 'Copy', 'motta-child' ); ?></small>
 										</button>
 									<?php endif; ?>
-									<a class="cr-link-text cr-offer-card__cta" href="<?php echo esc_url( $offer['url'] ); ?>">
-										<?php echo esc_html( $offer['cta'] ); ?> &rarr;
-									</a>
 								</div>
 							</div>
+
+							<a class="cr-offer-banner__visual" href="<?php echo esc_url( $offer['url'] ); ?>" tabindex="-1" aria-hidden="true"<?php echo $is_external_offer ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+								<?php if ( ! empty( $offer['image'] ) ) : ?>
+									<img
+										src="<?php echo esc_url( $offer['image'] ); ?>"
+										alt="<?php echo esc_attr( $offer['title'] ); ?>"
+										width="220"
+										height="180"
+										loading="lazy"
+										decoding="async"
+									>
+								<?php elseif ( 'whatsapp' === $offer['icon_kind'] ) : ?>
+									<svg class="cr-offer-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<circle cx="62" cy="60" r="46" fill="#22c55e"/>
+										<path d="M35 95l7-18a36 36 0 1 1 15 14l-22 4Z" fill="#16a34a"/>
+										<path d="M62 28a32 32 0 0 0-27.7 48l-4 13.5 13.9-3.7A32 32 0 1 0 62 28Z" fill="#4ade80"/>
+										<path d="M51 46c-1.1 0-2.6.4-3.9 1.9-1.3 1.4-4.7 4.6-4.7 11.2 0 6.6 4.8 13 5.5 13.9.7.9 9.3 14.8 23 20.1 11.3 4.4 13.6 3.5 16.1 3.3 2.5-.2 7.9-3.2 9-6.3 1.1-3.1 1.1-5.8.8-6.3-.3-.6-1.2-.9-2.5-1.6-1.4-.7-7.9-3.9-9.1-4.3-1.2-.5-2.1-.7-3 .7-.9 1.3-3.5 4.3-4.3 5.2-.8.9-1.6 1-2.9.3-1.3-.7-5.7-2.1-10.8-6.6-4-3.6-6.7-8-7.5-9.3-.8-1.4-.1-2.1.6-2.8.6-.6 1.3-1.5 2-2.3.7-.8.9-1.3 1.3-2.2.4-.9.2-1.7-.1-2.4-.3-.7-2.9-7.1-4.1-9.7-1.1-2.5-2.2-2.1-3-2.2H51Z" fill="#ffffff"/>
+									</svg>
+								<?php elseif ( 'instagram' === $offer['icon_kind'] ) : ?>
+									<svg class="cr-offer-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<defs>
+											<linearGradient id="crIg3d" x1="16" y1="104" x2="104" y2="16" gradientUnits="userSpaceOnUse">
+												<stop offset="0%" stop-color="#f59e0b"/>
+												<stop offset="48%" stop-color="#ec4899"/>
+												<stop offset="100%" stop-color="#6366f1"/>
+											</linearGradient>
+										</defs>
+										<rect x="18" y="18" width="84" height="84" rx="26" fill="url(#crIg3d)"/>
+										<rect x="33" y="33" width="54" height="54" rx="16" stroke="#ffffff" stroke-width="6.5"/>
+										<circle cx="60" cy="60" r="13.5" stroke="#ffffff" stroke-width="6.5"/>
+										<circle cx="77" cy="43" r="4.5" fill="#ffffff"/>
+									</svg>
+								<?php elseif ( 'youtube' === $offer['icon_kind'] ) : ?>
+									<svg class="cr-offer-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<rect x="12" y="28" width="96" height="64" rx="20" fill="#ef4444"/>
+										<rect x="14" y="32" width="92" height="56" rx="18" fill="#dc2626"/>
+										<path d="M51 45l28 15-28 15V45Z" fill="#ffffff"/>
+									</svg>
+								<?php else : ?>
+									<svg class="cr-offer-svg" viewBox="0 0 140 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<g transform="rotate(-12 70 55)">
+											<rect x="16" y="22" width="104" height="64" rx="14" fill="#2563eb"/>
+											<path d="M16 32a10 10 0 0 1 10-10h20v64H26a10 10 0 0 1-10-10V32Z" fill="#f97316"/>
+											<line x1="46" y1="26" x2="46" y2="82" stroke="#fed7aa" stroke-width="3" stroke-dasharray="5 5"/>
+											<circle cx="68" cy="43" r="8" stroke="#fbbf24" stroke-width="5.5"/>
+											<circle cx="98" cy="67" r="8" stroke="#fbbf24" stroke-width="5.5"/>
+											<path d="M97 36L69 74" stroke="#fbbf24" stroke-width="6.5" stroke-linecap="round"/>
+										</g>
+									</svg>
+								<?php endif; ?>
+							</a>
 						</article>
 					<?php endforeach; ?>
 				</div>
@@ -781,7 +830,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_trending_title', 'Latest jersey drops' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo wp_kses_post( cyberried_format_accent_heading( get_theme_mod( 'cr_trending_title', 'Latest jersey drops' ) ) ); ?></h2>
 						<p class="cr-section__subtitle"><?php echo esc_html( get_theme_mod( 'cr_trending_subtitle', 'Freshly uploaded kits just added to Cyberried Store' ) ); ?></p>
 					</div>
 					<a class="cr-btn cr-btn--pill-outline" href="<?php echo esc_url( $shop_url ); ?>">
@@ -844,14 +893,14 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 											data-quantity="1"
 											data-product_id="<?php echo esc_attr( $prod_id ); ?>"
 											data-product_sku="<?php echo esc_attr( $product->get_sku() ); ?>"
-											class="cr-btn cr-btn--outline add_to_cart_button ajax_add_to_cart"
+											class="cr-btn cr-btn--outline cr-btn--buy add_to_cart_button ajax_add_to_cart"
 											rel="nofollow"
 										>
-											<?php esc_html_e( 'Add to cart', 'motta-child' ); ?>
+											<?php esc_html_e( 'Buy Now', 'motta-child' ); ?>
 										</a>
 									<?php else : ?>
-										<a href="<?php echo esc_url( $prod_url ); ?>" class="cr-btn cr-btn--outline">
-											<?php esc_html_e( 'Choose size', 'motta-child' ); ?>
+										<a href="<?php echo esc_url( $prod_url ); ?>" class="cr-btn cr-btn--outline cr-btn--buy">
+											<?php esc_html_e( 'Buy Now', 'motta-child' ); ?>
 										</a>
 									<?php endif; ?>
 								</div>
@@ -869,7 +918,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 			<div class="cr-container">
 				<div class="cr-section__head">
 					<div>
-						<h2 class="cr-section__title"><?php echo esc_html( get_theme_mod( 'cr_ig_title', 'Spotted on Instagram' ) ); ?></h2>
+						<h2 class="cr-section__title"><?php echo wp_kses_post( cyberried_format_accent_heading( get_theme_mod( 'cr_ig_title', 'Spotted on Instagram' ) ) ); ?></h2>
 						<p class="cr-section__subtitle"><?php echo esc_html( $ig_handle ); ?></p>
 					</div>
 					<a class="cr-btn cr-btn--dark" href="<?php echo esc_url( $ig_profile ); ?>" target="_blank" rel="noopener noreferrer">

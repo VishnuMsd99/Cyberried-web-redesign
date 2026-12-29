@@ -52,7 +52,7 @@ function cyberried_asset_ver( $relative_path ) {
 function cyberried_child_enqueue_assets() {
 	wp_enqueue_style(
 		'cyberried-poppins',
-		'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap',
+		'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap',
 		array(),
 		null
 	);
@@ -92,6 +92,15 @@ function cyberried_child_enqueue_assets() {
 			$home_css_deps,
 			cyberried_asset_ver( 'assets/css/home.css' )
 		);
+
+		$custom_font_url = trim( (string) get_theme_mod( 'cr_accent_font_url', '' ) );
+		if ( '' !== $custom_font_url ) {
+			$font_css = sprintf(
+				'@font-face { font-family: "CyberriedLogoCustom"; src: url("%s"); font-weight: 400 800; font-display: swap; }',
+				esc_url_raw( $custom_font_url )
+			);
+			wp_add_inline_style( 'cyberried-home', $font_css );
+		}
 
 		wp_enqueue_script(
 			'cyberried-home',

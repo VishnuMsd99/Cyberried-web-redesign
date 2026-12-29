@@ -479,6 +479,26 @@ function cyberried_format_cat_icon_label( $label ) {
 }
 
 /**
+ * Style section headings in Cyberried Store's signature two-tone style:
+ * bold charcoal lead words + blue script-accent final word matching the header logo.
+ *
+ * @param string $heading Raw section heading text.
+ * @return string Safe HTML.
+ */
+function cyberried_format_accent_heading( $heading ) {
+	$clean = trim( (string) $heading );
+	if ( '' === $clean || ! get_theme_mod( 'cr_accent_font_enabled', true ) ) {
+		return esc_html( $clean );
+	}
+
+	if ( preg_match( '/^(.*\s+)(\S+?)([.!?]*)$/u', $clean, $m ) ) {
+		return esc_html( $m[1] ) . '<span class="cr-heading-accent">' . esc_html( $m[2] ) . '</span>' . esc_html( $m[3] );
+	}
+
+	return '<span class="cr-heading-accent">' . esc_html( $clean ) . '</span>';
+}
+
+/**
  * Render the 3-row 4-column Category Icon Grid block.
  *
  * @return string Rendered HTML.
@@ -495,7 +515,7 @@ function cyberried_get_category_icons_html() {
 		<?php foreach ( $sections as $section ) : ?>
 			<section class="cyb-cats__group" aria-label="<?php echo esc_attr( $section['title'] ); ?>">
 				<header class="cyb-cats__head">
-					<h2><?php echo esc_html( $section['title'] ); ?></h2>
+					<h2><?php echo wp_kses_post( cyberried_format_accent_heading( $section['title'] ) ); ?></h2>
 					<?php if ( ! empty( $section['view_all'] ) ) : ?>
 						<a class="cyb-cats__view-all" href="<?php echo esc_url( $section['view_all'] ); ?>">
 							<span><?php esc_html_e( 'View All', 'motta-child' ); ?></span>
@@ -835,65 +855,90 @@ function cyberried_get_home_reviews_bundle() {
 }
 
 /**
- * Build Offers Slider cards from Customizer settings with compact thumbnail visuals.
+ * Build Offers & Social Promo Slider cards with per-card custom colors,
+ * uploaded PNG/WebP right-side visuals, or crisp built-in 3D SVG icons.
  *
  * @return array
  */
 function cyberried_get_home_offers() {
 	$defaults = array(
 		1 => array(
-			'badge' => 'Clearance deal',
-			'title' => 'Clearance sale jerseys',
-			'desc'  => 'Limited-stock retro & club kits at reduced drop prices.',
-			'code'  => '',
-			'cta'   => 'Shop clearance',
-			'url'   => '/product-category/clearance-sale/',
-			'slug'  => 'clearance-sale',
+			'badge'      => 'SPECIAL OFFER COUPON',
+			'title'      => 'SPECIAL',
+			'desc'       => 'Extra 10% Off For All Orders',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/shop/',
+			'slug'       => '',
+			'icon_kind'  => 'coupon',
+			'bg_color'   => '#d7dbe0',
+			'text_color' => '#262862',
+			'btn_color'  => '#262862',
 		),
 		2 => array(
-			'badge' => 'Season drop',
-			'title' => '2025/26 new arrivals',
-			'desc'  => 'Freshly stocked embroidered and player-version jerseys.',
-			'code'  => '',
-			'cta'   => 'View new drops',
-			'url'   => '/product-category/season-jerseys/',
-			'slug'  => 'season-jerseys',
+			'badge'      => 'WHATSAPP VIP GROUP',
+			'title'      => 'JOIN SQUAD',
+			'desc'       => 'Daily jersey drops, restocks & exclusive deals',
+			'code'       => '',
+			'cta'        => 'Join Group',
+			'url'        => 'https://wa.me/919656992237?text=Hi%20Cyberried%20Store%2C%20please%20add%20me%20to%20your%20WhatsApp%20VIP%20Jersey%20Group',
+			'slug'       => '',
+			'icon_kind'  => 'whatsapp',
+			'bg_color'   => '#dcfce7',
+			'text_color' => '#064e3b',
+			'btn_color'  => '#15803d',
 		),
 		3 => array(
-			'badge' => 'Retro archive',
-			'title' => 'Classic 90s & 2000s kits',
-			'desc'  => 'Timeless football nostalgia recreated with crisp crest detail.',
-			'code'  => '',
-			'cta'   => 'Browse retro',
-			'url'   => '/product-category/retro-jersey/',
-			'slug'  => 'retro-jersey',
+			'badge'      => 'FOLLOW ON INSTAGRAM',
+			'title'      => '@CYBERRIED',
+			'desc'       => 'Matchday reels, restocks & customer tags',
+			'code'       => '',
+			'cta'        => 'Follow Us',
+			'url'        => 'https://www.instagram.com/cyberried_store/',
+			'slug'       => '',
+			'icon_kind'  => 'instagram',
+			'bg_color'   => '#fce7f3',
+			'text_color' => '#6b1140',
+			'btn_color'  => '#db2777',
 		),
 		4 => array(
-			'badge' => 'Matchday cricket',
-			'title' => 'IPL & cricket editions',
-			'desc'  => 'Match-ready cricket & Indian team fan editions.',
-			'code'  => '',
-			'cta'   => 'Explore cricket',
-			'url'   => '/product-category/cricket-jersey/',
-			'slug'  => 'cricket-jersey',
+			'badge'      => 'WATCH ON YOUTUBE',
+			'title'      => 'CYBERRIED TV',
+			'desc'       => 'Kit unboxing, fabric closeups & reviews',
+			'code'       => '',
+			'cta'        => 'Subscribe',
+			'url'        => 'https://www.youtube.com/',
+			'slug'       => '',
+			'icon_kind'  => 'youtube',
+			'bg_color'   => '#fee2e2',
+			'text_color' => '#7f1d1d',
+			'btn_color'  => '#dc2626',
 		),
 		5 => array(
-			'badge' => 'Combo saver',
-			'title' => 'Jersey combo packs',
-			'desc'  => 'Bundle kits together and save more on squad orders.',
-			'code'  => '',
-			'cta'   => 'View combos',
-			'url'   => '/product-category/combo-offer/',
-			'slug'  => 'combo-offer',
+			'badge'      => 'CLEARANCE DEAL',
+			'title'      => 'COMBO PACKS',
+			'desc'       => 'Bundle retro & season kits at reduced prices',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/product-category/clearance-sale/',
+			'slug'       => 'clearance-sale',
+			'icon_kind'  => 'coupon',
+			'bg_color'   => '#e0f2fe',
+			'text_color' => '#0c4a6e',
+			'btn_color'  => '#075bd5',
 		),
 		6 => array(
-			'badge' => 'Limited offer',
-			'title' => '',
-			'desc'  => '',
-			'code'  => '',
-			'cta'   => 'Shop offer',
-			'url'   => '/shop/',
-			'slug'  => 'jersey',
+			'badge'      => 'LIMITED OFFER',
+			'title'      => '',
+			'desc'       => '',
+			'code'       => '',
+			'cta'        => 'Buy Now',
+			'url'        => '/shop/',
+			'slug'       => 'jersey',
+			'icon_kind'  => 'coupon',
+			'bg_color'   => '#f3e8ff',
+			'text_color' => '#4c1d95',
+			'btn_color'  => '#7c3aed',
 		),
 	);
 
@@ -911,37 +956,41 @@ function cyberried_get_home_offers() {
 			$raw_url = '/shop/';
 		}
 
-		// Fix stale default #4 URL if user still has previous '/product-category/special-edition/' saved/empty.
 		if ( 4 === $i && '/product-category/special-edition/' === $raw_url ) {
-			$raw_url = '/product-category/cricket-jersey/';
+			$raw_url = $def['url'];
 		}
 
 		$resolved_url = ( 0 === strpos( $raw_url, 'http' ) ) ? $raw_url : home_url( $raw_url );
 
-		// Resolve compact card photo: Customizer upload -> linked category product photo -> fallback slug.
-		$img_url = $img_id ? wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' ) : '';
-		if ( ! $img_url ) {
+		// Prefer Customizer upload (full/medium_large PNG/WebP); pull category photo only for category offers.
+		$img_url = $img_id ? wp_get_attachment_image_url( $img_id, 'medium_large' ) : '';
+		if ( ! $img_url && '' !== $def['slug'] ) {
 			$cat_slug = $def['slug'];
 			if ( preg_match( '#/product-category/([^/?\#]+)#', $raw_url, $m ) ) {
 				$cat_slug = sanitize_title( $m[1] );
 			}
 			$term = $cat_slug ? get_term_by( 'slug', $cat_slug, 'product_cat' ) : false;
-			if ( ( ! $term || is_wp_error( $term ) ) && $def['slug'] ) {
-				$term = get_term_by( 'slug', $def['slug'], 'product_cat' );
-			}
 			if ( $term && ! is_wp_error( $term ) ) {
 				$img_url = cyberried_get_category_image_url( $term, 'woocommerce_thumbnail' );
 			}
 		}
 
+		$bg_color   = sanitize_hex_color( (string) get_theme_mod( "cr_offer_{$i}_bg_color", $def['bg_color'] ) );
+		$text_color = sanitize_hex_color( (string) get_theme_mod( "cr_offer_{$i}_text_color", $def['text_color'] ) );
+		$btn_color  = sanitize_hex_color( (string) get_theme_mod( "cr_offer_{$i}_btn_color", $def['btn_color'] ) );
+
 		$offers[] = array(
-			'badge' => get_theme_mod( "cr_offer_{$i}_badge", $def['badge'] ),
-			'title' => $title ? $title : __( 'Store Offer', 'motta-child' ),
-			'desc'  => get_theme_mod( "cr_offer_{$i}_desc", $def['desc'] ),
-			'code'  => trim( (string) get_theme_mod( "cr_offer_{$i}_code", $def['code'] ) ),
-			'cta'   => get_theme_mod( "cr_offer_{$i}_cta", $def['cta'] ),
-			'url'   => $resolved_url,
-			'image' => $img_url,
+			'badge'      => get_theme_mod( "cr_offer_{$i}_badge", $def['badge'] ),
+			'title'      => $title ? $title : __( 'Store Offer', 'motta-child' ),
+			'desc'       => get_theme_mod( "cr_offer_{$i}_desc", $def['desc'] ),
+			'code'       => trim( (string) get_theme_mod( "cr_offer_{$i}_code", $def['code'] ) ),
+			'cta'        => get_theme_mod( "cr_offer_{$i}_cta", $def['cta'] ),
+			'url'        => $resolved_url,
+			'image'      => $img_url,
+			'icon_kind'  => $def['icon_kind'],
+			'bg_color'   => $bg_color ? $bg_color : $def['bg_color'],
+			'text_color' => $text_color ? $text_color : $def['text_color'],
+			'btn_color'  => $btn_color ? $btn_color : $def['btn_color'],
 		);
 	}
 
