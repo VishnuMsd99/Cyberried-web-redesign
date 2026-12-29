@@ -115,8 +115,8 @@ function cyberried_get_custom_whatsapp_url( $message = '' ) {
 function cyberried_get_home_hero_slides() {
 	$defaults = array(
 		1 => array(
-			'badge'    => 'Season 2026 · Just landed',
-			'title'    => 'The 2025/26 season drops now.',
+			'badge'    => 'Season 2026/27 · Just landed',
+			'title'    => 'Fresh 2026/27 season kits.',
 			'subtitle' => 'Match-grade embroidery, breathable fabric, and fresh club drops shipped across India.',
 			'cta'      => 'Shop new arrivals',
 			'slug'     => 'season-jerseys',
@@ -127,7 +127,7 @@ function cyberried_get_home_hero_slides() {
 		2 => array(
 			'badge'    => 'CR7 special edition',
 			'title'    => 'Ronaldo. Every iconic club kit.',
-			'subtitle' => 'Classic Sporting, Manchester, Madrid, and Portugal editions curated for CR7 fans.',
+			'subtitle' => 'Sporting, Manchester, Real Madrid & Portugal editions curated for CR7 fans.',
 			'cta'      => 'Shop CR7 edition',
 			'slug'     => 'cr7-jersey',
 			'layout'   => 'split',
@@ -137,7 +137,7 @@ function cyberried_get_home_hero_slides() {
 		3 => array(
 			'badge'    => 'Messi legacy',
 			'title'    => 'Lionel Messi iconic jerseys.',
-			'subtitle' => 'Barcelona classics, Argentina world champion kits, and special player editions.',
+			'subtitle' => 'Barcelona classics, Argentina world champion kits & rare collector editions.',
 			'cta'      => 'Shop Messi edition',
 			'slug'     => 'messi-jersey',
 			'layout'   => 'split',
@@ -145,9 +145,9 @@ function cyberried_get_home_hero_slides() {
 			'bg_file'  => 'assets/images/hero-stadium-3.jpg',
 		),
 		4 => array(
-			'badge'      => 'Customization Available · Min. 5 Pieces',
-			'title'      => 'Custom team jerseys built for your squad.',
-			'subtitle'   => 'Add custom player names, back numbers, club logos & sponsor prints on match-grade fabric. Minimum 5 pieces per order.',
+			'badge'      => 'Customization Available · Min. 5 Pcs',
+			'title'      => 'Custom team jerseys for your squad.',
+			'subtitle'   => 'Add custom player names, back numbers, club logos & sponsor prints. Minimum 5 pieces per order.',
 			'cta'        => 'Customize Now (5+ Pcs)',
 			'slug'       => '',
 			'url'        => cyberried_get_custom_whatsapp_url( 'Hi Cyberried Store, I want to enquire about Custom Team Jerseys (Min 5 pieces).' ),
