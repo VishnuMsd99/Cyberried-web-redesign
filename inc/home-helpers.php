@@ -76,6 +76,38 @@ function cyberried_get_category_image_url( $term, $size = 'woocommerce_thumbnail
 }
 
 /**
+ * Normalize the Cyberried WhatsApp inquiry number for wa.me links (defaults to +91 9656992237).
+ *
+ * @return string Digits suitable for https://wa.me/{digits}.
+ */
+function cyberried_get_custom_whatsapp_number() {
+	$raw    = (string) get_theme_mod( 'cr_custom_whatsapp', '919656992237' );
+	$digits = preg_replace( '/[^0-9]/', '', $raw );
+	if ( '' === $digits ) {
+		return '919656992237';
+	}
+	if ( 10 === strlen( $digits ) ) {
+		$digits = '91' . $digits;
+	}
+	return $digits;
+}
+
+/**
+ * Build a WhatsApp chat URL pre-filled with an inquiry message.
+ *
+ * @param string $message Optional pre-filled message.
+ * @return string
+ */
+function cyberried_get_custom_whatsapp_url( $message = '' ) {
+	$number = cyberried_get_custom_whatsapp_number();
+	$url    = 'https://wa.me/' . $number;
+	if ( '' !== $message ) {
+		$url .= '?text=' . rawurlencode( $message );
+	}
+	return $url;
+}
+
+/**
  * Build Hero Slider data combining Customizer uploads/layout with live category links/images.
  *
  * @return array
@@ -118,7 +150,7 @@ function cyberried_get_home_hero_slides() {
 			'subtitle'   => 'Add custom player names, back numbers, club logos & sponsor prints on match-grade fabric. Minimum 5 pieces per order.',
 			'cta'        => 'Customize Now (5+ Pcs)',
 			'slug'       => '',
-			'url'        => '#cr-custom-studio',
+			'url'        => cyberried_get_custom_whatsapp_url( 'Hi Cyberried Store, I want to enquire about Custom Team Jerseys (Min 5 pieces).' ),
 			'meta'       => '5+ pcs minimum · Name & No. print',
 			'is_custom'  => true,
 			'layout'     => 'split',

@@ -82,7 +82,8 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 									<?php endif; ?>
 
 									<div class="cr-hero__actions">
-										<a class="cr-btn cr-btn--hero" href="<?php echo esc_url( $slide['url'] ); ?>">
+										<?php $is_external_hero = ( false !== strpos( $slide['url'], 'wa.me/' ) ); ?>
+										<a class="cr-btn cr-btn--hero" href="<?php echo esc_url( $slide['url'] ); ?>"<?php echo $is_external_hero ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
 											<?php echo esc_html( $slide['cta'] ); ?>
 										</a>
 										<?php if ( ! empty( $slide['count'] ) ) : ?>
@@ -592,7 +593,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		$def_kit_name    = '' !== $def_kit_name ? $def_kit_name : 'CYBERRIED';
 		$def_kit_num     = '' !== $def_kit_num ? substr( $def_kit_num, 0, 2 ) : '10';
 
-		$wa_digits     = preg_replace( '/[^0-9]/', '', (string) get_theme_mod( 'cr_custom_whatsapp', '' ) );
+		$wa_digits     = cyberried_get_custom_whatsapp_number();
 		$raw_cta_url   = trim( (string) get_theme_mod( 'cr_custom_cta_url', '/shop/' ) );
 		$fallback_url  = ( 0 === strpos( $raw_cta_url, 'http' ) ) ? $raw_cta_url : home_url( $raw_cta_url ? $raw_cta_url : '/shop/' );
 		$custom_cta    = trim( (string) get_theme_mod( 'cr_custom_cta_label', 'Order Custom Kits (5+ Pcs)' ) );
@@ -605,7 +606,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 			$def_kit_name,
 			$def_kit_num
 		);
-		$primary_href  = $wa_digits ? 'https://wa.me/' . $wa_digits . '?text=' . rawurlencode( $init_wa_msg ) : $fallback_url;
+		$primary_href  = cyberried_get_custom_whatsapp_url( $init_wa_msg );
 		?>
 		<!-- 4B. CUSTOM TEAM JERSEY STUDIO (MIN. 5 PIECES) -->
 		<section id="cr-custom-studio" class="cr-section cr-section--band cr-custom-kit" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">

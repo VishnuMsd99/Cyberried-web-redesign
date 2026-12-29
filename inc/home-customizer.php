@@ -473,7 +473,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_subtitle', 'cyberried_home_custom_kit', 'Section Subtitle', 'Add custom player names, back numbers, club crests, and sponsor prints on breathable match-grade fabric — ideal for turf tournaments, colleges, and clubs.', 'textarea' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_default_name', 'cyberried_home_custom_kit', 'Preview Default Name', 'CYBERRIED' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_default_number', 'cyberried_home_custom_kit', 'Preview Default Number', '10' );
-	cyberried_add_customizer_field( $wp_customize, 'cr_custom_whatsapp', 'cyberried_home_custom_kit', 'WhatsApp Number (Optional, e.g. 919876543210)', '' );
+	cyberried_add_customizer_field( $wp_customize, 'cr_custom_whatsapp', 'cyberried_home_custom_kit', 'WhatsApp Number (e.g. 919656992237)', '919656992237' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_cta_label', 'cyberried_home_custom_kit', 'Primary Button Label', 'Order Custom Kits (5+ Pcs)' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_cta_url', 'cyberried_home_custom_kit', 'Fallback Button Path/URL (when WhatsApp empty)', '/shop/' );
 	cyberried_add_customizer_field( $wp_customize, 'cr_custom_secondary_label', 'cyberried_home_custom_kit', 'Secondary Button Label', 'Browse team kits' );
