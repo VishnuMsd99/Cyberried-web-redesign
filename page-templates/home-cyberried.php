@@ -95,13 +95,43 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 												);
 												?>
 											</span>
+										<?php elseif ( ! empty( $slide['meta'] ) ) : ?>
+											<span class="cr-hero__meta"><?php echo esc_html( $slide['meta'] ); ?></span>
 										<?php endif; ?>
 									</div>
 								</div>
 
 								<?php if ( ! $is_banner ) : ?>
 									<div class="cr-hero__media">
-										<?php if ( ! empty( $slide['image'] ) ) : ?>
+										<?php if ( ! empty( $slide['is_custom_kit'] ) ) : ?>
+											<div class="cr-hero__frame cr-hero__frame--custom-kit">
+												<span class="cr-hero-custom__pill">
+													<span class="cr-hero-custom__dot" aria-hidden="true"></span>
+													<?php esc_html_e( 'MIN. 5 PIECES', 'motta-child' ); ?>
+												</span>
+												<div class="cr-hero-custom__jersey">
+													<svg class="cr-hero-custom__svg" viewBox="0 0 320 330" role="img" aria-label="<?php esc_attr_e( 'Custom squad jersey animated preview', 'motta-child' ); ?>">
+														<defs>
+															<linearGradient id="crHeroKitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+																<stop offset="0%" stop-color="#10b981"/>
+																<stop offset="100%" stop-color="#047857"/>
+															</linearGradient>
+														</defs>
+														<path d="M118 28 C134 42 186 42 202 28 L252 44 L298 112 L254 146 L234 114 L234 294 C234 304 226 310 216 310 L104 310 C94 310 86 304 86 294 L86 114 L66 146 L22 112 L68 44 Z" fill="url(#crHeroKitGrad)"/>
+														<path d="M116 28 C134 47 186 47 204 28" fill="none" stroke="#a7f3d0" stroke-width="9" stroke-linecap="round"/>
+														<path d="M24 109 L64 142 M296 109 L256 142" fill="none" stroke="#a7f3d0" stroke-width="8" stroke-linecap="round"/>
+														<text x="160" y="114" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="24" font-weight="800" letter-spacing="2.5">YOUR SQUAD</text>
+														<text x="160" y="232" text-anchor="middle" fill="#ffffff" stroke="#a7f3d0" stroke-width="2" paint-order="stroke" font-family="Poppins, sans-serif" font-size="112" font-weight="900">10</text>
+														<text x="160" y="276" text-anchor="middle" fill="#d1fae5" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.2">NAME + NO. + CLUB LOGO</text>
+													</svg>
+													<span class="cr-hero-custom__sheen" aria-hidden="true"></span>
+												</div>
+												<div class="cr-hero-custom__foot">
+													<span><?php esc_html_e( 'Name · Number · Crest', 'motta-child' ); ?></span>
+													<strong><?php esc_html_e( 'Mix S–3XL', 'motta-child' ); ?></strong>
+												</div>
+											</div>
+										<?php elseif ( ! empty( $slide['image'] ) ) : ?>
 											<div class="cr-hero__frame">
 												<picture>
 													<?php if ( ! empty( $slide['mobile_image'] ) ) : ?>
@@ -578,7 +608,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 		$primary_href  = $wa_digits ? 'https://wa.me/' . $wa_digits . '?text=' . rawurlencode( $init_wa_msg ) : $fallback_url;
 		?>
 		<!-- 4B. CUSTOM TEAM JERSEY STUDIO (MIN. 5 PIECES) -->
-		<section class="cr-section cr-section--band cr-custom-kit" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">
+		<section id="cr-custom-studio" class="cr-section cr-section--band cr-custom-kit" aria-label="<?php esc_attr_e( 'Custom Team Jerseys Minimum 5 Pieces', 'motta-child' ); ?>">
 			<div class="cr-container">
 				<div class="cr-custom-kit__card" data-cr-custom-kit data-default-name="<?php echo esc_attr( $def_kit_name ); ?>" data-default-number="<?php echo esc_attr( $def_kit_num ); ?>">
 					<div class="cr-custom-kit__content">

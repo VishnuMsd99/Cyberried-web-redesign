@@ -113,14 +113,17 @@ function cyberried_get_home_hero_slides() {
 			'bg_file'  => 'assets/images/hero-stadium-3.jpg',
 		),
 		4 => array(
-			'badge'    => '',
-			'title'    => '',
-			'subtitle' => '',
-			'cta'      => 'Shop collection',
-			'slug'     => '',
-			'layout'   => 'banner',
-			'vibe'     => 'emerald',
-			'bg_file'  => 'assets/images/hero-stadium-1.jpg',
+			'badge'      => 'Customization Available · Min. 5 Pieces',
+			'title'      => 'Custom team jerseys built for your squad.',
+			'subtitle'   => 'Add custom player names, back numbers, club logos & sponsor prints on match-grade fabric. Minimum 5 pieces per order.',
+			'cta'        => 'Customize Now (5+ Pcs)',
+			'slug'       => '',
+			'url'        => '#cr-custom-studio',
+			'meta'       => '5+ pcs minimum · Name & No. print',
+			'is_custom'  => true,
+			'layout'     => 'split',
+			'vibe'       => 'emerald',
+			'bg_file'    => 'assets/images/hero-stadium-1.jpg',
 		),
 		5 => array(
 			'badge'    => '',
@@ -140,16 +143,17 @@ function cyberried_get_home_hero_slides() {
 		$img_id     = absint( get_theme_mod( "cr_hero_{$i}_image", 0 ) );
 		$mob_img_id = absint( get_theme_mod( "cr_hero_{$i}_mobile_image", 0 ) );
 
-		if ( $i >= 4 && '' === $title && 0 === $img_id && 0 === $mob_img_id ) {
+		if ( $i >= 5 && '' === $title && 0 === $img_id && 0 === $mob_img_id ) {
 			continue;
 		}
 
 		$slug       = sanitize_title( get_theme_mod( "cr_hero_{$i}_cat_slug", $def['slug'] ) );
 		$term       = $slug ? get_term_by( 'slug', $slug, 'product_cat' ) : false;
 		$custom_url = trim( (string) get_theme_mod( "cr_hero_{$i}_url", '' ) );
-		$link       = $custom_url ? $custom_url : ( $term && ! is_wp_error( $term ) ? get_term_link( $term ) : home_url( '/shop/' ) );
+		$default_url = ! empty( $def['url'] ) ? $def['url'] : home_url( '/shop/' );
+		$link       = $custom_url ? $custom_url : ( $term && ! is_wp_error( $term ) ? get_term_link( $term ) : $default_url );
 		if ( is_wp_error( $link ) ) {
-			$link = home_url( '/shop/' );
+			$link = $default_url;
 		}
 
 		$img_url     = $img_id ? wp_get_attachment_image_url( $img_id, 'full' ) : '';
@@ -179,17 +183,19 @@ function cyberried_get_home_hero_slides() {
 		}
 
 		$slides[] = array(
-			'layout'       => $layout,
-			'vibe'         => $vibe,
-			'bg_image'     => $bg_img_url,
-			'badge'        => get_theme_mod( "cr_hero_{$i}_badge", $def['badge'] ),
-			'title'        => $title ? $title : __( 'Featured collection', 'motta-child' ),
-			'subtitle'     => get_theme_mod( "cr_hero_{$i}_subtitle", $def['subtitle'] ),
-			'cta'          => get_theme_mod( "cr_hero_{$i}_cta", $def['cta'] ),
-			'url'          => $link,
-			'image'        => $img_url,
-			'mobile_image' => $mob_img_url,
-			'count'        => ( $term && ! is_wp_error( $term ) ) ? (int) $term->count : 0,
+			'layout'        => $layout,
+			'vibe'          => $vibe,
+			'bg_image'      => $bg_img_url,
+			'badge'         => get_theme_mod( "cr_hero_{$i}_badge", $def['badge'] ),
+			'title'         => $title ? $title : __( 'Featured collection', 'motta-child' ),
+			'subtitle'      => get_theme_mod( "cr_hero_{$i}_subtitle", $def['subtitle'] ),
+			'cta'           => get_theme_mod( "cr_hero_{$i}_cta", $def['cta'] ),
+			'url'           => $link,
+			'image'         => $img_url,
+			'mobile_image'  => $mob_img_url,
+			'count'         => ( $term && ! is_wp_error( $term ) ) ? (int) $term->count : 0,
+			'meta'          => ! empty( $def['meta'] ) ? $def['meta'] : '',
+			'is_custom_kit' => ! empty( $def['is_custom'] ) && '' === $img_url,
 		);
 	}
 

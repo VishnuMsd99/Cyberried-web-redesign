@@ -173,7 +173,7 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		'cyberried_home_hero',
 		array(
 			'title'       => __( '1. Hero Slider (Photos & Collections)', 'motta-child' ),
-			'description' => __( 'Slides 1-3 are active by default. Slides 4-5 appear automatically when you add a Title or Image.', 'motta-child' ),
+			'description' => __( 'Slides 1-4 are active by default (Slide 4 highlights Custom Team Jerseys · Min. 5 Pieces). Slide 5 activates when you add a Title or Image.', 'motta-child' ),
 			'panel'       => 'cyberried_home_panel',
 		)
 	);
@@ -207,12 +207,12 @@ function cyberried_register_home_customizer( $wp_customize ) {
 			'vibe'     => 'cyan',
 		),
 		4 => array(
-			'badge'    => '',
-			'title'    => '',
-			'subtitle' => '',
-			'cta'      => 'Shop collection',
+			'badge'    => 'Customization Available · Min. 5 Pieces',
+			'title'    => 'Custom team jerseys built for your squad.',
+			'subtitle' => 'Add custom player names, back numbers, club logos & sponsor prints on match-grade fabric. Minimum 5 pieces per order.',
+			'cta'      => 'Customize Now (5+ Pcs)',
 			'slug'     => '',
-			'layout'   => 'banner',
+			'layout'   => 'split',
 			'vibe'     => 'emerald',
 		),
 		5 => array(

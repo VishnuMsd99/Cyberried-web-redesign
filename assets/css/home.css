@@ -540,6 +540,97 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	border: 1px solid rgba(17, 24, 39, 0.06);
 }
 
+.cr-hero__frame--custom-kit {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 18px 14px;
+	background: linear-gradient(155deg, rgba(6, 46, 33, 0.86) 0%, rgba(10, 31, 24, 0.92) 100%);
+	border: 1px solid rgba(52, 211, 153, 0.42);
+}
+
+.cr-hero-custom__pill {
+	position: relative;
+	z-index: 2;
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: rgba(16, 185, 129, 0.2);
+	border: 1px solid rgba(110, 231, 183, 0.48);
+	color: #a7f3d0;
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+}
+
+.cr-hero-custom__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background-color: #34d399;
+	animation: crPulseGreen 1.8s ease-in-out infinite;
+}
+
+.cr-hero-custom__jersey {
+	position: relative;
+	width: 68%;
+	max-width: 218px;
+	aspect-ratio: 320 / 330;
+	animation: crKitFloat 4s ease-in-out infinite;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+.cr-hero-custom__svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+	filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
+}
+
+.cr-hero-custom__sheen {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.28) 50%, transparent 72%);
+	animation: crHeroKitSheen 3.6s ease-in-out infinite;
+}
+
+@keyframes crHeroKitSheen {
+	0%, 55% {
+		transform: translateX(-140%);
+	}
+	100% {
+		transform: translateX(140%);
+	}
+}
+
+.cr-hero-custom__foot {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.09);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	font-size: 0.72rem;
+	color: #d1fae5;
+}
+
+.cr-hero-custom__foot strong {
+	color: #ffffff;
+	font-weight: 700;
+}
+
 .cr-hero__frame picture,
 .cr-hero__frame img {
 	width: 100%;
@@ -2130,6 +2221,9 @@ body.cyberried-custom-home .site-header input[type="search"] {
 	.cr-kit-card__media img,
 	.cr-ig-tile,
 	.cr-ig-tile img,
+	.cr-hero-custom__dot,
+	.cr-hero-custom__jersey,
+	.cr-hero-custom__sheen,
 	.cr-custom-kit__pulse-dot,
 	.cr-custom-kit__min-pill::after,
 	.cr-min-meter__slot,
