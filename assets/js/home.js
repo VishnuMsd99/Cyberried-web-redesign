@@ -415,39 +415,181 @@
 		}
 	}
 
+	function initScrollProgress(homeRoot) {
+		if (!homeRoot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		const bar = document.createElement('div');
+		bar.className = 'cr-scroll-progress';
+		bar.setAttribute('aria-hidden', 'true');
+		homeRoot.appendChild(bar);
+
+		let ticking = false;
+		function updateBar() {
+			ticking = false;
+			const doc = document.documentElement;
+			const scrollTop = window.scrollY || doc.scrollTop || 0;
+			const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+			const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+			bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+		}
+
+		window.addEventListener(
+			'scroll',
+			function () {
+				if (!ticking) {
+					ticking = true;
+					window.requestAnimationFrame(updateBar);
+				}
+			},
+			{ passive: true }
+		);
+		updateBar();
+	}
+
 	function initScrollReveals() {
 		const homeRoot = document.getElementById('cr-home');
-		const els = Array.from(document.querySelectorAll('.cr-reveal'));
-		if (!homeRoot || !els.length) return;
+		if (!homeRoot) return;
 
+		initScrollProgress(homeRoot);
+
+		const sections = Array.from(document.querySelectorAll('.cr-reveal'));
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-			els.forEach(function (el) {
+			sections.forEach(function (el) {
 				el.classList.add('is-visible');
 			});
 			return;
 		}
 
+		const targets = [];
+
+		function registerGroup(nodes, animType, stepMs, maxModulo) {
+			nodes.forEach(function (el, idx) {
+				if (el.hasAttribute('data-cr-anim')) return;
+				const slot = maxModulo ? idx % maxModulo : idx;
+				el.setAttribute('data-cr-anim', animType);
+				if (stepMs > 0) {
+					el.style.setProperty('--cr-delay', slot * stepMs + 'ms');
+				}
+				targets.push(el);
+			});
+		}
+
+		// Text & heading reveals across every section.
+		registerGroup(
+			Array.from(homeRoot.querySelectorAll('.cr-section__title, .cr-dotw__title, .cyb-cats h2, .cr-custom-kit__title')),
+			'text-up',
+			0,
+			0
+		);
+		registerGroup(
+			Array.from(homeRoot.querySelectorAll('.cr-section__subtitle, .cr-custom-kit__subtitle, .cr-google-summary')),
+			'text-up',
+			0,
+			0
+		);
+		homeRoot.querySelectorAll('.cr-section__subtitle, .cr-custom-kit__subtitle, .cr-google-summary').forEach(function (el) {
+			el.style.setProperty('--cr-delay', '90ms');
+		});
+
+		// Individual card / tile cascades.
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-trust__item')), 'card-pop', 85, 3);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-dotw__stage')), 'stage-in', 0, 0);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-dotw__meta')), 'text-up', 0, 0);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-dotw__deal-box')), 'card-pop', 0, 0);
+		homeRoot.querySelectorAll('.cr-dotw__meta').forEach(function (el) {
+			el.style.setProperty('--cr-delay', '80ms');
+		});
+		homeRoot.querySelectorAll('.cr-dotw__deal-box').forEach(function (el) {
+			el.style.setProperty('--cr-delay', '150ms');
+		});
+
+		homeRoot.querySelectorAll('.cyb-cats__group').forEach(function (group) {
+			registerGroup(Array.from(group.querySelectorAll('.cyb-cats__item')), 'card-pop', 60, 4);
+		});
+
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-min-meter')), 'text-up', 0, 0);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-custom-feat')), 'card-pop', 75, 3);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-custom-kit__studio')), 'stage-in', 0, 0);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-kit-card')), 'card-pop', 65, 4);
+		registerGroup(Array.from(homeRoot.querySelectorAll('.cr-ig-tile')), 'card-pop', 55, 6);
+
+		// Horizontal tracks: tag cards and trigger the whole track once it enters vertically
+		// so off-screen horizontal cards never get stuck hidden when swiping.
+		const tracks = Array.from(homeRoot.querySelectorAll('[data-cr-track]'));
+		tracks.forEach(function (track) {
+			const cards = Array.from(track.children);
+			cards.forEach(function (card, idx) {
+				card.setAttribute('data-cr-anim', 'card-pop');
+				card.style.setProperty('--cr-delay', idx < 4 ? idx * 80 + 'ms' : '0ms');
+			});
+		});
+
 		homeRoot.classList.add('has-reveal-js');
+
+		const pending = new Set();
+
+		function revealItem(el) {
+			if (el.hasAttribute('data-cr-track')) {
+				Array.from(el.children).forEach(function (card) {
+					card.classList.add('is-visible');
+					card.addEventListener('transitionend', function () {
+						card.style.removeProperty('--cr-delay');
+					}, { once: true });
+				});
+			}
+			el.classList.add('is-visible');
+			el.addEventListener('transitionend', function () {
+				el.style.removeProperty('--cr-delay');
+			}, { once: true });
+			pending.delete(el);
+		}
+
 		const observer = new IntersectionObserver(
 			function (entries) {
 				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('is-visible');
+					if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
+						revealItem(entry.target);
 						observer.unobserve(entry.target);
 					}
 				});
 			},
-			{ threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+			{ threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
 		);
 
-		els.forEach(function (el) {
+		const allObserved = sections.concat(targets, tracks);
+		allObserved.forEach(function (el) {
 			const rect = el.getBoundingClientRect();
-			if (rect.top < window.innerHeight * 0.92) {
-				el.classList.add('is-visible');
+			if (rect.top < window.innerHeight * 0.96) {
+				revealItem(el);
 			} else {
+				pending.add(el);
 				observer.observe(el);
 			}
 		});
+
+		let sweepTicking = false;
+		function sweepPending() {
+			sweepTicking = false;
+			if (!pending.size) return;
+			const cutoff = window.innerHeight * 0.96;
+			pending.forEach(function (el) {
+				if (el.getBoundingClientRect().top <= cutoff) {
+					revealItem(el);
+					observer.unobserve(el);
+				}
+			});
+		}
+
+		window.addEventListener(
+			'scroll',
+			function () {
+				if (pending.size && !sweepTicking) {
+					sweepTicking = true;
+					window.requestAnimationFrame(sweepPending);
+				}
+			},
+			{ passive: true }
+		);
 	}
 
 	document.addEventListener('DOMContentLoaded', function () {
