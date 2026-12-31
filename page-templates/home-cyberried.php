@@ -172,6 +172,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 					<?php foreach ( $hero_slides as $index => $slide ) : ?>
 						<button
 							type="button"
+							role="tab"
 							class="cr-hero__dot<?php echo 0 === $index ? ' is-active' : ''; ?>"
 							data-cr-hero-dot="<?php echo esc_attr( $index ); ?>"
 							aria-label="<?php printf( esc_attr__( 'Go to slide %d', 'motta-child' ), $index + 1 ); ?>"
@@ -394,6 +395,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 							<?php foreach ( $dotw_items as $d_idx => $deal ) : ?>
 								<button
 									type="button"
+									role="tab"
 									class="cr-dotw__thumb-btn<?php echo 0 === $d_idx ? ' is-active' : ''; ?>"
 									data-cr-dotw-btn="<?php echo esc_attr( $d_idx ); ?>"
 									aria-selected="<?php echo 0 === $d_idx ? 'true' : 'false'; ?>"
@@ -472,7 +474,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 						<article class="cr-review-card<?php echo '' === $quote_text ? ' cr-review-card--compact' : ''; ?>">
 							<div class="cr-review-card__inner">
 								<div class="cr-review-card__top">
-									<div class="cr-stars" aria-label="<?php printf( esc_attr__( '%d out of 5 stars', 'motta-child' ), (int) $review['rating'] ); ?>">
+									<div class="cr-stars" role="img" aria-label="<?php printf( esc_attr__( '%d out of 5 stars', 'motta-child' ), (int) $review['rating'] ); ?>">
 										<?php for ( $s = 0; $s < (int) $review['rating']; $s++ ) : ?>
 											<svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.175 0l-3.367 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
 										<?php endfor; ?>

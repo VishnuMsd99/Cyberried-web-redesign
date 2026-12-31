@@ -133,11 +133,15 @@ function cyberried_child_enqueue_assets() {
 			)
 		);
 
-		// Remove unused Gutenberg block CSS on the custom homepage template.
+		// Remove unused Gutenberg block CSS and Swiper/Select2 on the custom homepage template.
 		wp_dequeue_style( 'wp-block-library' );
 		wp_dequeue_style( 'wp-block-library-theme' );
 		wp_dequeue_style( 'wc-blocks-style' );
 		wp_dequeue_style( 'global-styles' );
+		wp_dequeue_style( 'swiper' );
+		wp_dequeue_script( 'swiper' );
+		wp_dequeue_style( 'select2' );
+		wp_dequeue_script( 'select2' );
 	}
 
 	$active_festival = cyberried_get_active_festival();
@@ -194,6 +198,26 @@ function cyberried_home_head_preloads() {
 	}
 }
 add_action( 'wp_head', 'cyberried_home_head_preloads', 2 );
+
+/**
+ * Load Google Fonts asynchronously on the custom Homepage to eliminate render-blocking CSS.
+ *
+ * @param string $html   Stylesheet link HTML.
+ * @param string $handle Style handle.
+ * @param string $href   Stylesheet URL.
+ * @return string
+ */
+function cyberried_nonblocking_fonts( $html, $handle, $href ) {
+	if ( 'cyberried-poppins' === $handle && is_page_template( 'page-templates/home-cyberried.php' ) ) {
+		return sprintf(
+			'<link rel="stylesheet" id="cyberried-poppins-css" href="%1$s" media="print" onload="this.media=\'all\'">' .
+			'<noscript><link rel="stylesheet" href="%1$s"></noscript>' . "\n",
+			esc_url( $href )
+		);
+	}
+	return $html;
+}
+add_filter( 'style_loader_tag', 'cyberried_nonblocking_fonts', 10, 3 );
 
 /**
  * Render the Top Moving Marquee Bar right after <body> opens (above Motta Header).
