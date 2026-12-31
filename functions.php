@@ -36,6 +36,26 @@ function cyberried_should_show_marquee() {
 }
 
 /**
+ * Determine active festival effect if enabled for the current page.
+ *
+ * @return string Festival key or 'none'.
+ */
+function cyberried_get_active_festival() {
+	$theme = sanitize_key( get_theme_mod( 'cr_festival_theme', 'none' ) );
+	$valid = array( 'new_year', 'christmas', 'diwali', 'onam', 'holi', 'eid', 'india_flag', 'matchday' );
+	if ( ! in_array( $theme, $valid, true ) ) {
+		return 'none';
+	}
+
+	$scope = get_theme_mod( 'cr_festival_scope', 'home' );
+	if ( 'all' === $scope || is_front_page() || is_page_template( 'page-templates/home-cyberried.php' ) ) {
+		return $theme;
+	}
+
+	return 'none';
+}
+
+/**
  * Return file modification timestamp for automatic browser cache busting.
  *
  * @param string $relative_path Path relative to child theme directory.
@@ -110,6 +130,33 @@ function cyberried_child_enqueue_assets() {
 			true
 		);
 	}
+
+	$active_festival = cyberried_get_active_festival();
+	if ( 'none' !== $active_festival ) {
+		wp_enqueue_style(
+			'cyberried-festival',
+			CYBERRIED_CHILD_URI . '/assets/css/festival.css',
+			array( 'motta-child-style' ),
+			cyberried_asset_ver( 'assets/css/festival.css' )
+		);
+		wp_enqueue_script(
+			'cyberried-festival',
+			CYBERRIED_CHILD_URI . '/assets/js/festival.js',
+			array(),
+			cyberried_asset_ver( 'assets/js/festival.js' ),
+			true
+		);
+		wp_add_inline_script(
+			'cyberried-festival',
+			'window.cyberriedFestival = ' . wp_json_encode(
+				array(
+					'theme'     => $active_festival,
+					'intensity' => sanitize_key( get_theme_mod( 'cr_festival_intensity', 'subtle' ) ),
+				)
+			) . ';',
+			'before'
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'cyberried_child_enqueue_assets', 30 );
 
@@ -148,6 +195,27 @@ function cyberried_render_top_marquee() {
 	<?php
 }
 add_action( 'wp_body_open', 'cyberried_render_top_marquee', 5 );
+
+/**
+ * Render optional Festival Greeting Strip right below the Top Marquee when active.
+ */
+function cyberried_render_festival_banner() {
+	$theme = cyberried_get_active_festival();
+	if ( 'none' === $theme ) {
+		return;
+	}
+
+	$greeting = trim( (string) get_theme_mod( 'cr_festival_greeting', '' ) );
+	if ( '' === $greeting ) {
+		return;
+	}
+	?>
+	<div class="cr-fest-banner cr-fest-banner--<?php echo esc_attr( $theme ); ?>" role="note">
+		<span><?php echo esc_html( $greeting ); ?></span>
+	</div>
+	<?php
+}
+add_action( 'wp_body_open', 'cyberried_render_festival_banner', 7 );
 
 /**
  * Ensure full-width layout without sidebar on the custom Homepage template.

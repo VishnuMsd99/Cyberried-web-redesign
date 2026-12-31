@@ -1,0 +1,130 @@
+/**
+ * Cyberried Store • Lightweight Festival & Celebration Effects
+ * Loaded ONLY when a festival theme is enabled in Appearance -> Customize.
+ */
+
+.cr-fest-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 9990;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.cr-fest-particle {
+	position: absolute;
+	top: -28px;
+	left: var(--p-x, 50%);
+	opacity: var(--p-opacity, 0.8);
+	will-change: transform, opacity;
+	animation: crFestFall var(--p-dur, 8s) linear var(--p-delay, 0s) infinite;
+}
+
+.cr-fest-layer--rise .cr-fest-particle {
+	top: auto;
+	bottom: -24px;
+	animation-name: crFestRise;
+}
+
+.cr-fest-particle--snow {
+	width: var(--p-size, 8px);
+	height: var(--p-size, 8px);
+	border-radius: 50%;
+	background: radial-gradient(circle, #ffffff 30%, rgba(224, 242, 254, 0.7) 100%);
+	box-shadow: 0 0 8px rgba(186, 230, 253, 0.65);
+}
+
+.cr-fest-particle--confetti {
+	width: var(--p-size, 9px);
+	height: calc(var(--p-size, 9px) * 0.55);
+	border-radius: 2px;
+	background-color: var(--p-color, #fbbf24);
+}
+
+.cr-fest-particle--spark {
+	width: var(--p-size, 7px);
+	height: var(--p-size, 7px);
+	border-radius: 50%;
+	background-color: var(--p-color, #fbbf24);
+	box-shadow: 0 0 10px var(--p-color, #fbbf24);
+}
+
+.cr-fest-particle--petal {
+	width: var(--p-size, 11px);
+	height: calc(var(--p-size, 11px) * 0.72);
+	border-radius: 70% 10% 70% 10%;
+	background-color: var(--p-color, #f59e0b);
+}
+
+.cr-fest-particle--star {
+	width: var(--p-size, 10px);
+	height: var(--p-size, 10px);
+	background-color: var(--p-color, #fbbf24);
+	clip-path: polygon(50% 0%, 63% 35%, 100% 38%, 71% 60%, 80% 96%, 50% 75%, 20% 96%, 29% 60%, 0% 38%, 37% 35%);
+}
+
+@keyframes crFestFall {
+	0% {
+		transform: translate3d(0, 0, 0) rotate(0deg);
+		opacity: 0;
+	}
+	10% {
+		opacity: var(--p-opacity, 0.8);
+	}
+	90% {
+		opacity: var(--p-opacity, 0.8);
+	}
+	100% {
+		transform: translate3d(var(--p-drift, 32px), 106vh, 0) rotate(var(--p-rot, 240deg));
+		opacity: 0;
+	}
+}
+
+@keyframes crFestRise {
+	0% {
+		transform: translate3d(0, 0, 0) scale(0.75);
+		opacity: 0;
+	}
+	15% {
+		opacity: var(--p-opacity, 0.85);
+	}
+	85% {
+		opacity: var(--p-opacity, 0.75);
+	}
+	100% {
+		transform: translate3d(var(--p-drift, 24px), -106vh, 0) scale(1.1);
+		opacity: 0;
+	}
+}
+
+/* Optional Festive Greeting Strip */
+.cr-fest-banner {
+	position: relative;
+	z-index: 998;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 7px 16px;
+	font-family: "Poppins", var(--mt-font__main, system-ui), sans-serif;
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-align: center;
+	color: #ffffff;
+	background: linear-gradient(90deg, var(--fest-bg-a, #075bd5) 0%, var(--fest-bg-b, #0ea5e9) 100%);
+}
+
+.cr-fest-banner--new_year { --fest-bg-a: #1e1b4b; --fest-bg-b: #b45309; }
+.cr-fest-banner--christmas { --fest-bg-a: #991b1b; --fest-bg-b: #166534; }
+.cr-fest-banner--diwali { --fest-bg-a: #7c2d12; --fest-bg-b: #d97706; }
+.cr-fest-banner--onam { --fest-bg-a: #b45309; --fest-bg-b: #15803d; }
+.cr-fest-banner--holi { --fest-bg-a: #be185d; --fest-bg-b: #0284c7; }
+.cr-fest-banner--eid { --fest-bg-a: #064e3b; --fest-bg-b: #b45309; }
+.cr-fest-banner--india_flag { --fest-bg-a: #ea580c; --fest-bg-b: #15803d; }
+.cr-fest-banner--matchday { --fest-bg-a: #0647ab; --fest-bg-b: #0ea5e9; }
+
+@media (prefers-reduced-motion: reduce) {
+	.cr-fest-layer {
+		display: none;
+	}
+}

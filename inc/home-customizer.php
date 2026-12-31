@@ -529,5 +529,59 @@ function cyberried_register_home_customizer( $wp_customize ) {
 		cyberried_add_customizer_image( $wp_customize, "cr_ig_{$i}_image", 'cyberried_home_instagram', "Instagram Tile {$i}: Image (Optional)" );
 		cyberried_add_customizer_field( $wp_customize, "cr_ig_{$i}_url", 'cyberried_home_instagram', "Instagram Tile {$i}: Post/Reel URL (Optional)", '', 'url' );
 	}
+
+	// 7. Festival & Celebration Effects (Switchable Anytime from Customizer).
+	$wp_customize->add_section(
+		'cyberried_home_festival',
+		array(
+			'title'       => __( '7. Festival & Celebration Effects', 'motta-child' ),
+			'description' => __( 'Turn on lightweight animated celebration effects (New Year, Christmas, Diwali, Onam, Holi, Eid, Independence Day, Matchday) anytime with 1 click. Select Off for normal mode.', 'motta-child' ),
+			'panel'       => 'cyberried_home_panel',
+		)
+	);
+	cyberried_add_customizer_field(
+		$wp_customize,
+		'cr_festival_theme',
+		'cyberried_home_festival',
+		'Active Festival Animation',
+		'none',
+		'select',
+		array(
+			'none'       => __( 'Off (Normal Mode)', 'motta-child' ),
+			'new_year'   => __( 'New Year (Confetti & Sparkles)', 'motta-child' ),
+			'christmas'  => __( 'Christmas (Snowfall)', 'motta-child' ),
+			'diwali'     => __( 'Diwali (Golden Embers & Lights)', 'motta-child' ),
+			'onam'       => __( 'Onam (Golden Flower Petals)', 'motta-child' ),
+			'holi'       => __( 'Holi (Colorful Confetti)', 'motta-child' ),
+			'eid'        => __( 'Eid Mubarak (Gold & Emerald Stars)', 'motta-child' ),
+			'india_flag' => __( 'Republic / Independence Day (Tricolor)', 'motta-child' ),
+			'matchday'   => __( 'Matchday / World Cup (Stadium Confetti)', 'motta-child' ),
+		)
+	);
+	cyberried_add_customizer_field(
+		$wp_customize,
+		'cr_festival_scope',
+		'cyberried_home_festival',
+		'Show Festival Animation On',
+		'home',
+		'select',
+		array(
+			'home' => __( 'Homepage Only', 'motta-child' ),
+			'all'  => __( 'All Store Pages', 'motta-child' ),
+		)
+	);
+	cyberried_add_customizer_field(
+		$wp_customize,
+		'cr_festival_intensity',
+		'cyberried_home_festival',
+		'Animation Intensity',
+		'subtle',
+		'select',
+		array(
+			'subtle' => __( 'Subtle & Fast (Recommended)', 'motta-child' ),
+			'medium' => __( 'Festive Medium', 'motta-child' ),
+		)
+	);
+	cyberried_add_customizer_field( $wp_customize, 'cr_festival_greeting', 'cyberried_home_festival', 'Festive Top Greeting Strip (Optional, leave blank to hide)', '' );
 }
 add_action( 'customize_register', 'cyberried_register_home_customizer' );
