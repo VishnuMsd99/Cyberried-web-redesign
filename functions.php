@@ -127,8 +127,17 @@ function cyberried_child_enqueue_assets() {
 			CYBERRIED_CHILD_URI . '/assets/js/home.js',
 			array(),
 			cyberried_asset_ver( 'assets/js/home.js' ),
-			true
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
 		);
+
+		// Remove unused Gutenberg block CSS on the custom homepage template.
+		wp_dequeue_style( 'wp-block-library' );
+		wp_dequeue_style( 'wp-block-library-theme' );
+		wp_dequeue_style( 'wc-blocks-style' );
+		wp_dequeue_style( 'global-styles' );
 	}
 
 	$active_festival = cyberried_get_active_festival();
@@ -144,7 +153,10 @@ function cyberried_child_enqueue_assets() {
 			CYBERRIED_CHILD_URI . '/assets/js/festival.js',
 			array(),
 			cyberried_asset_ver( 'assets/js/festival.js' ),
-			true
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
 		);
 		wp_add_inline_script(
 			'cyberried-festival',
@@ -159,6 +171,29 @@ function cyberried_child_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'cyberried_child_enqueue_assets', 30 );
+
+/**
+ * Preload the Hero LCP image and preconnect Google Fonts on the custom Homepage.
+ */
+function cyberried_home_head_preloads() {
+	if ( ! is_page_template( 'page-templates/home-cyberried.php' ) ) {
+		return;
+	}
+
+	echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+
+	$slides = function_exists( 'cyberried_get_home_hero_slides' ) ? cyberried_get_home_hero_slides() : array();
+	if ( ! empty( $slides[0] ) ) {
+		$first      = $slides[0];
+		$is_banner  = ( 'banner' === $first['layout'] && ! empty( $first['image'] ) );
+		$lcp_img    = $is_banner ? $first['image'] : ( ! empty( $first['bg_image'] ) ? $first['bg_image'] : '' );
+		if ( $lcp_img ) {
+			echo '<link rel="preload" as="image" href="' . esc_url( $lcp_img ) . '" fetchpriority="high">' . "\n";
+		}
+	}
+}
+add_action( 'wp_head', 'cyberried_home_head_preloads', 2 );
 
 /**
  * Render the Top Moving Marquee Bar right after <body> opens (above Motta Header).

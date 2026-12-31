@@ -36,6 +36,8 @@ body.cyberried-custom-home .site-header .header-bottom {
 body.cyberried-custom-home .site-header .header-logo img {
 	max-height: 44px;
 	width: auto;
+	height: auto;
+	aspect-ratio: 300 / 130;
 }
 
 body.cyberried-custom-home .site-header .header-search__field,
@@ -1060,11 +1062,11 @@ body.cyberried-custom-home .site-header input[type="search"] {
 @keyframes crPulseDot {
 	0%, 100% {
 		transform: scale(1);
-		box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+		opacity: 1;
 	}
 	50% {
-		transform: scale(1.18);
-		box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+		transform: scale(1.25);
+		opacity: 0.55;
 	}
 }
 
@@ -1815,11 +1817,11 @@ body.cyberried-custom-home .site-header input[type="search"] {
 @keyframes crPulseGreen {
 	0%, 100% {
 		transform: scale(1);
-		box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+		opacity: 1;
 	}
 	50% {
-		transform: scale(1.18);
-		box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+		transform: scale(1.25);
+		opacity: 0.55;
 	}
 }
 
@@ -1921,15 +1923,11 @@ body.cyberried-custom-home .site-header input[type="search"] {
 @keyframes crJerseyStep {
 	0%, 100% {
 		transform: translateY(0) scale(1);
-		background-color: #eef7ff;
-		color: #075bd5;
+		opacity: 0.68;
 	}
 	25%, 45% {
-		transform: translateY(-3px) scale(1.06);
-		background-color: #075bd5;
-		color: #ffffff;
-		border-color: #075bd5;
-		box-shadow: 0 6px 14px rgba(7, 91, 213, 0.28);
+		transform: translateY(-4px) scale(1.08);
+		opacity: 1;
 	}
 }
 

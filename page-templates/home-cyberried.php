@@ -580,7 +580,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 								</div>
 							</div>
 
-							<a class="cr-offer-banner__visual" href="<?php echo esc_url( $offer['url'] ); ?>" tabindex="-1" aria-hidden="true"<?php echo $is_external_offer ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
+							<div class="cr-offer-banner__visual" aria-hidden="true">
 								<?php if ( ! empty( $offer['image'] ) ) : ?>
 									<img
 										src="<?php echo esc_url( $offer['image'] ); ?>"
@@ -629,7 +629,7 @@ $avatar_palette = array( '#0ea5e9', '#1a635a', '#4f46e5', '#d97706', '#dc2626', 
 										</g>
 									</svg>
 								<?php endif; ?>
-							</a>
+							</div>
 						</article>
 					<?php endforeach; ?>
 				</div>
