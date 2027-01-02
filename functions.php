@@ -144,6 +144,30 @@ function cyberried_child_enqueue_assets() {
 		wp_dequeue_script( 'select2' );
 	}
 
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		$acc_css_deps = wp_style_is( 'motta-woocommerce-style', 'registered' )
+			? array( 'motta', 'motta-woocommerce-style', 'motta-child-style' )
+			: array( 'motta', 'motta-child-style' );
+
+		wp_enqueue_style(
+			'cyberried-myaccount',
+			CYBERRIED_CHILD_URI . '/assets/css/myaccount.css',
+			$acc_css_deps,
+			cyberried_asset_ver( 'assets/css/myaccount.css' )
+		);
+
+		wp_enqueue_script(
+			'cyberried-myaccount',
+			CYBERRIED_CHILD_URI . '/assets/js/myaccount.js',
+			array(),
+			cyberried_asset_ver( 'assets/js/myaccount.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+
 	$active_festival = cyberried_get_active_festival();
 	if ( 'none' !== $active_festival ) {
 		wp_enqueue_style(
@@ -300,9 +324,52 @@ function cyberried_child_body_classes( $classes ) {
 	if ( is_page_template( 'page-templates/home-cyberried.php' ) ) {
 		$classes[] = 'cyberried-custom-home';
 	}
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		$classes[] = 'cyberried-custom-account';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'cyberried_child_body_classes' );
+
+/**
+ * Render subtle tagline under logo on the My Account login/OTP screen.
+ */
+function cyberried_account_login_tagline() {
+	if ( is_user_logged_in() || ( function_exists( 'is_lost_password_page' ) && is_lost_password_page() ) ) {
+		return;
+	}
+	echo '<p class="cr-auth-tagline">' . esc_html__( 'Sign in with password or instant Mobile OTP to track jerseys and manage orders.', 'motta-child' ) . '</p>';
+}
+add_action( 'woocommerce_before_customer_login_form', 'cyberried_account_login_tagline', 5 );
+
+/**
+ * Render trust/support strip below the My Account login form.
+ */
+function cyberried_account_login_trust_strip() {
+	if ( is_user_logged_in() || ( function_exists( 'is_lost_password_page' ) && is_lost_password_page() ) ) {
+		return;
+	}
+	$wa_url = function_exists( 'cyberried_get_custom_whatsapp_url' )
+		? cyberried_get_custom_whatsapp_url( 'Hi Cyberried Store, I need help signing in to my account.' )
+		: 'https://wa.me/919656992237';
+	?>
+	<div class="cr-auth-trust" aria-label="<?php esc_attr_e( 'Account assurance', 'motta-child' ); ?>">
+		<span class="cr-auth-trust__item">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+			<?php esc_html_e( 'OTP Verified Login', 'motta-child' ); ?>
+		</span>
+		<span class="cr-auth-trust__item">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+			<?php esc_html_e( 'Live Order Tracking', 'motta-child' ); ?>
+		</span>
+		<span class="cr-auth-trust__item">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+			<a href="<?php echo esc_url( $wa_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Need Login Help?', 'motta-child' ); ?></a>
+		</span>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_after_customer_login_form', 'cyberried_account_login_trust_strip', 15 );
 
 /**
  * Copy parent Motta Customizer mods (Header, Footer, Logo, Poppins Font, Colors)
