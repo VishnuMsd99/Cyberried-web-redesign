@@ -19,6 +19,32 @@ body.cyberried-custom-account {
 	background-color: var(--cr-acc-bg);
 }
 
+/* Reset stray theme/page wrapper borders, headings & backgrounds (Live Additional CSS / Motta safety) */
+body.cyberried-custom-account .site,
+body.cyberried-custom-account .site-content,
+body.cyberried-custom-account .site-content > .container,
+body.cyberried-custom-account .site-content > .motta-container,
+body.cyberried-custom-account #primary,
+body.cyberried-custom-account .site-main,
+body.cyberried-custom-account #main,
+body.cyberried-custom-account article.page,
+body.cyberried-custom-account .entry-content,
+body.cyberried-custom-account .woocommerce {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	outline: 0 !important;
+	box-shadow: none !important;
+}
+
+body.cyberried-custom-account .entry-content > h1:first-child,
+body.cyberried-custom-account .entry-content > h2:first-child,
+body.cyberried-custom-account .entry-content > h3:first-child,
+body.cyberried-custom-account .entry-content > p:empty {
+	display: none !important;
+}
+
 /* ==========================================================================
    1. LOGGED-OUT LOGIN / REGISTER / SMS ALERT OTP & LOST PASSWORD
    ========================================================================== */
@@ -27,31 +53,42 @@ body.cyberried-custom-account:not(.logged-in) {
 	min-height: 100vh;
 }
 
-body.cyberried-custom-account:not(.logged-in) .site-content {
-	padding: 36px 16px 48px;
+body.cyberried-custom-account:not(.logged-in) .page-header,
+body.cyberried-custom-account:not(.logged-in) .entry-header {
+	display: none !important;
 }
 
-body.cyberried-custom-account:not(.logged-in) .site-content > .container {
-	max-width: 520px;
-	width: 100%;
-	padding: 0;
+body.cyberried-custom-account:not(.logged-in) .site-content {
+	padding: 24px 16px 44px;
+}
+
+body.cyberried-custom-account:not(.logged-in) .site-content > .container,
+body.cyberried-custom-account:not(.logged-in) .site-content > .motta-container,
+body.cyberried-custom-account:not(.logged-in) article.page,
+body.cyberried-custom-account:not(.logged-in) .entry-content,
+body.cyberried-custom-account:not(.logged-in) .woocommerce {
+	max-width: 500px !important;
+	width: 100% !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding: 0 !important;
 }
 
 body.cyberried-custom-account:not(.logged-in) .header-logo {
 	display: flex;
 	justify-content: center;
-	margin-bottom: 10px;
+	margin-bottom: 8px;
 }
 
 body.cyberried-custom-account:not(.logged-in) .header-logo img {
-	max-height: 48px;
+	max-height: 46px;
 	width: auto;
 	height: auto;
 }
 
 .cr-auth-tagline {
-	margin: 0 auto 20px;
-	max-width: 40ch;
+	margin: 0 auto 18px;
+	max-width: 38ch;
 	text-align: center;
 	font-size: 0.875rem;
 	line-height: 1.5;
@@ -60,14 +97,15 @@ body.cyberried-custom-account:not(.logged-in) .header-logo img {
 
 body.cyberried-custom-account #customer_login.woocommerce-account__summary,
 body.cyberried-custom-account .woocommerce-ResetPassword {
-	max-width: 470px;
-	width: 100%;
-	margin: 0 auto;
-	padding: 28px 26px;
-	border-radius: 22px;
-	background-color: var(--cr-acc-surface);
-	border: 1px solid rgba(7, 91, 213, 0.12);
-	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+	max-width: 470px !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: 26px 26px !important;
+	border-radius: 22px !important;
+	background-color: var(--cr-acc-surface) !important;
+	border: 1px solid rgba(7, 91, 213, 0.14) !important;
+	box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1) !important;
+	overflow: hidden;
 }
 
 body.cyberried-custom-account #customer_login .woocommerce-account__heading {
