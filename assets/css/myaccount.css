@@ -47,7 +47,7 @@ body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-
 body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-45a5f2f,
 body.cyberried-custom-account .elementor-9 .elementor-widget-container,
 body.cyberried-custom-account .elementor-9 .elementor-shortcode,
-body.cyberried-custom-account .woocommerce {
+body.cyberried-custom-account #site-content .woocommerce {
 	background: transparent !important;
 	background-color: transparent !important;
 	border: 0 !important;
@@ -110,7 +110,7 @@ body.cyberried-custom-account:not(.logged-in) .site-content > .motta-container,
 body.cyberried-custom-account:not(.logged-in) .elementor-9 .e-con-boxed > .e-con-inner,
 body.cyberried-custom-account:not(.logged-in) article.page,
 body.cyberried-custom-account:not(.logged-in) .entry-content,
-body.cyberried-custom-account:not(.logged-in) .woocommerce {
+body.cyberried-custom-account:not(.logged-in) #site-content .woocommerce {
 	max-width: 500px !important;
 	width: 100% !important;
 	margin-left: auto !important;
@@ -189,19 +189,19 @@ body.cyberried-custom-account #customer_login .woocommerce-account__heading h2:o
 }
 
 /* Form Labels & Inputs (Login, Register, OTP, Lost Password, Edit Account, Address) */
-body.cyberried-custom-account .woocommerce form .form-row label {
+body.cyberried-custom-account #site-content .woocommerce form .form-row label {
 	font-size: 0.8125rem;
 	font-weight: 600;
 	color: var(--cr-acc-ink);
 	margin-bottom: 6px;
 }
 
-body.cyberried-custom-account .woocommerce form .input-text:not(.iti__tel-input),
-body.cyberried-custom-account .woocommerce form input[type="text"]:not(.iti__tel-input),
-body.cyberried-custom-account .woocommerce form input[type="email"],
-body.cyberried-custom-account .woocommerce form input[type="password"],
-body.cyberried-custom-account .woocommerce form input[type="tel"]:not(.iti__tel-input),
-body.cyberried-custom-account .woocommerce form select {
+body.cyberried-custom-account #site-content .woocommerce form .input-text:not(.iti__tel-input),
+body.cyberried-custom-account #site-content .woocommerce form input[type="text"]:not(.iti__tel-input),
+body.cyberried-custom-account #site-content .woocommerce form input[type="email"],
+body.cyberried-custom-account #site-content .woocommerce form input[type="password"],
+body.cyberried-custom-account #site-content .woocommerce form input[type="tel"]:not(.iti__tel-input),
+body.cyberried-custom-account #site-content .woocommerce form select {
 	min-height: 46px;
 	border-radius: 12px;
 	border: 1.5px solid #d5dde8;
@@ -213,7 +213,7 @@ body.cyberried-custom-account .woocommerce form select {
 	transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-body.cyberried-custom-account .woocommerce form .iti input.iti__tel-input {
+body.cyberried-custom-account #site-content .woocommerce form .iti input.iti__tel-input {
 	min-height: 46px;
 	border-radius: 12px;
 	border: 1.5px solid #d5dde8;
@@ -226,9 +226,9 @@ body.cyberried-custom-account .woocommerce form .iti input.iti__tel-input {
 	color: var(--cr-acc-ink);
 }
 
-body.cyberried-custom-account .woocommerce form .input-text:focus,
-body.cyberried-custom-account .woocommerce form input:focus,
-body.cyberried-custom-account .woocommerce form select:focus {
+body.cyberried-custom-account #site-content .woocommerce form .input-text:focus,
+body.cyberried-custom-account #site-content .woocommerce form input:focus,
+body.cyberried-custom-account #site-content .woocommerce form select:focus {
 	border-color: var(--cr-acc-cobalt);
 	background-color: #ffffff;
 	box-shadow: 0 0 0 4px rgba(7, 91, 213, 0.12);
@@ -236,9 +236,9 @@ body.cyberried-custom-account .woocommerce form select:focus {
 }
 
 /* Primary Buttons + SMS Alert OTP Compatibility */
-body.cyberried-custom-account .woocommerce button.button,
-body.cyberried-custom-account .woocommerce a.button,
-body.cyberried-custom-account .woocommerce input.button,
+body.cyberried-custom-account #site-content .woocommerce button.button,
+body.cyberried-custom-account #site-content .woocommerce a.button,
+body.cyberried-custom-account #site-content .woocommerce input.button,
 body.cyberried-custom-account .sa-otp-btn-init,
 body.cyberried-custom-account .smsalert_otp_btn_submit {
 	min-height: 46px;
@@ -255,8 +255,8 @@ body.cyberried-custom-account .smsalert_otp_btn_submit {
 	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-body.cyberried-custom-account .woocommerce button.button:hover,
-body.cyberried-custom-account .woocommerce a.button:hover,
+body.cyberried-custom-account #site-content .woocommerce button.button:hover,
+body.cyberried-custom-account #site-content .woocommerce a.button:hover,
 body.cyberried-custom-account .sa-otp-btn-init:hover,
 body.cyberried-custom-account .smsalert_otp_btn_submit:hover {
 	filter: brightness(1.06);
@@ -418,7 +418,7 @@ body.cyberried-custom-account.logged-in .elementor-9 .e-con-boxed > .e-con-inner
 	padding-right: 16px !important;
 }
 
-body.cyberried-custom-account.logged-in .woocommerce {
+body.cyberried-custom-account.logged-in #site-content .woocommerce {
 	display: grid;
 	grid-template-columns: 288px minmax(0, 1fr);
 	align-items: start;
@@ -426,7 +426,7 @@ body.cyberried-custom-account.logged-in .woocommerce {
 	padding: 12px 0 44px;
 }
 
-body.cyberried-custom-account.logged-in .woocommerce > .woocommerce-notices-wrapper {
+body.cyberried-custom-account.logged-in #site-content .woocommerce > .woocommerce-notices-wrapper {
 	grid-column: 1 / -1;
 }
 
@@ -908,7 +908,7 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
    5. TABLET & MOBILE RESPONSIVE (<= 1024px & <= 768px)
    ========================================================================== */
 @media (max-width: 1024px) {
-	body.cyberried-custom-account.logged-in .woocommerce {
+	body.cyberried-custom-account.logged-in #site-content .woocommerce {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 		padding: 8px 0 36px;
@@ -978,12 +978,12 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 		padding: 22px 16px !important;
 		border-radius: 18px !important;
 	}
-	body.cyberried-custom-account .woocommerce form .input-text,
-	body.cyberried-custom-account .woocommerce form input[type="text"],
-	body.cyberried-custom-account .woocommerce form input[type="email"],
-	body.cyberried-custom-account .woocommerce form input[type="password"],
-	body.cyberried-custom-account .woocommerce form input[type="tel"],
-	body.cyberried-custom-account .woocommerce form select {
+	body.cyberried-custom-account #site-content .woocommerce form .input-text,
+	body.cyberried-custom-account #site-content .woocommerce form input[type="text"],
+	body.cyberried-custom-account #site-content .woocommerce form input[type="email"],
+	body.cyberried-custom-account #site-content .woocommerce form input[type="password"],
+	body.cyberried-custom-account #site-content .woocommerce form input[type="tel"],
+	body.cyberried-custom-account #site-content .woocommerce form select {
 		font-size: 16px;
 	}
 	.cr-acc-stats {
