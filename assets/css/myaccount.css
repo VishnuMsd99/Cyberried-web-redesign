@@ -1177,65 +1177,114 @@ body.cyberried-custom-account.logged-in .wt-mycoupons > :not(h4):not(.wt_sc_avai
 	grid-column: 1 / -1;
 }
 
-body.cyberried-custom-account.logged-in .wt_coupon_wrapper {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper {
 	display: grid !important;
-	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	gap: 14px !important;
 	width: 100% !important;
 	margin: 2px 0 0 !important;
 	padding: 0 !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-single-coupon {
 	position: relative !important;
+	display: flex !important;
+	flex-direction: column !important;
 	width: 100% !important;
+	min-width: 0 !important;
 	max-width: 100% !important;
+	flex: none !important;
 	min-height: 0 !important;
 	height: auto !important;
 	margin: 0 !important;
-	padding: 14px 16px !important;
+	padding: 15px 16px !important;
+	box-sizing: border-box !important;
+	overflow: hidden !important;
 	border-radius: 14px !important;
 	background: linear-gradient(135deg, #f5f9ff 0%, #eaf3ff 100%) !important;
+	background-image: linear-gradient(135deg, #f5f9ff 0%, #eaf3ff 100%) !important;
 	color: var(--cr-acc-ink) !important;
 	border: 1.5px dashed rgba(7, 91, 213, 0.35) !important;
 	box-shadow: 0 6px 18px rgba(7, 91, 213, 0.06) !important;
 	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon:hover {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon::before,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon::after,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_content::before,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_content::after,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-coupon-content::before,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-coupon-content::after {
+	content: none !important;
+	display: none !important;
+}
+
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon:hover {
 	transform: translateY(-2px);
 	border-color: var(--cr-acc-cobalt) !important;
 	box-shadow: 0 10px 24px rgba(7, 91, 213, 0.12) !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_content {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_content,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-coupon-content,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_content_inner,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-coupon-amount,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_desc_wrapper {
 	display: flex !important;
 	flex-direction: column !important;
-	gap: 6px !important;
+	align-items: flex-start !important;
+	gap: 5px !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	float: none !important;
+	position: static !important;
 	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
 	text-align: left !important;
+	color: inherit !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_amount {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt-coupon-amount {
+	flex-direction: row !important;
+	align-items: baseline !important;
+	flex-wrap: wrap !important;
+	gap: 6px 10px !important;
+}
+
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_amount {
 	font-size: 1.35rem !important;
 	font-weight: 800 !important;
 	line-height: 1.15 !important;
 	color: var(--cr-acc-cobalt) !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_type {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_type {
 	font-size: 0.72rem !important;
 	font-weight: 700 !important;
 	text-transform: uppercase !important;
 	letter-spacing: 0.04em !important;
 	color: var(--cr-acc-muted) !important;
+	float: none !important;
+	width: auto !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_code {
-	margin: 4px 0 2px !important;
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_code {
+	float: none !important;
+	width: auto !important;
+	padding: 0 !important;
+	margin: 4px 0 0 !important;
+	text-align: left !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_code code {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_code code {
 	display: inline-flex !important;
 	align-items: center !important;
 	justify-content: center !important;
@@ -1250,28 +1299,37 @@ body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_code 
 	width: auto !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_desc {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_desc {
 	font-size: 0.78rem !important;
 	line-height: 1.4 !important;
 	color: #334155 !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_start,
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_expiry {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_start,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_coupon_expiry {
+	float: none !important;
+	width: auto !important;
 	font-size: 0.72rem !important;
 	font-weight: 600 !important;
 	color: #0369a1 !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon.used_coupon,
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon.expired_coupon {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wbte_sc_coupon_layout_expired_text[style*="hidden"],
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wbte_sc_coupon_layout_expired_overlay[style*="hidden"],
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_credit_history {
+	display: none !important;
+}
+
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon.used_coupon,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon.expired_coupon {
 	background: #f8fafc !important;
+	background-image: none !important;
 	border-color: #cbd5e1 !important;
 	box-shadow: none !important;
 }
 
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon.used_coupon .wt_sc_coupon_code code,
-body.cyberried-custom-account.logged-in .wt_sc_single_coupon.expired_coupon .wt_sc_coupon_code code {
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon.used_coupon .wt_sc_coupon_code code,
+body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper .wt_sc_single_coupon.expired_coupon .wt_sc_coupon_code code {
 	background: #64748b !important;
 }
 
@@ -1492,7 +1550,7 @@ body.cyberried-custom-account.logged-in .wt_sc_myaccount_no_expired_coupons {
 		width: 100%;
 		justify-content: space-between;
 	}
-	body.cyberried-custom-account.logged-in .wt_coupon_wrapper {
+	body.cyberried-custom-account.logged-in #site-content .wt_coupon_wrapper {
 		grid-template-columns: 1fr !important;
 		gap: 10px !important;
 	}
