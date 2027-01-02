@@ -502,11 +502,14 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li {
 }
 
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a {
+	position: relative;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 10px;
-	padding: 11px 14px;
+	margin-left: 0;
+	border-left: 0;
+	padding: 11px 14px 11px 46px;
 	border-radius: 12px;
 	font-size: 0.875rem;
 	font-weight: 500;
@@ -514,6 +517,22 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a {
 	color: var(--cr-acc-ink);
 	text-decoration: none;
 	transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a::before {
+	left: 15px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 17px;
+	height: 17px;
+	background-size: contain;
+	opacity: 0.72;
+	transition: opacity 0.18s ease;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li.is-active a::before,
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a:hover::before {
+	opacity: 1;
 }
 
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a::after {
@@ -884,6 +903,7 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 		font-size: 0.8125rem;
 		white-space: nowrap;
 	}
+	body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a::before,
 	body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a::after {
 		display: none;
 	}
@@ -909,13 +929,14 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 }
 
 @media (max-width: 768px) {
+	body.cyberried-custom-account:not(.logged-in) #site-content.site-content,
 	body.cyberried-custom-account:not(.logged-in) .site-content {
-		padding: 24px 14px 36px;
+		padding: 18px 14px 34px !important;
 	}
 	body.cyberried-custom-account #customer_login.woocommerce-account__summary,
 	body.cyberried-custom-account .woocommerce-ResetPassword {
-		padding: 22px 16px;
-		border-radius: 18px;
+		padding: 22px 16px !important;
+		border-radius: 18px !important;
 	}
 	body.cyberried-custom-account .woocommerce form .input-text,
 	body.cyberried-custom-account .woocommerce form input[type="text"],
