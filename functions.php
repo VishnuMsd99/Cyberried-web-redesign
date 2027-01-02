@@ -166,6 +166,10 @@ function cyberried_child_enqueue_assets() {
 				'in_footer' => true,
 			)
 		);
+
+		// Prevent broken Motta Sale v3 promo popup overlay from dimming My Account & blocking first click.
+		wp_dequeue_style( 'motta-popup' );
+		wp_dequeue_script( 'motta-popup' );
 	}
 
 	$active_festival = cyberried_get_active_festival();
@@ -199,6 +203,18 @@ function cyberried_child_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'cyberried_child_enqueue_assets', 30 );
+
+/**
+ * Ensure Motta promo popup scripts/styles (which render a dim backdrop 2s after load)
+ * cannot run on the My Account page even if enqueued late in wp_footer.
+ */
+function cyberried_account_dequeue_late_popup() {
+	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+		wp_dequeue_style( 'motta-popup' );
+		wp_dequeue_script( 'motta-popup' );
+	}
+}
+add_action( 'wp_footer', 'cyberried_account_dequeue_late_popup', 1 );
 
 /**
  * Preload the Hero LCP image and preconnect Google Fonts on the custom Homepage.

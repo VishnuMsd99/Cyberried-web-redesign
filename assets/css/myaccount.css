@@ -19,6 +19,16 @@ body.cyberried-custom-account {
 	background-color: var(--cr-acc-bg);
 }
 
+/* Suppress Motta promo popup backdrop that dims My Account & intercepts first click */
+body.cyberried-custom-account .motta-popup,
+body.cyberried-custom-account .motta-popup.open,
+body.cyberried-custom-account .motta-popup__backdrop {
+	display: none !important;
+	visibility: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
 /* Reset stray theme/page/Elementor wrapper borders, headings & backgrounds */
 body.cyberried-custom-account .site,
 body.cyberried-custom-account #site-content,
@@ -596,8 +606,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content {
 }
 
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loading {
-	opacity: 0.65;
-	pointer-events: none;
+	opacity: 0.72;
 }
 
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loading::before {

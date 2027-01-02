@@ -8,6 +8,11 @@
 	'use strict';
 
 	document.addEventListener('DOMContentLoaded', function () {
+		// Remove broken Motta promo popup node so its backdrop cannot dim My Account or capture clicks.
+		document.querySelectorAll('.motta-popup').forEach(function (el) {
+			el.remove();
+		});
+
 		const loginBox = document.getElementById('customer_login');
 		if (loginBox) {
 			const walker = document.createTreeWalker(loginBox, NodeFilter.SHOW_TEXT, null);
@@ -284,19 +289,23 @@
 							window.history.pushState({ crAccUrl: finalUrl }, '', finalUrl);
 						}
 
-						runInlineScripts(contentWrap);
+						try {
+							runInlineScripts(contentWrap);
+						} catch (e) {}
 
 						if (window.jQuery) {
-							const $body = window.jQuery(document.body);
-							$body
-								.trigger('country_to_state_changed')
-								.trigger('wc_address_i18n_ready')
-								.trigger('init_checkout');
-							if (window.jQuery.fn && window.jQuery.fn.DataTable) {
-								window.jQuery('#wc-wallet-transaction-details:not(.dataTable)').DataTable({
-									responsive: true
-								});
-							}
+							try {
+								const $body = window.jQuery(document.body);
+								$body
+									.trigger('country_to_state_changed')
+									.trigger('wc_address_i18n_ready')
+									.trigger('init_checkout');
+								if (window.jQuery.fn && window.jQuery.fn.DataTable) {
+									window.jQuery('#wc-wallet-transaction-details:not(.dataTable)').DataTable({
+										responsive: true
+									});
+								}
+							} catch (e) {}
 						}
 
 						if (window.innerWidth <= 1024) {
@@ -312,6 +321,12 @@
 					contentWrap.classList.remove('is-cr-loading');
 					if (seq === navSeq) {
 						window.location.href = targetUrl;
+					}
+				})
+				.finally(function () {
+					if (loadingTimer) clearTimeout(loadingTimer);
+					if (seq === navSeq) {
+						contentWrap.classList.remove('is-cr-loading');
 					}
 				});
 		}
