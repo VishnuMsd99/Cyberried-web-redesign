@@ -332,6 +332,36 @@ function cyberried_child_body_classes( $classes ) {
 add_filter( 'body_class', 'cyberried_child_body_classes' );
 
 /**
+ * Remove unwanted WooCommerce / plugin My Account sidebar endpoints (Downloads & Store Credits).
+ *
+ * @param array $items Account menu items.
+ * @return array
+ */
+function cyberried_filter_myaccount_menu_items( $items ) {
+	if ( ! is_array( $items ) ) {
+		return $items;
+	}
+
+	$hidden_keys = array( 'downloads', 'store-credits', 'store_credits', 'store-credit', 'acfw-store-credits' );
+	foreach ( $items as $key => $label ) {
+		$key_lc   = strtolower( (string) $key );
+		$label_lc = strtolower( trim( wp_strip_all_tags( (string) $label ) ) );
+
+		if (
+			in_array( $key_lc, $hidden_keys, true ) ||
+			false !== strpos( $key_lc, 'store-credit' ) ||
+			false !== strpos( $key_lc, 'store_credit' ) ||
+			false !== strpos( $label_lc, 'store credit' )
+		) {
+			unset( $items[ $key ] );
+		}
+	}
+
+	return $items;
+}
+add_filter( 'woocommerce_account_menu_items', 'cyberried_filter_myaccount_menu_items', 9999 );
+
+/**
  * Render subtle tagline under logo on the My Account login/OTP screen.
  */
 function cyberried_account_login_tagline() {

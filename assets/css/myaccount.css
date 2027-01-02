@@ -501,6 +501,12 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li {
 	border: 0;
 }
 
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li.woocommerce-MyAccount-navigation-link--downloads,
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li[class*="store-credit"],
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li[class*="store_credit"] {
+	display: none !important;
+}
+
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li a {
 	position: relative;
 	display: flex;
@@ -575,6 +581,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-navigation li.woo
 
 /* Right Content Card */
 body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content {
+	position: relative;
 	width: 100%;
 	float: none;
 	margin: 0;
@@ -584,6 +591,30 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content {
 	border: 1px solid var(--cr-acc-border);
 	box-shadow: var(--cr-acc-shadow);
 	min-width: 0;
+	overflow: hidden;
+	transition: opacity 0.16s ease;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loading {
+	opacity: 0.65;
+	pointer-events: none;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loading::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 3px;
+	width: 42%;
+	background: linear-gradient(90deg, #075bd5 0%, #0ea5e9 100%);
+	animation: crAccProgress 0.85s ease-in-out infinite;
+	z-index: 5;
+}
+
+@keyframes crAccProgress {
+	0% { transform: translateX(-100%); }
+	100% { transform: translateX(260%); }
 }
 
 /* ==========================================================================
