@@ -595,7 +595,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content {
 	width: 100%;
 	float: none;
 	margin: 0;
-	padding: 28px;
+	padding: 24px 26px;
 	border-radius: 20px;
 	background-color: var(--cr-acc-surface);
 	border: 1px solid var(--cr-acc-border);
@@ -634,15 +634,15 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
-	margin-bottom: 20px;
-	padding-bottom: 16px;
+	gap: 10px 14px;
+	margin-bottom: 16px;
+	padding-bottom: 14px;
 	border-bottom: 1px solid var(--cr-acc-border);
 }
 
 .cr-acc-head__title {
-	margin: 0 0 4px;
-	font-size: clamp(1.25rem, 2vw, 1.55rem);
+	margin: 0 0 3px;
+	font-size: clamp(1.2rem, 1.9vw, 1.48rem);
 	font-weight: 800;
 	letter-spacing: -0.02em;
 	color: var(--cr-acc-ink);
@@ -650,7 +650,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 
 .cr-acc-head__sub {
 	margin: 0;
-	font-size: 0.875rem;
+	font-size: 0.84rem;
 	color: var(--cr-acc-muted);
 }
 
@@ -658,11 +658,11 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	padding: 6px 13px;
+	padding: 5px 12px;
 	border-radius: 999px;
 	background-color: var(--cr-acc-ice);
 	border: 1px solid #cce2ff;
-	font-size: 0.76rem;
+	font-size: 0.74rem;
 	font-weight: 700;
 	color: var(--cr-acc-cobalt);
 }
@@ -670,17 +670,17 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 .cr-acc-stats {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 14px;
-	margin-bottom: 22px;
+	gap: 12px;
+	margin-bottom: 16px;
 }
 
 .cr-acc-stat {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	gap: 6px;
-	padding: 16px 18px;
-	border-radius: 16px;
+	gap: 4px;
+	padding: 14px 16px;
+	border-radius: 14px;
 	background: linear-gradient(145deg, #ffffff 0%, #f5f9ff 100%);
 	border: 1px solid #dce8fa;
 	text-decoration: none;
@@ -694,7 +694,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 }
 
 .cr-acc-stat__label {
-	font-size: 0.74rem;
+	font-size: 0.72rem;
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
@@ -702,7 +702,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 }
 
 .cr-acc-stat__value {
-	font-size: 1.35rem;
+	font-size: 1.25rem;
 	font-weight: 800;
 	line-height: 1.2;
 	color: var(--cr-acc-ink);
@@ -710,7 +710,7 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 }
 
 .cr-acc-stat__hint {
-	font-size: 0.76rem;
+	font-size: 0.74rem;
 	font-weight: 600;
 	color: var(--cr-acc-cobalt);
 }
@@ -718,16 +718,16 @@ body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content.is-cr-loa
 .cr-acc-grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 14px;
-	margin-bottom: 24px;
+	gap: 12px;
+	margin-bottom: 14px;
 }
 
 .cr-acc-tile {
 	display: flex;
 	align-items: flex-start;
-	gap: 12px;
-	padding: 16px;
-	border-radius: 16px;
+	gap: 11px;
+	padding: 14px;
+	border-radius: 14px;
 	background-color: #ffffff;
 	border: 1px solid var(--cr-acc-border);
 	text-decoration: none;
@@ -820,12 +820,53 @@ body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-nu
 	text-decoration: none;
 }
 
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions {
+	white-space: nowrap;
+}
+
 body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button {
-	min-height: 34px;
-	padding: 7px 14px;
-	font-size: 0.78rem;
-	border-radius: 9px;
-	box-shadow: none;
+	min-width: 0 !important;
+	width: auto !important;
+	min-height: 34px !important;
+	line-height: 1.2 !important;
+	padding: 7px 14px !important;
+	font-size: 0.78rem !important;
+	font-weight: 600 !important;
+	border-radius: 9px !important;
+	margin: 2px 6px 2px 0 !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button:last-child {
+	margin-right: 0 !important;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button.view {
+	background: #eef7ff !important;
+	color: var(--cr-acc-cobalt) !important;
+	border: 1px solid rgba(7, 91, 213, 0.25) !important;
+	box-shadow: none !important;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button.view:hover {
+	background: var(--cr-acc-cobalt) !important;
+	color: #ffffff !important;
+	border-color: var(--cr-acc-cobalt) !important;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button.cancel {
+	background: #fef2f2 !important;
+	color: #dc2626 !important;
+	border: 1px solid #fecaca !important;
+	box-shadow: none !important;
+}
+
+body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button.cancel:hover {
+	background: #fee2e2 !important;
+	color: #b91c1c !important;
+	border-color: #fca5a5 !important;
 }
 
 /* Status Pill Colors */
@@ -905,6 +946,361 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 }
 
 /* ==========================================================================
+   4B. MY WALLET (TERAWALLET) COMPACT REDESIGN
+   ========================================================================== */
+body.cyberried-custom-account.logged-in .woo-wallet-my-wallet-container {
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-header {
+	margin-bottom: 14px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-header h2 {
+	margin: 0 0 2px !important;
+	font-size: clamp(1.2rem, 1.8vw, 1.4rem) !important;
+	font-weight: 800 !important;
+	color: var(--cr-acc-ink) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-header p {
+	margin: 0 !important;
+	font-size: 0.84rem !important;
+	color: var(--cr-acc-muted) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-top-section {
+	border: 1px solid var(--cr-acc-border) !important;
+	border-radius: 16px !important;
+	overflow: hidden !important;
+	background: #ffffff !important;
+	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04) !important;
+	margin-bottom: 16px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-balance-card {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 8px 16px !important;
+	padding: 16px 22px !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	background: linear-gradient(125deg, #0647ab 0%, #075bd5 55%, #0ea5e9 100%) !important;
+	text-align: left !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-balance-card h3 {
+	margin: 0 !important;
+	font-size: 0.78rem !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.06em !important;
+	color: rgba(255, 255, 255, 0.88) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-balance-card .woo-wallet-price {
+	margin: 0 !important;
+	font-size: clamp(1.45rem, 2.4vw, 1.85rem) !important;
+	font-weight: 800 !important;
+	line-height: 1.1 !important;
+	color: #ffffff !important;
+	font-variant-numeric: tabular-nums;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-nav-tabs {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 8px !important;
+	padding: 10px 14px !important;
+	margin: 0 !important;
+	background: #f8fafc !important;
+	border-top: 1px solid var(--cr-acc-border) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-nav-item-wrapper {
+	flex: 1 1 140px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-nav-tab {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 6px !important;
+	width: 100% !important;
+	padding: 8px 12px !important;
+	border-radius: 10px !important;
+	font-size: 0.84rem !important;
+	font-weight: 600 !important;
+	color: var(--cr-acc-ink) !important;
+	background: #ffffff !important;
+	border: 1px solid var(--cr-acc-border) !important;
+	text-decoration: none !important;
+	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-nav-tab.active,
+body.cyberried-custom-account.logged-in .woo-wallet-nav-tab:hover {
+	background: var(--cr-acc-ice) !important;
+	color: var(--cr-acc-cobalt) !important;
+	border-color: rgba(7, 91, 213, 0.35) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-stats-grid {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	gap: 12px !important;
+	margin: 0 0 18px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-stat-card {
+	padding: 13px 15px !important;
+	border-radius: 14px !important;
+	border: 1px solid var(--cr-acc-border) !important;
+	background: #fbfcfe !important;
+	box-shadow: none !important;
+	gap: 4px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-stat-card__icon {
+	width: 32px !important;
+	height: 32px !important;
+	border-radius: 9px !important;
+	margin-bottom: 2px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-stat-card__value {
+	font-size: 1.15rem !important;
+	font-weight: 800 !important;
+	line-height: 1.2 !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-stat-card__label {
+	font-size: 0.75rem !important;
+	color: var(--cr-acc-muted) !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-transactions-list .ww-txn-title {
+	font-size: 1rem !important;
+	font-weight: 700 !important;
+	margin: 0 0 10px !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-transactions-list .ww-txn-table {
+	border: 1px solid var(--cr-acc-border) !important;
+	border-radius: 14px !important;
+	overflow: hidden !important;
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-form-wrapper input[type="number"],
+body.cyberried-custom-account.logged-in .woo-wallet-form-wrapper input[type="text"],
+body.cyberried-custom-account.logged-in .woo-wallet-form-wrapper input[type="email"] {
+	min-height: 44px;
+	border-radius: 12px;
+	border: 1.5px solid #d5dde8;
+	background-color: #fbfcfe;
+	padding: 8px 14px;
+	font-size: 0.9375rem;
+	color: var(--cr-acc-ink);
+}
+
+body.cyberried-custom-account.logged-in .woo-wallet-form-wrapper .woo-add-to-wallet,
+body.cyberried-custom-account.logged-in .woo-wallet-form-wrapper input[type="submit"] {
+	min-width: 0 !important;
+	min-height: 44px !important;
+	line-height: 1.2 !important;
+	padding: 10px 20px !important;
+	border-radius: 12px !important;
+	background: linear-gradient(95deg, #075bd5 0%, #0ea5e9 100%) !important;
+	color: #ffffff !important;
+	font-weight: 600 !important;
+	border: 0 !important;
+}
+
+/* ==========================================================================
+   4C. MY COUPONS (WT SMART COUPONS) REDESIGN
+   ========================================================================== */
+body.cyberried-custom-account.logged-in .wt-mycoupons {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 14px 16px;
+}
+
+body.cyberried-custom-account.logged-in .wt-mycoupons > h4 {
+	margin: 0 !important;
+	font-size: clamp(1.15rem, 1.8vw, 1.35rem) !important;
+	font-weight: 800 !important;
+	color: var(--cr-acc-ink) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by {
+	float: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-align: right;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by form {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by span {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--cr-acc-muted);
+	white-space: nowrap;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by select {
+	min-height: 36px !important;
+	height: 36px !important;
+	padding: 5px 32px 5px 12px !important;
+	font-size: 0.82rem !important;
+	font-weight: 600 !important;
+	border-radius: 10px !important;
+	border: 1px solid #cbd5e1 !important;
+	background-color: #f8fafc !important;
+	width: auto !important;
+}
+
+body.cyberried-custom-account.logged-in .wt-mycoupons > .wt_coupon_wrapper,
+body.cyberried-custom-account.logged-in .wt-mycoupons > :not(h4):not(.wt_sc_available_coupon_sort_by) {
+	grid-column: 1 / -1;
+}
+
+body.cyberried-custom-account.logged-in .wt_coupon_wrapper {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+	gap: 14px !important;
+	width: 100% !important;
+	margin: 2px 0 0 !important;
+	padding: 0 !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon {
+	position: relative !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 0 !important;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 14px 16px !important;
+	border-radius: 14px !important;
+	background: linear-gradient(135deg, #f5f9ff 0%, #eaf3ff 100%) !important;
+	color: var(--cr-acc-ink) !important;
+	border: 1.5px dashed rgba(7, 91, 213, 0.35) !important;
+	box-shadow: 0 6px 18px rgba(7, 91, 213, 0.06) !important;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon:hover {
+	transform: translateY(-2px);
+	border-color: var(--cr-acc-cobalt) !important;
+	box-shadow: 0 10px 24px rgba(7, 91, 213, 0.12) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_content {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 6px !important;
+	padding: 0 !important;
+	text-align: left !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_amount {
+	font-size: 1.35rem !important;
+	font-weight: 800 !important;
+	line-height: 1.15 !important;
+	color: var(--cr-acc-cobalt) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_type {
+	font-size: 0.72rem !important;
+	font-weight: 700 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.04em !important;
+	color: var(--cr-acc-muted) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_code {
+	margin: 4px 0 2px !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_code code {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 5px 12px !important;
+	border-radius: 8px !important;
+	background: var(--cr-acc-cobalt) !important;
+	color: #ffffff !important;
+	font-size: 0.78rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.03em !important;
+	border: 0 !important;
+	width: auto !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_desc {
+	font-size: 0.78rem !important;
+	line-height: 1.4 !important;
+	color: #334155 !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_start,
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon .wt_sc_coupon_expiry {
+	font-size: 0.72rem !important;
+	font-weight: 600 !important;
+	color: #0369a1 !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon.used_coupon,
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon.expired_coupon {
+	background: #f8fafc !important;
+	border-color: #cbd5e1 !important;
+	box-shadow: none !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon.used_coupon .wt_sc_coupon_code code,
+body.cyberried-custom-account.logged-in .wt_sc_single_coupon.expired_coupon .wt_sc_coupon_code code {
+	background: #64748b !important;
+}
+
+body.cyberried-custom-account.logged-in .wt-used-coupons,
+body.cyberried-custom-account.logged-in .wt-expired-coupons {
+	margin-top: 22px !important;
+	padding-top: 18px !important;
+	border-top: 1px solid var(--cr-acc-border) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt-used-coupons > h4,
+body.cyberried-custom-account.logged-in .wt-expired-coupons > h4 {
+	margin: 0 0 10px !important;
+	font-size: 1.05rem !important;
+	font-weight: 700 !important;
+	color: var(--cr-acc-ink) !important;
+}
+
+body.cyberried-custom-account.logged-in .wt_sc_myaccount_no_used_coupons,
+body.cyberried-custom-account.logged-in .wt_sc_myaccount_no_expired_coupons {
+	padding: 13px 16px;
+	border-radius: 12px;
+	background: #f8fafc;
+	border: 1px dashed #cbd5e1;
+	font-size: 0.84rem;
+	color: var(--cr-acc-muted);
+}
+
+/* ==========================================================================
    5. TABLET & MOBILE RESPONSIVE (<= 1024px & <= 768px)
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -973,6 +1369,19 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 	body.cyberried-custom-account:not(.logged-in) .site-content {
 		padding: 18px 14px 34px !important;
 	}
+	body.cyberried-custom-account.logged-in #site-content.site-content {
+		padding-top: 10px !important;
+		padding-bottom: 32px !important;
+	}
+	body.cyberried-custom-account.logged-in .site-content > .container,
+	body.cyberried-custom-account.logged-in .elementor-9 .e-con-boxed > .e-con-inner {
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+	body.cyberried-custom-account.logged-in .woocommerce-MyAccount-content {
+		padding: 18px 14px !important;
+		border-radius: 16px !important;
+	}
 	body.cyberried-custom-account #customer_login.woocommerce-account__summary,
 	body.cyberried-custom-account .woocommerce-ResetPassword {
 		padding: 22px 16px !important;
@@ -986,14 +1395,24 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 	body.cyberried-custom-account #site-content .woocommerce form select {
 		font-size: 16px;
 	}
+	.cr-acc-head {
+		gap: 8px;
+		margin-bottom: 14px;
+		padding-bottom: 12px;
+	}
 	.cr-acc-stats {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
 	}
 	.cr-acc-stats > .cr-acc-stat:last-child:nth-child(odd) {
 		grid-column: 1 / -1;
+		flex-direction: row;
+		align-items: center;
+		flex-wrap: wrap;
 	}
 	.cr-acc-grid {
 		grid-template-columns: 1fr;
+		gap: 10px;
 	}
 	body.cyberried-custom-account.logged-in .woocommerce-Addresses {
 		grid-template-columns: 1fr;
@@ -1036,10 +1455,45 @@ body.cyberried-custom-account.logged-in .woocommerce-Address-title a.edit:hover 
 		text-align: left;
 	}
 	body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions {
-		padding-top: 10px;
+		padding-top: 10px !important;
+		white-space: normal !important;
+		display: flex !important;
+		flex-wrap: wrap !important;
+		align-items: center !important;
+		justify-content: flex-end !important;
+		gap: 8px !important;
+	}
+	body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions::before {
+		margin-right: auto;
 	}
 	body.cyberried-custom-account.logged-in .woocommerce-orders-table__cell-order-actions .woocommerce-button {
+		flex: 1 1 auto !important;
+		min-width: 76px !important;
+		margin: 0 !important;
+	}
+	body.cyberried-custom-account.logged-in .woo-wallet-balance-card {
+		padding: 14px 16px !important;
+	}
+	body.cyberried-custom-account.logged-in .woo-wallet-stats-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 10px !important;
+	}
+	body.cyberried-custom-account.logged-in .woo-wallet-stats-grid > .woo-wallet-stat-card:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+	body.cyberried-custom-account.logged-in .wt-mycoupons {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+	body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by {
+		text-align: left;
+	}
+	body.cyberried-custom-account.logged-in .wt_sc_available_coupon_sort_by form {
 		width: 100%;
-		justify-content: center;
+		justify-content: space-between;
+	}
+	body.cyberried-custom-account.logged-in .wt_coupon_wrapper {
+		grid-template-columns: 1fr !important;
+		gap: 10px !important;
 	}
 }
