@@ -19,8 +19,9 @@ body.cyberried-custom-account {
 	background-color: var(--cr-acc-bg);
 }
 
-/* Reset stray theme/page wrapper borders, headings & backgrounds (Live Additional CSS / Motta safety) */
+/* Reset stray theme/page/Elementor wrapper borders, headings & backgrounds */
 body.cyberried-custom-account .site,
+body.cyberried-custom-account #site-content,
 body.cyberried-custom-account .site-content,
 body.cyberried-custom-account .site-content > .container,
 body.cyberried-custom-account .site-content > .motta-container,
@@ -29,20 +30,51 @@ body.cyberried-custom-account .site-main,
 body.cyberried-custom-account #main,
 body.cyberried-custom-account article.page,
 body.cyberried-custom-account .entry-content,
+body.cyberried-custom-account .elementor-9 .e-con,
+body.cyberried-custom-account .elementor-9 .e-con-inner,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-9870f47,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-6bd46a7,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-45a5f2f,
+body.cyberried-custom-account .elementor-9 .elementor-widget-container,
+body.cyberried-custom-account .elementor-9 .elementor-shortcode,
 body.cyberried-custom-account .woocommerce {
 	background: transparent !important;
 	background-color: transparent !important;
 	border: 0 !important;
+	border-style: none !important;
+	border-width: 0 !important;
+	--border-style: none !important;
+	--border-width: 0 !important;
 	border-radius: 0 !important;
 	outline: 0 !important;
 	box-shadow: none !important;
 }
 
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-84b1cce,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-0dbb27d,
 body.cyberried-custom-account .entry-content > h1:first-child,
 body.cyberried-custom-account .entry-content > h2:first-child,
 body.cyberried-custom-account .entry-content > h3:first-child,
 body.cyberried-custom-account .entry-content > p:empty {
 	display: none !important;
+}
+
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-9870f47,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-6bd46a7,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-45a5f2f,
+body.cyberried-custom-account .elementor-9 .elementor-widget-container,
+body.cyberried-custom-account .elementor-9 .elementor-shortcode {
+	padding: 0 !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-6bd46a7,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-45a5f2f,
+body.cyberried-custom-account .elementor-9 .elementor-element.elementor-element-45a5f2f > .elementor-widget-container,
+body.cyberried-custom-account .elementor-9 .elementor-shortcode {
+	width: 100% !important;
+	min-width: 0 !important;
 }
 
 /* ==========================================================================
@@ -58,12 +90,14 @@ body.cyberried-custom-account:not(.logged-in) .entry-header {
 	display: none !important;
 }
 
+body.cyberried-custom-account:not(.logged-in) #site-content.site-content,
 body.cyberried-custom-account:not(.logged-in) .site-content {
-	padding: 24px 16px 44px;
+	padding: 22px 16px 40px !important;
 }
 
 body.cyberried-custom-account:not(.logged-in) .site-content > .container,
 body.cyberried-custom-account:not(.logged-in) .site-content > .motta-container,
+body.cyberried-custom-account:not(.logged-in) .elementor-9 .e-con-boxed > .e-con-inner,
 body.cyberried-custom-account:not(.logged-in) article.page,
 body.cyberried-custom-account:not(.logged-in) .entry-content,
 body.cyberried-custom-account:not(.logged-in) .woocommerce {
@@ -252,6 +286,60 @@ body.cyberried-custom-account #customer_login .motta-sign-in {
 	font-size: 0.875rem;
 }
 
+body.cyberried-custom-account .nsl-register-text {
+	display: none !important;
+}
+
+body.cyberried-custom-account #customer_login .lwo-container {
+	margin-top: 12px;
+}
+
+body.cyberried-custom-account #customer_login .sa_or {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 10px 0 12px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #94a3b8;
+	text-transform: uppercase;
+}
+
+body.cyberried-custom-account #customer_login .sa_or::before,
+body.cyberried-custom-account #customer_login .sa_or::after {
+	content: "";
+	flex: 1 1 auto;
+	height: 1px;
+	background-color: var(--cr-acc-border);
+}
+
+body.cyberried-custom-account #customer_login .sa_myaccount_btn {
+	background: #eef7ff !important;
+	color: var(--cr-acc-cobalt) !important;
+	border: 1.5px solid rgba(7, 91, 213, 0.25) !important;
+	box-shadow: none !important;
+}
+
+body.cyberried-custom-account #customer_login .sa_myaccount_btn:hover {
+	background: #e0efff !important;
+	color: var(--cr-acc-cobalt-dark) !important;
+	border-color: var(--cr-acc-cobalt) !important;
+}
+
+body.cyberried-custom-account #customer_login .signdesc {
+	margin-top: 12px;
+	text-align: center;
+	font-size: 0.84rem;
+	color: var(--cr-acc-muted);
+}
+
+body.cyberried-custom-account #customer_login .signdesc a {
+	color: var(--cr-acc-cobalt);
+	font-weight: 600;
+	text-decoration: none;
+}
+
 body.cyberried-custom-account .iti {
 	width: 100%;
 }
@@ -305,9 +393,19 @@ body.cyberried-custom-account.logged-in .page-header__title {
 	color: var(--cr-acc-ink);
 }
 
-body.cyberried-custom-account.logged-in .site-content > .container {
-	max-width: 1380px;
-	width: 100%;
+body.cyberried-custom-account.logged-in #site-content.site-content {
+	padding-top: 14px !important;
+	padding-bottom: 44px !important;
+}
+
+body.cyberried-custom-account.logged-in .site-content > .container,
+body.cyberried-custom-account.logged-in .elementor-9 .e-con-boxed > .e-con-inner {
+	max-width: 1380px !important;
+	width: 100% !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	padding-left: 16px !important;
+	padding-right: 16px !important;
 }
 
 body.cyberried-custom-account.logged-in .woocommerce {
